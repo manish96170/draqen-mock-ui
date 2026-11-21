@@ -1,0 +1,6 @@
+.dq-matrix-wrap { overflow:auto; }
+.dq-matrix { border-collapse:separate; border-spacing:0; width:100%; }
+.dq-matrix th, .dq-matrix td { height:var(--dq-row-h); padding:0 var(--dq-pad-x); text-align:center; border-bottom:1px solid var(--dq-border-subtle); }
+.dq-matrix thead th { position:sticky; top:0; background:var(--dq-bg-surface); font-size:var(--dq-f12); color:var(--dq-text-secondary); z-index:var(--dq-z-sticky); }
+.dq-matrix tbody th { text-align:start; font-weight:500; position:sticky; inset-inline-start:0; background:var(--dq-bg-surface); }
+.dq-matrix tbody tr:hover td, .dq-matrix tbody tr:hover th { background:var(--dq-bg-hover); }

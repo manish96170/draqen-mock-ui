@@ -1,0 +1,7 @@
+.dq-scrow { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:var(--dq-gap); padding:var(--dq-space-3) 0; border-bottom:1px solid var(--dq-border-subtle); }
+.dq-scrow__label { min-width:0; }
+.dq-scrow__keys em { color:var(--dq-text-tertiary); font-style:normal; }
+.dq-scrow__actions { display:flex; gap:var(--dq-space-2); }
+.dq-scrow__conflict { grid-column:1 / -1; justify-self:start; }
+.dq-scrow[data-conflict] { background:var(--dq-danger-bg, transparent); }
+@container (max-width: 32.5rem) { .dq-scrow { grid-template-columns:1fr auto; } .dq-scrow__actions { grid-column:1 / -1; } }

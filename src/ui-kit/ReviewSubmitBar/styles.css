@@ -1,0 +1,3 @@
+.dq-rsb { display:grid; gap:var(--dq-space-4); padding:var(--dq-space-5); border:1px solid var(--dq-border-default); border-radius:var(--dq-radius-md); background:var(--dq-bg-surface); }
+.dq-rsb__top { display:flex; align-items:center; gap:var(--dq-space-4); } .dq-rsb__h { margin:0; font-size:var(--dq-f13); font-weight:600; }
+.dq-rsb__btns { display:flex; gap:var(--dq-space-4); justify-content:flex-end; align-items:center; flex-wrap:wrap; } .dq-rsb__why { margin-inline-end:auto; font-size:var(--dq-f12); color:var(--dq-text-secondary); }

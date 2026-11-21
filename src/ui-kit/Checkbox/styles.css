@@ -1,0 +1,2 @@
+.dq-check { display:inline-flex; align-items:center; gap:var(--dq-gap); cursor:pointer; }
+.dq-check input { width:14px; height:14px; margin:0; accent-color:var(--dq-accent-solid); cursor:pointer; }

@@ -1,0 +1,2 @@
+export const fmtBytes = (n) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)} GB` : n >= 1e6 ? `${Math.round(n / 1e6)} MB` : `${Math.round(n / 1e3)} KB`);
+export const stateTone = (s) => ({ healthy: 'success', active: 'success', completed: 'success', paid: 'success', degraded: 'warning', trial: 'accent', grace: 'warning', paused: 'neutral', suspended: 'danger', failed: 'danger', banned: 'danger', open: 'warning' })[s] || 'neutral';

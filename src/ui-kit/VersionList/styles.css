@@ -1,0 +1,3 @@
+.dq-ver { list-style:none; margin:0; padding:0; display:grid; }
+.dq-ver li { display:flex; align-items:center; gap:var(--dq-space-5); padding:var(--dq-space-4) 0; border-bottom:1px solid var(--dq-border-subtle); }
+.dq-ver__n { width:32px; color:var(--dq-text-tertiary); } .dq-ver__body { flex:1; display:grid; } .dq-ver__body small { color:var(--dq-text-tertiary); }

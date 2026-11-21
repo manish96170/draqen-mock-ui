@@ -1,0 +1,30 @@
+/* Semantic roles (design-system 2.2) + constants */
+.dq-root {
+  --dq-font-sans:"Draqen Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --dq-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --dq-font-scale:1; --dq-radius-scale:1;
+  --dq-bg-app: var(--dq-neutral-1); --dq-bg-sidebar: var(--dq-neutral-2); --dq-bg-sunken: var(--dq-neutral-2);
+  --dq-bg-hover: var(--dq-neutral-3); --dq-bg-active: var(--dq-neutral-4); --dq-bg-selected: var(--dq-accent-3);
+  --dq-border-subtle: var(--dq-neutral-5); --dq-border-default: var(--dq-neutral-6); --dq-border-strong: var(--dq-neutral-8);
+  --dq-text-primary: var(--dq-neutral-12); --dq-text-secondary: var(--dq-neutral-11); --dq-text-tertiary: var(--dq-neutral-10);
+  --dq-text-on-accent:#fff; --dq-text-link: var(--dq-accent-11);
+  --dq-accent-solid: var(--dq-accent-9); --dq-accent-solid-hover: var(--dq-accent-10);
+  --dq-accent-subtle: var(--dq-accent-3); --dq-accent-text: var(--dq-accent-11);
+  --dq-danger-solid: var(--dq-danger-9); --dq-danger-subtle: var(--dq-danger-3); --dq-danger-text: var(--dq-danger-11);
+  --dq-success-solid: var(--dq-success-9); --dq-success-subtle: var(--dq-success-3); --dq-success-text: var(--dq-success-11);
+  --dq-warning-solid: var(--dq-warning-9); --dq-warning-subtle: var(--dq-warning-3); --dq-warning-text: var(--dq-warning-11);
+  --dq-info-solid: var(--dq-accent-9); --dq-info-subtle: var(--dq-accent-3); --dq-info-text: var(--dq-accent-11);
+  --dq-internal-bg: var(--dq-warning-3); --dq-internal-border: var(--dq-warning-7); --dq-internal-text: var(--dq-warning-11);
+  --dq-status-backlog: var(--dq-neutral-9); --dq-status-unstarted: var(--dq-neutral-10); --dq-status-canceled: var(--dq-neutral-9);
+  --dq-space-1:2px; --dq-space-2:4px; --dq-space-3:6px; --dq-space-4:8px; --dq-space-5:12px; --dq-space-6:16px;
+  --dq-space-7:24px; --dq-space-8:32px; --dq-space-9:40px; --dq-space-10:48px; --dq-space-11:64px;
+  --dq-radius-xs:2px; --dq-radius-sm:4px; --dq-radius-md:calc(6px * var(--dq-radius-scale));
+  --dq-radius-lg:calc(8px * var(--dq-radius-scale)); --dq-radius-xl:calc(12px * var(--dq-radius-scale)); --dq-radius-full:9999px;
+  --dq-dur-fast:80ms; --dq-dur-base:140ms; --dq-dur-slow:180ms; --dq-dur-layout:200ms;
+  --dq-ease-standard:cubic-bezier(.2,0,0,1); --dq-ease-out:cubic-bezier(.16,1,.3,1); --dq-ease-in:cubic-bezier(.4,0,1,1);
+  --dq-z-sticky:10; --dq-z-sidebar:20; --dq-z-topbar:30; --dq-z-panel:100; --dq-z-popover:300;
+  --dq-z-dialog:400; --dq-z-command:450; --dq-z-toast:500; --dq-z-tooltip:600; --dq-z-fullscreen:2000;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dq-root { --dq-dur-fast:0ms; --dq-dur-base:0ms; --dq-dur-slow:0ms; --dq-dur-layout:0ms; scroll-behavior:auto; }
+}

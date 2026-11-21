@@ -1,0 +1,4 @@
+.dq-hubpage { flex:none; display:flex; flex-direction:column; gap:2rem; padding:clamp(.75rem, 2cqi, 1.5rem); max-width:90rem; margin-inline:auto; width:100%; }
+.dq-hubpage__steps { display:flex; flex-direction:column; gap:.5rem; }
+.dq-hubpage__body { display:flex; flex-direction:column; gap:3rem; }
+.dq-hubpage > * { flex:none; min-width:0; }

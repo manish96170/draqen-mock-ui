@@ -1,0 +1,9 @@
+.dq-root[data-density="compact"] {
+  --dq-font-size:var(--dq-f13); --dq-row-h:32px; --dq-row-h-sm:28px; --dq-control-h:1.75rem; --dq-control-h-sm:1.5rem; --dq-control-h-lg:2.25rem;
+  --dq-pad-x:8px; --dq-gap:6px; --dq-section-gap:16px; --dq-sidebar-w:244px; --dq-sidebar-rail-w:52px; --dq-card-h:64px;
+}
+.dq-root[data-density="comfortable"] {
+  --dq-font-size:var(--dq-f14); --dq-row-h:40px; --dq-row-h-sm:32px; --dq-control-h:2rem; --dq-control-h-sm:1.75rem; --dq-control-h-lg:2.5rem;
+  --dq-pad-x:12px; --dq-gap:8px; --dq-section-gap:24px; --dq-sidebar-w:256px; --dq-sidebar-rail-w:56px; --dq-card-h:80px;
+}
+@media (pointer: coarse) { .dq-root { --dq-hit-min:44px; --dq-control-h:max(var(--dq-control-h), 40px); } }

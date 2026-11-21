@@ -1,0 +1,3 @@
+.dq-tooltip { z-index:var(--dq-z-tooltip); display:flex; gap:var(--dq-gap); align-items:center; padding:var(--dq-space-2) var(--dq-space-4);
+  background:var(--dq-neutral-12); color:var(--dq-neutral-1); border-radius:var(--dq-radius-md); font-size:var(--dq-f12); pointer-events:none; }
+.dq-tooltip .dq-kbd { background:transparent; color:inherit; box-shadow:inset 0 0 0 1px currentColor; opacity:.8; }

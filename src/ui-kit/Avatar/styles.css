@@ -1,0 +1,6 @@
+.dq-avatar { display:inline-grid; place-items:center; border-radius:var(--dq-radius-full); color:#fff; font-weight:600; flex:none; overflow:hidden; }
+.dq-avatar img { width:100%; height:100%; object-fit:cover; }
+.dq-avatar--more { background:var(--dq-bg-active); color:var(--dq-text-secondary); font-size:var(--dq-f10); }
+.dq-avatarstack { display:inline-flex; }
+.dq-avatarstack > * { margin-inline-start:-6px; box-shadow:0 0 0 2px var(--dq-bg-surface); }
+.dq-avatarstack > :first-child { margin-inline-start:0; }

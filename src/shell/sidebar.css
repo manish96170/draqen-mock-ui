@@ -1,0 +1,18 @@
+.dq-sb { flex:none; display:flex; flex-direction:column; gap:var(--dq-space-4); padding:var(--dq-space-4); background:var(--dq-bg-sidebar); border-inline-end:1px solid var(--dq-border-subtle); height:100%; min-height:0; z-index:var(--dq-z-sidebar); }
+.dq-sb__top { display:flex; justify-content:space-between; align-items:center; }
+.dq-sb__ws { padding-inline-start:var(--dq-space-3); }
+.dq-sb__scroll { flex:1; overflow:auto; display:flex; flex-direction:column; gap:var(--dq-space-5); }
+.dq-sb__h { font-size:var(--dq-f11); text-transform:uppercase; letter-spacing:.04em; color:var(--dq-text-tertiary); padding:0 var(--dq-space-4); margin:var(--dq-space-3) 0; }
+.dq-sb__row { display:flex; align-items:center; }
+.dq-sb__row.is-hidden { opacity:.5; }
+.dq-sb__item { flex:1; min-width:0; display:flex; align-items:center; gap:var(--dq-gap); height:var(--dq-row-h-sm); padding:0 var(--dq-pad-x); border-radius:var(--dq-radius-md); color:var(--dq-text-secondary); text-decoration:none; }
+.dq-sb__item:hover { background:var(--dq-bg-hover); color:var(--dq-text-primary); }
+.dq-sb__item.is-active { background:var(--dq-bg-selected); color:var(--dq-text-primary); font-weight:600; }
+.dq-sb__label { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dq-sb__dot { width:10px; height:10px; border-radius:3px; flex:none; margin:0 3px; }
+.dq-sb__edit { display:flex; }
+.dq-sb__bottom { display:flex; flex-wrap:wrap; gap:var(--dq-space-2); }
+.dq-sb__badge { margin-inline-start:auto; min-width:18px; padding:0 5px; border-radius:9px; background:var(--dq-accent-solid); color:var(--dq-text-on-accent); font-size:var(--dq-f11); line-height:1.125rem; text-align:center; }
+.dq-sb__hub { display:flex; align-items:center; justify-content:center; gap:var(--dq-space-3); height:var(--dq-control-h); border-radius:var(--dq-radius-md); text-decoration:none; font-weight:600; color:var(--dq-accent-text); background:var(--dq-accent-subtle); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--dq-accent-solid) 35%, transparent); }
+.dq-sb__hub:hover { background:var(--dq-bg-hover); }
+.dq-sb__hub[aria-current="page"] { background:var(--dq-accent-solid); color:var(--dq-text-on-accent); }

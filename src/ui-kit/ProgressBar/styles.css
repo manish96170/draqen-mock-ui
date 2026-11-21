@@ -1,0 +1,7 @@
+.dq-progress { height:6px; border-radius:var(--dq-radius-full); background:var(--dq-bg-active); overflow:hidden; }
+.dq-progress__bar { display:block; height:100%; background:var(--dq-accent-solid); border-radius:inherit; transition:width var(--dq-dur-layout) var(--dq-ease-standard); }
+.dq-progress--success .dq-progress__bar { background:var(--dq-success-solid); }
+.dq-progress--danger .dq-progress__bar { background:var(--dq-danger-solid); }
+.dq-progress__bar.is-indet { width:40%; animation:dq-ind 1.2s ease-in-out infinite; }
+@keyframes dq-ind { from { transform:translateX(-100%); } to { transform:translateX(250%); } }
+@media (prefers-reduced-motion: reduce) { .dq-progress__bar.is-indet { animation:none; width:100%; opacity:.45; } }

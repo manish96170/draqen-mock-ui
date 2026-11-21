@@ -1,0 +1,7 @@
+.dq-hubsec { display:flex; flex-direction:column; gap:1rem; scroll-margin-top:5rem; }
+.dq-hubsec__head { display:flex; align-items:center; gap:.875rem; padding-bottom:.75rem; border-bottom:1px solid var(--dq-border-subtle); flex-wrap:wrap; }
+.dq-hubsec__n { flex:none; display:grid; place-items:center; width:2.25rem; height:2.25rem; border-radius:var(--dq-radius-lg); background:var(--dq-accent-solid); color:var(--dq-text-on-accent); font-weight:700; font-size:var(--dq-f16, 1rem); }
+.dq-hubsec__titles { flex:1; min-width:12rem; }
+.dq-hubsec__h { font-size:calc(var(--dq-f20, 1.25rem) * var(--dq-font-scale)); font-weight:650; letter-spacing:-.01em; }
+.dq-hubsec__blurb { color:var(--dq-text-secondary); max-width:60rem; }
+.dq-hubsec__grid { display:grid; gap:1rem; grid-template-columns:repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); align-items:start; }

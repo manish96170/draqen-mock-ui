@@ -1,0 +1,3 @@
+.dq-draftbar { position:sticky; bottom:var(--dq-space-6); display:flex; align-items:center; gap:var(--dq-gap); padding:var(--dq-space-4) var(--dq-space-5);
+  background:var(--dq-bg-raised); border-radius:var(--dq-radius-lg); box-shadow:var(--dq-shadow-3); z-index:var(--dq-z-sticky); }
+.dq-draftbar__msg { flex:1; }

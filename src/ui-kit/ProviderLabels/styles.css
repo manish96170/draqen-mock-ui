@@ -1,0 +1,2 @@
+.dq-pl { display:grid; gap:var(--dq-space-3); min-width:0; } .dq-pl__chips { display:flex; flex-wrap:wrap; gap:var(--dq-space-3); align-items:center; }
+.dq-pl__none, .dq-pl__note { margin:0; font-size:var(--dq-f12); color:var(--dq-text-secondary); }

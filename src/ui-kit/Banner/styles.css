@@ -1,0 +1,8 @@
+.dq-banner { display:flex; align-items:center; gap:var(--dq-gap); padding:var(--dq-space-4) var(--dq-space-5); border-radius:var(--dq-radius-md); font-size:var(--dq-f13); }
+.dq-banner__body { flex:1; }
+.dq-banner--info { background:var(--dq-info-subtle); color:var(--dq-info-text); }
+.dq-banner--success { background:var(--dq-success-subtle); color:var(--dq-success-text); }
+.dq-banner--warning { background:var(--dq-warning-subtle); color:var(--dq-warning-text); }
+.dq-banner--danger { background:var(--dq-danger-subtle); color:var(--dq-danger-text); }
+.dq-banner--internal { background:var(--dq-internal-bg); color:var(--dq-internal-text); box-shadow:inset 0 0 0 1px var(--dq-internal-border); }
+.dq-banner__x { border:0; background:none; color:inherit; cursor:pointer; display:grid; }

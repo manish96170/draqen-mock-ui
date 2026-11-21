@@ -1,0 +1,5 @@
+.dq-swatches { display:inline-flex; gap:var(--dq-space-2); flex-wrap:wrap; }
+.dq-swatches__s { width:18px; height:18px; border-radius:50%; border:0; cursor:pointer; padding:0; }
+.dq-swatches__s.is-on { box-shadow:0 0 0 2px var(--dq-bg-surface), 0 0 0 4px var(--dq-text-primary); }
+.dq-swatches__s:focus-visible { outline:2px solid var(--dq-focus-ring); outline-offset:3px; }
+.dq-swatches__s:disabled { opacity:.4; cursor:not-allowed; }

@@ -1,0 +1,5 @@
+.dq-rvc { display:flex; flex-direction:column; gap:.5rem; padding-top:.75rem; border-top:1px dashed var(--dq-border-subtle); }
+.dq-rvc__row { display:flex; align-items:center; justify-content:space-between; gap:.75rem; }
+.dq-rvc__toggle { border:0; background:none; padding:.25rem .5rem; border-radius:var(--dq-radius-sm); color:var(--dq-text-link); cursor:pointer; font-size:var(--dq-f12); }
+.dq-rvc__toggle:hover { background:var(--dq-bg-hover); }
+.dq-rvc__preview { margin:0; font-size:var(--dq-f12); color:var(--dq-text-secondary); white-space:pre-wrap; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:3; line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }

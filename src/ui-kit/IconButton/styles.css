@@ -1,0 +1,6 @@
+.dq-iconbtn { display:inline-grid; place-items:center; width:var(--dq-control-h); height:var(--dq-control-h); min-width:var(--dq-hit-min,24px);
+  border:0; background:transparent; color:var(--dq-text-secondary); border-radius:var(--dq-radius-md); cursor:pointer; padding:0; }
+.dq-iconbtn--sm { width:var(--dq-control-h-sm); height:var(--dq-control-h-sm); }
+.dq-iconbtn:hover { background:var(--dq-bg-hover); color:var(--dq-text-primary); }
+.dq-iconbtn.is-active { background:var(--dq-bg-selected); color:var(--dq-accent-text); }
+.dq-iconbtn:disabled { opacity:.45; cursor:not-allowed; }

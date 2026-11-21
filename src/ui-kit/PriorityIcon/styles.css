@@ -1,0 +1,2 @@
+.dq-prio { flex:none; display:block; color:var(--dq-text-secondary); }
+.dq-prio--urgent { color:var(--dq-danger-solid); }

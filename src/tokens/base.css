@@ -1,0 +1,17 @@
+/* Element resets use :where() so they never out-rank (or tie with) component classes, whatever the stylesheet order. */
+.dq-root, :host {
+  font: 450 calc(var(--dq-font-size, 0.8125rem) * var(--dq-font-scale, 1))/1.5 var(--dq-font-sans);
+  color: var(--dq-text-primary); background: var(--dq-bg-app);
+  isolation: isolate; -webkit-font-smoothing: antialiased; text-size-adjust: 100%;
+  container: dq-app / inline-size;
+}
+:host { display: block; contain: content; }
+.dq-root *, .dq-root *::before, .dq-root *::after { box-sizing: border-box; }
+:where(.dq-root) :where(button, input, select, textarea) { font: inherit; color: inherit; }
+:where(.dq-root) :where(:focus-visible) { outline: 2px solid var(--dq-focus-ring); outline-offset: 2px; }
+:where(.dq-root) :where(h1,h2,h3,h4,p) { margin: 0; }
+:where(.dq-root) :where(a) { color: var(--dq-text-link); }
+:where(.dq-root) :where(ul,ol) { margin: 0; padding: 0; list-style: none; }
+.dq-sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.dq-tabular { font-variant-numeric: tabular-nums; }
+.dq-layers { position: relative; z-index: var(--dq-z-popover); }

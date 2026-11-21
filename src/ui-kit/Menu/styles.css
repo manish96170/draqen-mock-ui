@@ -1,0 +1,10 @@
+.dq-menu { padding:var(--dq-space-2); min-width:200px; outline:none; }
+.dq-menu__item { display:flex; align-items:center; gap:var(--dq-gap); height:var(--dq-row-h-sm); padding:0 var(--dq-pad-x); border-radius:var(--dq-radius-md); cursor:pointer; }
+.dq-menu__item.is-active { background:var(--dq-bg-hover); }
+.dq-menu__item.is-danger { color:var(--dq-danger-text); }
+.dq-menu__item.is-disabled { opacity:.5; cursor:not-allowed; }
+.dq-menu__label { flex:1; }
+.dq-menu__sep { height:1px; margin:var(--dq-space-2) 0; background:var(--dq-border-subtle); }
+.dq-ctx { position:fixed; inset:0; z-index:var(--dq-z-popover); }
+.dq-ctx__scrim { position:fixed; inset:0; }
+.dq-ctx__panel { position:fixed; left:inherit; top:inherit; }

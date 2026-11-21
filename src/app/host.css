@@ -1,0 +1,5 @@
+html, body, #host { height:100%; }
+.mock-host { display:flex; flex-direction:column; height:100vh; font:var(--dq-f13) system-ui, sans-serif; background:#e9eaee; }
+.mock-host__bar { display:flex; gap:20px; align-items:center; height:44px; padding:0 16px; background:#20232a; color:#fff; flex:none; }
+.mock-host__bar a { color:#9fb0ff; } .mock-host__spacer { flex:1; }
+.mock-host draqen-app { flex:1; min-height:0; }

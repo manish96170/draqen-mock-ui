@@ -1,0 +1,4 @@
+.dq-diff { margin:0; font:var(--dq-f12)/1.125rem var(--dq-font-mono); background:var(--dq-bg-sunken); border-radius:var(--dq-radius-md); overflow:auto; }
+.dq-diff__l { white-space:pre; padding:0 var(--dq-space-4); } .dq-diff__l span { display:inline-block; width:16px; color:var(--dq-text-tertiary); }
+.dq-diff__l--add { background:var(--dq-success-subtle); color:var(--dq-success-text); }
+.dq-diff__l--del { background:var(--dq-danger-subtle); color:var(--dq-danger-text); }

@@ -1,0 +1,7 @@
+.dq-doctree { display:flex; flex-direction:column; gap:var(--dq-space-4); max-width:960px; }
+.dq-doctree__h { font-size:var(--dq-f13); font-weight:600; margin:0 0 var(--dq-space-1); color:var(--dq-text-secondary); text-transform:uppercase; letter-spacing:.04em; }
+.dq-doctree__n { font-weight:400; margin-inline-start:6px; }
+.dq-doctree__list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:var(--dq-space-1); }
+.dq-doctree__a { display:flex; flex-direction:column; gap:2px; padding:8px 10px; border:1px solid var(--dq-border-subtle); border-radius:var(--dq-radius-md); color:var(--dq-text-primary); text-decoration:none; background:var(--dq-bg-surface); }
+.dq-doctree__a:hover { background:var(--dq-bg-hover); border-color:var(--dq-border-default); }
+.dq-doctree__hint { font-size:var(--dq-f12); color:var(--dq-text-secondary); font-family:var(--dq-font-mono); }

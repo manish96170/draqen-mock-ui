@@ -1,0 +1,5 @@
+.dq-mini { display:flex; align-items:center; gap:var(--dq-gap); width:100%; min-height:30px; padding:var(--dq-space-2) var(--dq-space-3); border:0; background:none; text-align:start; color:var(--dq-text-primary); }
+.dq-mini--click { cursor:pointer; } .dq-mini--click:hover { background:var(--dq-bg-hover); } .dq-mini.is-active { background:var(--dq-bg-selected); }
+.dq-mini__lead { display:flex; flex:none; } .dq-mini__key { flex:none; width:60px; font-size:var(--dq-f12); color:var(--dq-text-secondary); }
+.dq-mini__title { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dq-mini__meta { flex:none; font-size:var(--dq-f12); color:var(--dq-text-tertiary); }

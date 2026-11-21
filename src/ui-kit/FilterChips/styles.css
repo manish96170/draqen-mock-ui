@@ -1,0 +1,2 @@
+.dq-fchips { display:flex; flex-wrap:wrap; gap:var(--dq-space-3); align-items:center; }
+.dq-fchips__clear { border:0; background:none; color:var(--dq-text-secondary); cursor:pointer; font-size:var(--dq-f12); } .dq-fchips__clear:hover { text-decoration:underline; }

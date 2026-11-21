@@ -1,0 +1,28 @@
+.dq-root { height:100%; }
+.dq-keymap { display:contents; }
+.dq-shell { display:flex; height:100%; min-height:0; background:var(--dq-bg-app); outline:none; }
+.dq-shell__main { flex:1; min-width:0; display:flex; flex-direction:column; }
+.dq-shell__content { flex:1; min-height:0; overflow:auto; background:var(--dq-bg-surface); display:flex; flex-direction:column; }
+.dq-shell__content > * { flex:1 1 auto; min-height:0; }
+.dq-topbar { display:flex; align-items:center; gap:var(--dq-gap); height:var(--dq-row-h); padding:0 var(--dq-space-5); border-bottom:1px solid var(--dq-border-subtle); background:var(--dq-bg-app); z-index:var(--dq-z-topbar); }
+.dq-topbar__nav { display:flex; } .dq-topbar__spacer { flex:1; }
+.dq-topbar__bell { position:relative; display:inline-flex; }
+.dq-topbar__badge { position:absolute; top:0; inset-inline-end:0; min-width:14px; height:14px; font-size:var(--dq-f10); line-height:0.875rem; text-align:center; border-radius:7px; background:var(--dq-danger-solid); color:#fff; }
+.dq-shell__hint { position:fixed; inset-inline-start:50%; bottom:var(--dq-space-7); transform:translateX(-50%); padding:var(--dq-space-3) var(--dq-space-5); background:var(--dq-neutral-12); color:var(--dq-neutral-1); border-radius:var(--dq-radius-md); z-index:var(--dq-z-toast); }
+.dq-root.is-fullscreen { position:fixed; inset:0; z-index:var(--dq-z-fullscreen); }
+/* responsive: container queries on the app root (works embedded) */
+.dq-root { container:dq-app / inline-size; }
+@container dq-app (max-width: 40rem) {
+  .dq-sb { display:none; }
+  .dq-topbar { padding:0 var(--dq-space-3); gap:var(--dq-space-2); }
+  .dq-topbar__nav, .dq-topbar .dq-btn__kbd { display:none; }
+  .dq-shell__hint { display:none; }
+}
+@container dq-app (max-width: 40rem) {
+  .dq-topbar .dq-btn__label { display:none; }
+  .dq-topbar .dq-crumbs { min-width:0; overflow:hidden; white-space:nowrap; }
+  .dq-topbar .dq-crumbs li:not(:last-child) { display:none; }
+  .dq-lp__toolbar { padding:var(--dq-space-3) var(--dq-space-4); }
+  .dq-lp__toolbar .dq-input { width:auto !important; flex:1; min-width:0; }
+  .dq-lp__head { padding:0 var(--dq-space-4); }
+}

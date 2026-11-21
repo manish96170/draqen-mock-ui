@@ -1,0 +1,17 @@
+.dq-atile { display:flex; align-items:center; gap:.5rem; min-width:0; padding:.5rem .75rem; border:1px solid var(--dq-border-subtle); border-radius:var(--dq-radius-md); background:var(--dq-bg-surface);
+  color:var(--dq-text-primary); text-decoration:none; transition:background-color var(--dq-dur-fast), border-color var(--dq-dur-fast), transform var(--dq-dur-fast); min-height:var(--dq-hit-min, 2rem); }
+.dq-atile:hover { background:var(--dq-bg-hover); border-color:var(--dq-accent-solid); }
+.dq-atile__main { display:flex; flex-direction:column; min-width:0; flex:1; }
+.dq-atile__title { font-weight:500; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow-wrap:anywhere; }
+.dq-atile__hint { font-size:var(--dq-f12); color:var(--dq-text-secondary); font-family:var(--dq-font-mono); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dq-atile__meta { flex:none; font-size:var(--dq-f12); color:var(--dq-text-secondary); }
+.dq-atile__flag { flex:none; font-size:var(--dq-f11); padding:.05rem .4rem; border-radius:var(--dq-radius-full); background:var(--dq-warning-subtle); color:var(--dq-warning-text); }
+.dq-atile--unverified .dq-atile__flag { background:var(--dq-danger-subtle); color:var(--dq-danger-text); }
+.dq-atile--reviewed .dq-atile__flag { background:var(--dq-success-subtle); color:var(--dq-success-text); }
+.dq-atile__ico { flex:none; color:var(--dq-text-tertiary); }
+.dq-atile:hover .dq-atile__ico { color:var(--dq-accent-text); }
+.dq-atile--button { justify-content:center; width:fit-content; padding:0 1rem; height:var(--dq-control-h-lg); background:var(--dq-accent-solid); border-color:transparent; color:var(--dq-text-on-accent); border-radius:var(--dq-radius-md); }
+.dq-atile--button:hover { background:var(--dq-accent-solid-hover); border-color:transparent; }
+.dq-atile--button .dq-atile__main { flex:none; }
+.dq-atile--button .dq-atile__ico, .dq-atile--button:hover .dq-atile__ico { color:inherit; }
+@media (prefers-reduced-motion: reduce) { .dq-atile { transition:none; } }

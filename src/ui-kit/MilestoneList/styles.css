@@ -1,0 +1,7 @@
+.dq-ms { list-style:none; margin:0; padding:0; display:grid; }
+.dq-ms__row { display:grid; grid-template-columns:16px minmax(120px, 1fr) 90px 90px 120px 40px; align-items:center; gap:var(--dq-space-4); min-height:var(--dq-row-h); border-bottom:1px solid var(--dq-border-subtle); }
+.dq-ms__name { border:0; background:none; padding:0; text-align:start; font:inherit; color:var(--dq-text-primary); cursor:pointer; }
+.dq-ms__name:hover { text-decoration:underline; }
+.dq-ms__date, .dq-ms__pct { color:var(--dq-text-secondary); font-size:var(--dq-f12); }
+.dq-ms__pct { text-align:end; }
+@container dq-app (max-width: 40rem) { .dq-ms__row { grid-template-columns:16px minmax(0, 1fr) 64px 48px; } .dq-ms__row > :nth-child(n+5) { display:none; } }

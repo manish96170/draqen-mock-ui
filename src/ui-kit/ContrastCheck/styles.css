@@ -1,0 +1,2 @@
+.dq-contrast { display:inline-flex; align-items:center; gap:var(--dq-gap); }
+.dq-contrast__sample { padding:var(--dq-space-2) var(--dq-space-5); border-radius:var(--dq-radius-sm); font-weight:600; box-shadow:inset 0 0 0 1px var(--dq-border-default); }

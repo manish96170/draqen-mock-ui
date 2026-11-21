@@ -1,0 +1,6 @@
+.dq-dft { display:grid; gap:var(--dq-space-4); align-content:start; min-width:0; }
+.dq-dft__cats, .dq-dft__hide { display:flex; flex-wrap:wrap; gap:var(--dq-space-3); } .dq-dft__hide { flex-direction:column; align-items:flex-start; }
+.dq-dft__sum { margin:0; font-size:var(--dq-f12); color:var(--dq-text-secondary); }
+.dq-dft__f { display:inline-flex; align-items:center; gap:var(--dq-space-3); min-width:0; } .dq-dft__n { overflow:hidden; text-overflow:ellipsis; }
+.dq-dft__add { font:var(--dq-f11) var(--dq-font-mono); color:var(--dq-success-text); } .dq-dft__del { font:var(--dq-f11) var(--dq-font-mono); color:var(--dq-danger-text); }
+.dq-dft__f.is-dim { opacity:.65; } .dq-dft__thr { font:var(--dq-f11) var(--dq-font-mono); color:var(--dq-warning-text); }

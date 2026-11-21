@@ -1,0 +1,7 @@
+.dq-widget { height:100%; box-sizing:border-box; display:flex; flex-direction:column; background:var(--dq-bg-surface); border:1px solid var(--dq-border-subtle); border-radius:var(--dq-radius-lg); overflow:hidden; }
+.dq-widget__head { display:flex; justify-content:space-between; align-items:center; padding:var(--dq-space-3) var(--dq-space-5); border-bottom:1px solid var(--dq-border-subtle); }
+.dq-widget__head h3 { margin:0; font-size:var(--dq-f13); font-weight:600; }
+.dq-widget__actions { display:flex; gap:var(--dq-space-1); }
+.dq-widget__body { flex:1; min-height:0; overflow:auto; padding:var(--dq-space-5); }
+.dq-widget__foot { display:flex; justify-content:space-between; gap:var(--dq-space-4); padding:var(--dq-space-2) var(--dq-space-5); border-top:1px solid var(--dq-border-subtle); font-size:var(--dq-f11); color:var(--dq-text-tertiary); }
+.dq-widget__hidden { display:inline-flex; align-items:center; gap:var(--dq-space-2); margin-inline-start:auto; color:var(--dq-warning-11); }

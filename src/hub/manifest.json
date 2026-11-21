@@ -1,0 +1,3616 @@
+{
+ "version": 1,
+ "product": {
+  "name": "Draqen",
+  "tagline": "A self-hostable issue and project tracker: Linear speed, Jira workflow power, one deployment for many companies."
+ },
+ "stats": {
+  "routes": 98,
+  "personas": 12,
+  "components": 142,
+  "diagramsArch": 13,
+  "diagramsFlows": 16,
+  "diagramsJobs": 11,
+  "featureDocs": 32,
+  "adrs": 14,
+  "spikeBriefs": 12,
+  "spikeReports": 11,
+  "tables": 368,
+  "columns": 5256,
+  "atoms": 438,
+  "events": 823,
+  "entitlements": 95,
+  "workUnits": 1134,
+  "sessionDays": 1378,
+  "criticalPathUnits": 16,
+  "criticalPathDays": 22,
+  "diagrams": 40,
+  "artifacts": 259,
+  "cards": 48
+ },
+ "steps": [
+  {
+   "id": "plan",
+   "title": "Product and plan",
+   "blurb": "Start with the one-document plan, the review pack and the hand-off: what Draqen is and what you are asked to judge.",
+   "n": 1,
+   "cards": [
+    {
+     "id": "plan-for-review",
+     "title": "Plan for independent review",
+     "purpose": "The single document that explains what Draqen is, the key decisions, architecture, data model, security, features, delivery, spikes and costs.",
+     "why": "It is the one file a reviewer needs to challenge the whole design; section 12 lists the questions we want attacked.",
+     "questions": [
+      "Does the plan match what you want built, and what is wrong or stale? (PLAN 12-D)",
+      "Are 1,000+ units realistic for AI sessions given review capacity and the 20-40% rework allowance? (PLAN 12-13)",
+      "Which known weak spots (REVIEW-PACK 3) matter most to you?"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "51 KB",
+     "size": 52101,
+     "open": {
+      "label": "Open",
+      "url": "/#/diagram/PLAN-FOR-REVIEW",
+      "title": "Draqen: plan for independent design review"
+     },
+     "tiles": [
+      {
+       "title": "Draqen: plan for independent design review",
+       "url": "/#/diagram/PLAN-FOR-REVIEW",
+       "hint": "PLAN-FOR-REVIEW.md",
+       "size": 52101,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "review-pack",
+     "title": "Review pack",
+     "purpose": "What to review in which order, how to report findings, and the known weak spots.",
+     "why": "Defines the findings format (review-findings.md) and lists what we already know is weak.",
+     "questions": [
+      "Missing requirements or contradictory decisions? (REVIEW-PACK 1)",
+      "Which features should be cut or deferred to ship the smallest slice that replaces Linear for our own team? (PLAN 12-11)",
+      "Are the commercial rules defensible: seats that include customers, no credit for removed seats, 100-evaluation Free quota? (PLAN 12-18)"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "3 KB",
+     "size": 2902,
+     "open": {
+      "label": "Open",
+      "url": "/#/diagram/REVIEW-PACK",
+      "title": "Review pack for an independent reviewer (human or AI)"
+     },
+     "tiles": [
+      {
+       "title": "Review pack for an independent reviewer (human or AI)",
+       "url": "/#/diagram/REVIEW-PACK",
+       "hint": "REVIEW-PACK.md",
+       "size": 2902,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "handoff",
+     "title": "Hand-off and prompts",
+     "purpose": "Where things are, state of the work, owner decisions, the AWS spike runbook and the prompts for the next and the reviewing session.",
+     "why": "Shows what is done, what is running and what the next session will execute.",
+     "questions": [
+      "Does the plan match what you want built, and what is wrong or stale? (PLAN 12-D)",
+      "Are 1,000+ units realistic for AI sessions given review capacity and the 20-40% rework allowance? (PLAN 12-13)",
+      "Which known weak spots (REVIEW-PACK 3) matter most to you?"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "4 items · 32 KB",
+     "size": 33182,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/repo--HANDOFF",
+      "title": "Draqen HANDOFF (rewritten Nov 20 2026 for a fresh session with zero…"
+     },
+     "tiles": [
+      {
+       "title": "Draqen HANDOFF (rewritten Nov 20 2026 for a fresh session with zero…",
+       "url": "/#/diagram/repo--HANDOFF",
+       "hint": "repo: HANDOFF.md",
+       "size": 26815,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "NEXT-SESSION-PROMPT",
+       "url": "/#/diagram/repo--NEXT-SESSION-PROMPT",
+       "hint": "repo: NEXT-SESSION-PROMPT.md",
+       "size": 3192,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "GOLDFISH-REVIEW-PROMPT",
+       "url": "/#/diagram/repo--GOLDFISH-REVIEW-PROMPT",
+       "hint": "repo: GOLDFISH-REVIEW-PROMPT.md",
+       "size": 2154,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Draqen",
+       "url": "/#/diagram/repo--README",
+       "hint": "repo: README.md",
+       "size": 1021,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "vision",
+     "title": "Vision, scope and editions",
+     "purpose": "Goals and non-goals, feature catalogue, build phases, discovery answers and the Free/Pro/Plus/Enterprise proposal.",
+     "why": "Confirms the product promise before anything is coded; some parts are marked stale.",
+     "questions": [
+      "Missing requirements or contradictory decisions? (REVIEW-PACK 1)",
+      "Which features should be cut or deferred to ship the smallest slice that replaces Linear for our own team? (PLAN 12-11)",
+      "Are the commercial rules defensible: seats that include customers, no credit for removed seats, 100-evaluation Free quota? (PLAN 12-18)"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "6 items · 62 KB",
+     "size": 63703,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/00-vision",
+      "title": "Vision"
+     },
+     "tiles": [
+      {
+       "title": "Vision",
+       "url": "/#/diagram/00-vision",
+       "hint": "00-vision.md",
+       "size": 1326,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Feature catalog",
+       "url": "/#/diagram/02-feature-catalog",
+       "hint": "02-feature-catalog.md",
+       "size": 15993,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Phases (rewritten Nov 16 after discovery rounds 1-13)",
+       "url": "/#/diagram/04-phases",
+       "hint": "04-phases.md",
+       "size": 3721,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Discovery questions log",
+       "url": "/#/diagram/14-discovery-questions",
+       "hint": "14-discovery-questions.md",
+       "size": 23587,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Editions and plans (proposal for discussion)",
+       "url": "/#/diagram/16-editions-and-plans",
+       "hint": "16-editions-and-plans.md",
+       "size": 16950,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Draqen docs index (Nov 17)",
+       "url": "/#/diagram/README-docs-index",
+       "hint": "README-docs-index.md",
+       "size": 2126,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "research",
+     "title": "Benchmarks and competitors",
+     "purpose": "What we take from Linear, Jira and others, adopt-versus-build decisions and a Linear deep dive.",
+     "why": "Check that nothing table-stakes from Linear or Jira is missing or mis-scoped.",
+     "questions": [
+      "Does each page spec match what the mock shows, and what is missing?",
+      "Are empty, loading, error and permission-denied states specified for every page?",
+      "Which table-stakes behaviours versus Linear and Jira are missing or mis-scoped? (PLAN 12-15, 12-16)"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "4 items · 10 KB",
+     "size": 9847,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/01-benchmarks",
+      "title": "What we take from each tool"
+     },
+     "tiles": [
+      {
+       "title": "What we take from each tool",
+       "url": "/#/diagram/01-benchmarks",
+       "hint": "01-benchmarks.md",
+       "size": 1277,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Competitor analysis: adopt vs build",
+       "url": "/#/diagram/06-competitor-analysis",
+       "hint": "06-competitor-analysis.md",
+       "size": 4180,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Linear deep dive (from official docs)",
+       "url": "/#/diagram/07-linear-deep-dive",
+       "hint": "07-linear-deep-dive.md",
+       "size": 2025,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Plane reference lab (1 day, throwaway)",
+       "url": "/#/diagram/research--plane-lab",
+       "hint": "research/plane-lab.md",
+       "size": 2365,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ux",
+   "title": "UX mock",
+   "blurb": "Click through the running mock as each persona, then read the component catalogue and the UI specs.",
+   "n": 2,
+   "cards": [
+    {
+     "id": "mock-app",
+     "title": "The running mock",
+     "purpose": "Fake-data clickable prototype: 91 routes, 12 personas, plan locks, keyboard model and embed modes. Open it as any persona.",
+     "why": "You decide whether the UX is right before the real UI is built. The default landing is unchanged.",
+     "questions": [
+      "Is each page understandable in 5 seconds? Missing states or inconsistent patterns? (REVIEW-PACK 2)",
+      "Which screens feel heavier than Linear or Jira, and does Linear-level smoothness look plausible?",
+      "Accessibility, mobile and i18n coverage at launch: acceptable? (PLAN 12-17)"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "3 items",
+     "size": 0,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/",
+      "title": "Mock app (default landing)"
+     },
+     "tiles": [
+      {
+       "title": "Mock app (default landing)",
+       "url": "/#/",
+       "hint": "Admin, Enterprise",
+       "status": "draft",
+       "kind": "app"
+      },
+      {
+       "title": "Design map",
+       "url": "/#/design-map",
+       "hint": "every page, status, kit components used",
+       "status": "draft",
+       "kind": "app"
+      },
+      {
+       "title": "Design docs index",
+       "url": "/#/diagrams",
+       "hint": "diagrams and specs with search",
+       "status": "draft",
+       "kind": "app"
+      }
+     ],
+     "personas": true
+    },
+    {
+     "id": "demo-tour",
+     "title": "Ten-minute demo tour",
+     "purpose": "A scripted walk through shell, issue flow, gate prompt, plans, personas, portal, admin matrices, hidden counts, superadmin and embedding.",
+     "why": "The fastest way to see every important behaviour once; each step names what to press and what to look for.",
+     "questions": [
+      "Is each page understandable in 5 seconds? Missing states or inconsistent patterns? (REVIEW-PACK 2)",
+      "Which screens feel heavier than Linear or Jira, and does Linear-level smoothness look plausible?",
+      "Accessibility, mobile and i18n coverage at launch: acceptable? (PLAN 12-17)"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "38 KB",
+     "size": 39167,
+     "open": {
+      "label": "Open",
+      "url": "/#/diagram/mock--REVIEW",
+      "title": "Draqen mock UI: QA / integration review"
+     },
+     "tiles": [
+      {
+       "title": "Draqen mock UI: QA / integration review",
+       "url": "/#/diagram/mock--REVIEW",
+       "hint": "mock: REVIEW.md",
+       "size": 39167,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ],
+     "tour": true
+    },
+    {
+     "id": "catalog",
+     "title": "Component catalogue",
+     "purpose": "Every ui-kit component in every state, with the accessibility add-on (Ladle).",
+     "why": "Check that the design system is consistent and complete before pages multiply.",
+     "questions": [
+      "Is each page understandable in 5 seconds? Missing states or inconsistent patterns? (REVIEW-PACK 2)",
+      "Which screens feel heavier than Linear or Jira, and does Linear-level smoothness look plausible?",
+      "Accessibility, mobile and i18n coverage at launch: acceptable? (PLAN 12-17)"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "2 items · 24 KB",
+     "size": 24220,
+     "open": {
+      "label": "Open first item",
+      "url": "/catalog/",
+      "title": "Component catalogue (Ladle)"
+     },
+     "tiles": [
+      {
+       "title": "Component catalogue (Ladle)",
+       "url": "/catalog/",
+       "hint": "static build, a11y addon",
+       "status": "draft",
+       "kind": "app"
+      },
+      {
+       "title": "UI kit components (generated)",
+       "url": "/#/diagram/mock--COMPONENTS",
+       "hint": "mock: COMPONENTS.md",
+       "size": 24220,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "design-system",
+     "title": "Design system and shortcuts",
+     "purpose": "Tokens, components, accessibility roles, keyboard shortcuts, i18n keys, page inventory and the performance budget.",
+     "why": "These rules bind every UI work unit; contradictions here multiply later.",
+     "questions": [
+      "Is each page understandable in 5 seconds? Missing states or inconsistent patterns? (REVIEW-PACK 2)",
+      "Which screens feel heavier than Linear or Jira, and does Linear-level smoothness look plausible?",
+      "Accessibility, mobile and i18n coverage at launch: acceptable? (PLAN 12-17)"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "5 items · 325 KB",
+     "size": 332326,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/design-system",
+      "title": "Draqen design system (src/ui-kit) (draft v0.1)"
+     },
+     "tiles": [
+      {
+       "title": "Draqen design system (src/ui-kit) (draft v0.1)",
+       "url": "/#/diagram/design-system",
+       "hint": "design-system.md",
+       "size": 173788,
+       "status": "draft",
+       "statusNote": "draft for review. Related: ADR-003 (Shadow DOM web component), ADR-007 (TipTap schema), ADR-009 (i18n), ADR-012 (sync engine, smoothness rul"
+      },
+      {
+       "title": "Keyboard shortcuts (Linear-compatible defaults)",
+       "url": "/#/diagram/08-keyboard-shortcuts",
+       "hint": "08-keyboard-shortcuts.md",
+       "size": 31522,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "i18n architecture and key conventions (draft v0.1)",
+       "url": "/#/diagram/i18n-keys",
+       "hint": "i18n-keys.md",
+       "size": 109733,
+       "status": "draft",
+       "statusNote": "draft for review. Scope: everything about UI text, its keys, and how text is composed, loaded, formatted and translated. Builds on ADR-009 ("
+      },
+      {
+       "title": "UI pages inventory",
+       "url": "/#/diagram/13-ui-pages-inventory",
+       "hint": "13-ui-pages-inventory.md",
+       "size": 11961,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Performance budget (draft; speed is a product requirement)",
+       "url": "/#/diagram/15-performance-budget",
+       "hint": "15-performance-budget.md",
+       "size": 5322,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "ui-specs",
+     "title": "UI page specs",
+     "purpose": "One spec per page group: shell, issues, planning, customers and support, dashboards, admin and more.",
+     "why": "The reviewed spec behind every mock page; compare spec and mock side by side.",
+     "questions": [
+      "Does each page spec match what the mock shows, and what is missing?",
+      "Are empty, loading, error and permission-denied states specified for every page?",
+      "Which table-stakes behaviours versus Linear and Jira are missing or mis-scoped? (PLAN 12-15, 12-16)"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "24 items · 163 KB",
+     "size": 166810,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/ui--admin-access",
+      "title": "UI: Admin / Members, roles and access (reviewed)"
+     },
+     "tiles": [
+      {
+       "title": "UI: Admin / Members, roles and access (reviewed)",
+       "url": "/#/diagram/ui--admin-access",
+       "hint": "ui/admin-access.md",
+       "size": 9265,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "UI: Admin / Rules and gates (reviewed)",
+       "url": "/#/diagram/ui--admin-automation",
+       "hint": "ui/admin-automation.md",
+       "size": 7842,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "UI: Admin / Data: import, sync, export, audit, retention, translation…",
+       "url": "/#/diagram/ui--admin-data",
+       "hint": "ui/admin-data.md",
+       "size": 9071,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "UI: Admin / Fields configuration (reviewed)",
+       "url": "/#/diagram/ui--admin-fields",
+       "hint": "ui/admin-fields.md",
+       "size": 6113,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "UI: Admin / Integrations (Git, Slack, Teams, Email, Webhooks, API…",
+       "url": "/#/diagram/ui--admin-integrations",
+       "hint": "ui/admin-integrations.md",
+       "size": 7937,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "UI: Admin / SLA policies, calendars, escalations (draft v0.1)",
+       "url": "/#/diagram/ui--admin-sla",
+       "hint": "ui/admin-sla.md",
+       "size": 3466,
+       "status": "draft",
+       "statusNote": "draft from Nov 16 answers. Related: catalog G4, G7, G13; ui/customers-support.md; 11-data-model.md 3.x SLA tables."
+      },
+      {
+       "title": "UI: Admin / Team settings (reviewed)",
+       "url": "/#/diagram/ui--admin-teams",
+       "hint": "ui/admin-teams.md",
+       "size": 7805,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "UI: Admin / Workflows, statuses, issue types (reviewed)",
+       "url": "/#/diagram/ui--admin-workflow",
+       "hint": "ui/admin-workflow.md",
+       "size": 5851,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "UI: Admin / Workspace settings, terminology, blueprints, branding…",
+       "url": "/#/diagram/ui--admin-workspace",
+       "hint": "ui/admin-workspace.md",
+       "size": 14772,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "UI: Admin / Settings area (draft v0.1)",
+       "url": "/#/diagram/ui--admin",
+       "hint": "ui/admin.md",
+       "size": 4187,
+       "status": "draft",
+       "statusNote": "structure decided Nov 16; each sub-page gets its own doc later (ui/admin-.md)."
+      },
+      {
+       "title": "UI: Customers and Support agent workspace (reviewed)",
+       "url": "/#/diagram/ui--customers-support",
+       "hint": "ui/customers-support.md",
+       "size": 6722,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "UI: Dashboards and reports (reviewed)",
+       "url": "/#/diagram/ui--dashboards",
+       "hint": "ui/dashboards.md",
+       "size": 4673,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "UI: Inbox (draft v0.1)",
+       "url": "/#/diagram/ui--inbox",
+       "hint": "ui/inbox.md",
+       "size": 3830,
+       "status": "draft",
+       "statusNote": "draft from Nov 16 answers. Related: H1-H5 catalog, 08-keyboard-shortcuts.md, ADR-004 (queue), data model 3.7."
+      },
+      {
+       "title": "UI: Create issue (modal, inline, sub-issue) (draft v0.1)",
+       "url": "/#/diagram/ui--issue-create",
+       "hint": "ui/issue-create.md",
+       "size": 5819,
+       "status": "draft",
+       "statusNote": "draft from Nov 16 answers. Related: ui/issue-detail.md, ui/issue-list.md, 08-keyboard-shortcuts.md."
+      },
+      {
+       "title": "UI: Issue detail (peek panel and full page) (reviewed)",
+       "url": "/#/diagram/ui--issue-detail",
+       "hint": "ui/issue-detail.md",
+       "size": 9505,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "UI: Team issues page (list, table, board) (reviewed)",
+       "url": "/#/diagram/ui--issue-list",
+       "hint": "ui/issue-list.md",
+       "size": 6540,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "UI: Knowledge base and Documents (draft v0.1)",
+       "url": "/#/diagram/ui--knowledge-docs",
+       "hint": "ui/knowledge-docs.md",
+       "size": 6612,
+       "status": "draft",
+       "statusNote": "draft from Nov 16 answers. Related: ADR-007, ADR-009, ADR-008, catalog G11, M1."
+      },
+      {
+       "title": "UI: Planning: Projects, Cycles, Roadmap, Releases (reviewed)",
+       "url": "/#/diagram/ui--planning",
+       "hint": "ui/planning.md",
+       "size": 6321,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "UI: Personal preferences (draft v0.1)",
+       "url": "/#/diagram/ui--preferences",
+       "hint": "ui/preferences.md",
+       "size": 2761,
+       "status": "draft",
+       "statusNote": "draft from Nov 16 answers. Related: ui/shell.md, ui/inbox.md, Linear preferences doc, ADR-009."
+      },
+      {
+       "title": "UI design set: scope, launch slice, assumptions, spec template",
+       "url": "/#/diagram/ui--README-ui-set",
+       "hint": "ui/README-ui-set.md",
+       "size": 4689,
+       "status": "draft",
+       "statusNote": "short set-level page (added Nov 20, owner decisions N2 and N21 in features/DECISIONS-ANSWERED.md batch 12). The page specs in this folder de"
+      },
+      {
+       "title": "UI: Responsive layouts, tablet, phone, PWA, offline (draft v0.1)",
+       "url": "/#/diagram/ui--responsive-pwa",
+       "hint": "ui/responsive-pwa.md",
+       "size": 4105,
+       "status": "draft",
+       "statusNote": "draft from Nov 16 answers; launch slice applied Nov 20 (owner decisions N2, N7, N5, N12 in features/DECISIONS-ANSWERED.md batch 12). Launch "
+      },
+      {
+       "title": "UI: Reviews (list, PR page, issue PR panel, settings) (draft v0.1, F29)",
+       "url": "/#/diagram/ui--reviews",
+       "hint": "ui/reviews.md",
+       "size": 15175,
+       "status": "draft",
+       "statusNote": "draft from the Nov 18 owner decisions and Linear's diffs and code-and-reviews docs. Related: features/F29-code-reviews.md (contract, rules, "
+      },
+      {
+       "title": "UI: App shell and navigation (reviewed)",
+       "url": "/#/diagram/ui--shell",
+       "hint": "ui/shell.md",
+       "size": 6178,
+       "status": "reviewed",
+       "statusNote": "reviewed (shell); only minor open items in section 8. Related: ADR-003, ADR-006, 08-keyboard-shortcuts.md, 15-performance-budget.md."
+      },
+      {
+       "title": "UI: Saved views, Search, My issues / Home, Triage (reviewed)",
+       "url": "/#/diagram/ui--views-search-home",
+       "hint": "ui/views-search-home.md",
+       "size": 7571,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "mock-qa",
+     "title": "Mock QA reports",
+     "purpose": "Route-by-route QA review, modern-web audit, F29 mock coverage and the mock README.",
+     "why": "Shows what was tested (axe, crawl, keyboard, performance) and the known gaps.",
+     "questions": [
+      "Is each page understandable in 5 seconds? Missing states or inconsistent patterns? (REVIEW-PACK 2)",
+      "Which screens feel heavier than Linear or Jira, and does Linear-level smoothness look plausible?",
+      "Accessibility, mobile and i18n coverage at launch: acceptable? (PLAN 12-17)"
+     ],
+     "status": "reviewed",
+     "statusNote": "",
+     "meta": "4 items · 89 KB",
+     "size": 90918,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/mock--REVIEW",
+      "title": "Draqen mock UI: QA / integration review"
+     },
+     "tiles": [
+      {
+       "title": "Draqen mock UI: QA / integration review",
+       "url": "/#/diagram/mock--REVIEW",
+       "hint": "mock: REVIEW.md",
+       "size": 39167,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Modern web audit: draqen-mock-ui",
+       "url": "/#/diagram/mock--MODERN-WEB-AUDIT",
+       "hint": "mock: MODERN-WEB-AUDIT.md",
+       "size": 26971,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "F29 mock coverage",
+       "url": "/#/diagram/features--F29-mock-coverage",
+       "hint": "features/F29-mock-coverage.md",
+       "size": 12815,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Draqen mock UI (design-review prototype)",
+       "url": "/#/diagram/mock--README",
+       "hint": "mock: README.md",
+       "size": 11965,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arch",
+   "title": "Architecture diagrams",
+   "blurb": "System context, AWS deployment, backend modules, sync, security layers, tenancy, portability and the ADRs behind them.",
+   "n": 3,
+   "cards": [
+    {
+     "id": "diagrams-arch",
+     "title": "Architecture diagrams A01-A13",
+     "purpose": "System context, AWS deployment, backend modules, frontend, sync and realtime, security layers, write path, tenancy, environments, plans, multi-company, portability and the browser database.",
+     "why": "The pictures to attack for single points of failure and cost traps.",
+     "questions": [
+      "Single points of failure, cost traps, serverless pitfalls (connections, cold starts), multi-region? (REVIEW-PACK 3)",
+      "What breaks under burst, deploy canary, migration lock or long import jobs with one api Lambda at reserved concurrency 40? (PLAN 12-6)",
+      "Are the default-off switches enough to keep idle cost near the quoted figure? (PLAN 12-8)"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "13 items · 120 KB",
+     "size": 122611,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/diagrams--A01-system-context",
+      "title": "A01 System context"
+     },
+     "tiles": [
+      {
+       "title": "A01 System context",
+       "url": "/#/diagram/diagrams--A01-system-context",
+       "hint": "diagrams/A01-system-context.md",
+       "size": 5154,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "A02 AWS deployment",
+       "url": "/#/diagram/diagrams--A02-aws-deployment",
+       "hint": "diagrams/A02-aws-deployment.md",
+       "size": 10874,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "A03 Backend modules",
+       "url": "/#/diagram/diagrams--A03-backend-modules",
+       "hint": "diagrams/A03-backend-modules.md",
+       "size": 6929,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "A04 Frontend architecture",
+       "url": "/#/diagram/diagrams--A04-frontend-architecture",
+       "hint": "diagrams/A04-frontend-architecture.md",
+       "size": 5863,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "A05 Sync and realtime",
+       "url": "/#/diagram/diagrams--A05-sync-and-realtime",
+       "hint": "diagrams/A05-sync-and-realtime.md",
+       "size": 11968,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "A06 Security layers",
+       "url": "/#/diagram/diagrams--A06-security-layers",
+       "hint": "diagrams/A06-security-layers.md",
+       "size": 10226,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "A07 Data flow: write path",
+       "url": "/#/diagram/diagrams--A07-data-flow-write-path",
+       "hint": "diagrams/A07-data-flow-write-path.md",
+       "size": 7389,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "A08 Tenancy and data model map",
+       "url": "/#/diagram/diagrams--A08-tenancy-and-data-model-map",
+       "hint": "diagrams/A08-tenancy-and-data-model-map.md",
+       "size": 13234,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "A09 Environments and CI/CD",
+       "url": "/#/diagram/diagrams--A09-environments-and-cicd",
+       "hint": "diagrams/A09-environments-and-cicd.md",
+       "size": 7957,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "A10 Plans, licensing and ban lifecycle",
+       "url": "/#/diagram/diagrams--A10-plans-licensing-ban",
+       "hint": "diagrams/A10-plans-licensing-ban.md",
+       "size": 9617,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "A11 Multi-company deployment",
+       "url": "/#/diagram/diagrams--A11-multi-company-deployment",
+       "hint": "diagrams/A11-multi-company-deployment.md",
+       "size": 11066,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "A12 Portability: ports, adapters and deployment shapes",
+       "url": "/#/diagram/diagrams--A12-portability",
+       "hint": "diagrams/A12-portability.md",
+       "size": 7824,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "A13 Browser database (local-first store)",
+       "url": "/#/diagram/diagrams--A13-browser-database",
+       "hint": "diagrams/A13-browser-database.md",
+       "size": 14510,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "adrs",
+     "title": "Architecture decision records 001-014",
+     "purpose": "Database, backend language, embedding, queues, deployment, auth, rich text, authorization, i18n, API style, serverless, sync engine, multi-company tiers and portability.",
+     "why": "Each ADR is a commitment; ADR-013 is still Proposed.",
+     "questions": [
+      "Is each decision still right, and is its status (Accepted or Proposed) honest?",
+      "Which ADR would be most expensive to reverse after Wave 1?",
+      "Do any two ADRs contradict each other or a feature doc?"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "15 items · 104 KB",
+     "size": 106011,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/adr--001-addendum-neon",
+      "title": "ADR-001 addendum: environments"
+     },
+     "tiles": [
+      {
+       "title": "ADR-001 addendum: environments",
+       "url": "/#/diagram/adr--001-addendum-neon",
+       "hint": "adr/001-addendum-neon.md",
+       "size": 1355,
+       "status": "draft",
+       "statusNote": "Accepted (rewritten Nov 20 2026 after the owner decision \"Neon is the default database for all environments including production\")"
+      },
+      {
+       "title": "ADR-001: Database",
+       "url": "/#/diagram/adr--001-database",
+       "hint": "adr/001-database.md",
+       "size": 5582,
+       "status": "draft",
+       "statusNote": "Accepted for PostgreSQL; Neon is the default hosting for Postgres in all environments including production (owner decision Nov 20 2026, see "
+      },
+      {
+       "title": "ADR-002: Backend language and shape",
+       "url": "/#/diagram/adr--002-backend-language",
+       "hint": "adr/002-backend-language.md",
+       "size": 2166,
+       "status": "draft",
+       "statusNote": "Accepted (re-confirmed Nov 16 after weighing console-editable Node/Python; console editing dropped). See ADR-011."
+      },
+      {
+       "title": "ADR-003: UI stack and embedding",
+       "url": "/#/diagram/adr--003-ui-embedding",
+       "hint": "adr/003-ui-embedding.md",
+       "size": 9763,
+       "status": "draft",
+       "statusNote": "Accepted (Nov 20, owner: \"take your picks\"; it was binding since the Nov 17 build decisions and is now written down with its alternatives; t"
+      },
+      {
+       "title": "ADR-004: Webhook delivery queue and background jobs",
+       "url": "/#/diagram/adr--004-queue-and-jobs",
+       "hint": "adr/004-queue-and-jobs.md",
+       "size": 1299,
+       "status": "pending",
+       "statusNote": "Proposed"
+      },
+      {
+       "title": "ADR-005: Deployment, free tiers, easy updates",
+       "url": "/#/diagram/adr--005-deployment",
+       "hint": "adr/005-deployment.md",
+       "size": 2744,
+       "status": "pending",
+       "statusNote": "Proposed"
+      },
+      {
+       "title": "ADR-006: Authentication and routing inside the Shadow DOM component",
+       "url": "/#/diagram/adr--006-auth-and-routing",
+       "hint": "adr/006-auth-and-routing.md",
+       "size": 5458,
+       "status": "pending",
+       "statusNote": "Proposed"
+      },
+      {
+       "title": "ADR-007: Rich text storage",
+       "url": "/#/diagram/adr--007-rich-text",
+       "hint": "adr/007-rich-text.md",
+       "size": 4458,
+       "status": "pending",
+       "statusNote": "Accepted (JSON canonical), converters Proposed"
+      },
+      {
+       "title": "ADR-008: Authorization model",
+       "url": "/#/diagram/adr--008-authorization",
+       "hint": "adr/008-authorization.md",
+       "size": 4960,
+       "status": "pending",
+       "statusNote": "Proposed"
+      },
+      {
+       "title": "ADR-009: Languages and translation with a protected glossary",
+       "url": "/#/diagram/adr--009-i18n-translation",
+       "hint": "adr/009-i18n-translation.md",
+       "size": 4007,
+       "status": "pending",
+       "statusNote": "Proposed"
+      },
+      {
+       "title": "ADR-010: API style = REST + OpenAPI with Linear's conventions",
+       "url": "/#/diagram/adr--010-api-style",
+       "hint": "adr/010-api-style.md",
+       "size": 2625,
+       "status": "draft",
+       "statusNote": "Accepted (Nov 16). You asked for \"same as Linear\"; Linear's API is GraphQL, and you chose to keep REST and copy Linear's rules (pagination, "
+      },
+      {
+       "title": "ADR-011: AWS-serverless-first, Go, small files, local via Floci",
+       "url": "/#/diagram/adr--011-serverless-architecture",
+       "hint": "adr/011-serverless-architecture.md",
+       "size": 17404,
+       "status": "draft",
+       "statusNote": "Accepted (Nov 16): Go stays; console editing dropped; DB access configurable."
+      },
+      {
+       "title": "ADR-012: Local-first UI sync engine (the \"smoother than Linear\"…",
+       "url": "/#/diagram/adr--012-ui-sync-engine",
+       "hint": "adr/012-ui-sync-engine.md",
+       "size": 28950,
+       "status": "draft",
+       "statusNote": "Accepted (Nov 20, owner: \"take your picks\" on the Goldfish follow-up; first accepted by direction Nov 17: \"very smooth UI like Linear or smo"
+      },
+      {
+       "title": "ADR-013: Multi-company deployment and tenancy tiers (pooled, schema…",
+       "url": "/#/diagram/adr--013-multi-company-tenancy-tiers",
+       "hint": "adr/013-multi-company-tenancy-tiers.md",
+       "size": 10097,
+       "status": "pending",
+       "statusNote": "Proposed (Nov 20, owner request; needs owner review of section 8 before F00/F25 units start)"
+      },
+      {
+       "title": "ADR-014: Cloud portability through ports and adapters (AWS, GCP, OCI…",
+       "url": "/#/diagram/adr--014-cloud-portability-ports-and-adapters",
+       "hint": "adr/014-cloud-portability-ports-and-adapters.md",
+       "size": 5143,
+       "status": "pending",
+       "statusNote": "Proposed (Nov 20 2026), owner review pending. Details, audit and units: portability.md; diagrams diagrams/A12-portability.md; units features"
+      }
+     ]
+    },
+    {
+     "id": "architecture-docs",
+     "title": "Architecture write-ups",
+     "purpose": "Architecture draft, API conventions, repository layout, reuse architecture, multi-company deployment and cloud portability.",
+     "why": "Long-form reasoning behind the diagrams.",
+     "questions": [
+      "Single points of failure, cost traps, serverless pitfalls (connections, cold starts), multi-region? (REVIEW-PACK 3)",
+      "What breaks under burst, deploy canary, migration lock or long import jobs with one api Lambda at reserved concurrency 40? (PLAN 12-6)",
+      "Are the default-off switches enough to keep idle cost near the quoted figure? (PLAN 12-8)"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "6 items · 241 KB",
+     "size": 246920,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/03-architecture",
+      "title": "Architecture (draft)"
+     },
+     "tiles": [
+      {
+       "title": "Architecture (draft)",
+       "url": "/#/diagram/03-architecture",
+       "hint": "03-architecture.md",
+       "size": 1561,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "API conventions (REST, Linear-style rules)",
+       "url": "/#/diagram/12-api-conventions",
+       "hint": "12-api-conventions.md",
+       "size": 30846,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Repository layout (draqen-api and draqen-ui)",
+       "url": "/#/diagram/repo-layout",
+       "hint": "repo-layout.md",
+       "size": 10985,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Reuse architecture: shared building blocks, duplication rules, and…",
+       "url": "/#/diagram/reuse-architecture",
+       "hint": "reuse-architecture.md",
+       "size": 81253,
+       "status": "draft",
+       "statusNote": "proposal v1 for the integrator. Scope: reduce code volume by making every admin/work page a composition of shared blocks and every backend f"
+      },
+      {
+       "title": "Multi-company deployment: many companies on one deployment",
+       "url": "/#/diagram/multi-company-deployment",
+       "hint": "multi-company-deployment.md",
+       "size": 65678,
+       "status": "pending",
+       "statusNote": "Proposed (Nov 20). Decision record: adr/013-multi-company-tenancy-tiers.md. Diagrams: diagrams/A11-multi-company-deployment.md. Lifecycle fl"
+      },
+      {
+       "title": "Cloud portability: ports, adapters, deployment shapes (AWS, GCP, OCI…",
+       "url": "/#/diagram/portability",
+       "hint": "portability.md",
+       "size": 56597,
+       "status": "pending",
+       "statusNote": "proposal for owner review (Nov 20 2026). Decision record: adr/014-cloud-portability-ports-and-adapters.md. Diagrams: diagrams/A12-portabilit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flows",
+   "title": "Flows and jobs",
+   "blurb": "Sixteen end-to-end flows and eleven scheduler diagrams: race conditions, failure paths, runaway jobs.",
+   "n": 4,
+   "cards": [
+    {
+     "id": "flows",
+     "title": "Flow diagrams FL01-FL16",
+     "purpose": "Auth, issue lifecycle, comments, views and search, customers, service desk, rules, notifications, integrations, import, planning, docs, admin, billing, access control, company lifecycle.",
+     "why": "Where race conditions and missing failure paths hide.",
+     "questions": [
+      "Race conditions, missing failure paths, idempotency and ordering problems? (REVIEW-PACK 4)",
+      "Is the outbox-to-SQS relay safe on Lambda: who polls, ordering, duplicates, backlog after an outage? (PLAN 12-7)",
+      "Is the scheduler robust to DST and partial failure, and is any job a runaway risk?"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "16 items · 167 KB",
+     "size": 170615,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/diagrams--flows--FL01-auth-and-session",
+      "title": "FL01 Authentication and session flows"
+     },
+     "tiles": [
+      {
+       "title": "FL01 Authentication and session flows",
+       "url": "/#/diagram/diagrams--flows--FL01-auth-and-session",
+       "hint": "diagrams/flows/FL01-auth-and-session.md",
+       "size": 11686,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "FL02 Issue lifecycle flows",
+       "url": "/#/diagram/diagrams--flows--FL02-issue-lifecycle",
+       "hint": "diagrams/flows/FL02-issue-lifecycle.md",
+       "size": 11038,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "FL03 Comments, mentions and attachments",
+       "url": "/#/diagram/diagrams--flows--FL03-comments-and-attachments",
+       "hint": "diagrams/flows/FL03-comments-and-attachments.md",
+       "size": 7701,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "FL04 Views, search and filters",
+       "url": "/#/diagram/diagrams--flows--FL04-views-search-filters",
+       "hint": "diagrams/flows/FL04-views-search-filters.md",
+       "size": 7012,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "FL05 Customer portal and visibility",
+       "url": "/#/diagram/diagrams--flows--FL05-customer-and-visibility",
+       "hint": "diagrams/flows/FL05-customer-and-visibility.md",
+       "size": 10421,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "FL06 Service desk: email, SLA, CSAT and macros",
+       "url": "/#/diagram/diagrams--flows--FL06-service-desk-email-sla",
+       "hint": "diagrams/flows/FL06-service-desk-email-sla.md",
+       "size": 12558,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "FL07 Rules and automation",
+       "url": "/#/diagram/diagrams--flows--FL07-rules-and-automation",
+       "hint": "diagrams/flows/FL07-rules-and-automation.md",
+       "size": 11875,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "FL08 Notifications and realtime",
+       "url": "/#/diagram/diagrams--flows--FL08-notifications-and-realtime",
+       "hint": "diagrams/flows/FL08-notifications-and-realtime.md",
+       "size": 12964,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "FL09 Integrations: git, chat, webhooks",
+       "url": "/#/diagram/diagrams--flows--FL09-integrations",
+       "hint": "diagrams/flows/FL09-integrations.md",
+       "size": 9454,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "FL10 Import, sync and export",
+       "url": "/#/diagram/diagrams--flows--FL10-import-sync-export",
+       "hint": "diagrams/flows/FL10-import-sync-export.md",
+       "size": 10870,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "FL11 Planning: cycles, projects, roadmap and releases",
+       "url": "/#/diagram/diagrams--flows--FL11-planning",
+       "hint": "diagrams/flows/FL11-planning.md",
+       "size": 8633,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "FL12 Documents, knowledge base and translation",
+       "url": "/#/diagram/diagrams--flows--FL12-docs-kb-translation",
+       "hint": "diagrams/flows/FL12-docs-kb-translation.md",
+       "size": 10760,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "FL13 Admin configuration: drafts, blueprints and destructive changes",
+       "url": "/#/diagram/diagrams--flows--FL13-admin-config",
+       "hint": "diagrams/flows/FL13-admin-config.md",
+       "size": 10896,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "FL14 Billing, licence, trial, ban and superadmin",
+       "url": "/#/diagram/diagrams--flows--FL14-billing-licence-ban",
+       "hint": "diagrams/flows/FL14-billing-licence-ban.md",
+       "size": 12252,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "FL15 Access control",
+       "url": "/#/diagram/diagrams--flows--FL15-access-control",
+       "hint": "diagrams/flows/FL15-access-control.md",
+       "size": 11146,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "FL16 Company lifecycle: provision, move, suspend, export, delete…",
+       "url": "/#/diagram/diagrams--flows--FL16-company-lifecycle",
+       "hint": "diagrams/flows/FL16-company-lifecycle.md",
+       "size": 11349,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "jobs",
+     "title": "Jobs and scheduler diagrams",
+     "purpose": "Runtime topology, 24-hour and monthly timelines, SLA, retention, rollup, cycle, digest, lifecycle and audit chains, and observability.",
+     "why": "Check for runaway jobs, idempotency and what happens on DST or partial failure.",
+     "questions": [
+      "Race conditions, missing failure paths, idempotency and ordering problems? (REVIEW-PACK 4)",
+      "Is the outbox-to-SQS relay safe on Lambda: who polls, ordering, duplicates, backlog after an outage? (PLAN 12-7)",
+      "Is the scheduler robust to DST and partial failure, and is any job a runaway risk?"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "11 items · 11 KB",
+     "size": 11402,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/diagrams--jobs--01-runtime-topology",
+      "title": "01 Runtime topology"
+     },
+     "tiles": [
+      {
+       "title": "01 Runtime topology",
+       "url": "/#/diagram/diagrams--jobs--01-runtime-topology",
+       "hint": "diagrams/jobs/01-runtime-topology.md",
+       "size": 741,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "02 What runs when: 24 hours (UTC)",
+       "url": "/#/diagram/diagrams--jobs--02-timeline-24h",
+       "hint": "diagrams/jobs/02-timeline-24h.md",
+       "size": 2372,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "03 Monthly and long-cycle timeline",
+       "url": "/#/diagram/diagrams--jobs--03-timeline-monthly",
+       "hint": "diagrams/jobs/03-timeline-monthly.md",
+       "size": 1521,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "04 Chain: SLA tick to escalation, notification, email",
+       "url": "/#/diagram/diagrams--jobs--04-chain-sla-escalation",
+       "hint": "diagrams/jobs/04-chain-sla-escalation.md",
+       "size": 907,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "05 Chain: retention purge and partition management",
+       "url": "/#/diagram/diagrams--jobs--05-chain-retention-partitions",
+       "hint": "diagrams/jobs/05-chain-retention-partitions.md",
+       "size": 870,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "06 Chain: rollup refresh",
+       "url": "/#/diagram/diagrams--jobs--06-chain-rollups",
+       "hint": "diagrams/jobs/06-chain-rollups.md",
+       "size": 557,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "07 Chain: cycle auto-create and release jobs",
+       "url": "/#/diagram/diagrams--jobs--07-chain-cycles-releases",
+       "hint": "diagrams/jobs/07-chain-cycles-releases.md",
+       "size": 896,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "08 Chain: digests, scheduled exports and reports",
+       "url": "/#/diagram/diagrams--jobs--08-chain-digests-reports-exports",
+       "hint": "diagrams/jobs/08-chain-digests-reports-exports.md",
+       "size": 778,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "09 Chain: trial and ban lifecycle, seat snapshots, billing",
+       "url": "/#/diagram/diagrams--jobs--09-chain-lifecycle-billing",
+       "hint": "diagrams/jobs/09-chain-lifecycle-billing.md",
+       "size": 895,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "10 Chain: audit anchor and verify",
+       "url": "/#/diagram/diagrams--jobs--10-chain-audit-anchor",
+       "hint": "diagrams/jobs/10-chain-audit-anchor.md",
+       "size": 734,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "11 Operations: observe, alarm, kill switch",
+       "url": "/#/diagram/diagrams--jobs--11-ops-observability",
+       "hint": "diagrams/jobs/11-ops-observability.md",
+       "size": 1131,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "jobs-docs",
+     "title": "Jobs, schedulers and automation specs",
+     "purpose": "The scheduler design (class W jobs, local-hour hashing) and the rules and loops model.",
+     "why": "Automation counts against plan quotas and can run away; read the guard rails.",
+     "questions": [
+      "Race conditions, missing failure paths, idempotency and ordering problems? (REVIEW-PACK 4)",
+      "Is the outbox-to-SQS relay safe on Lambda: who polls, ordering, duplicates, backlog after an outage? (PLAN 12-7)",
+      "Is the scheduler robust to DST and partial failure, and is any job a runaway risk?"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "5 items · 110 KB",
+     "size": 112933,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/jobs-and-schedulers",
+      "title": "Jobs and schedulers: complete catalogue, timeline, chains…"
+     },
+     "tiles": [
+      {
+       "title": "Jobs and schedulers: complete catalogue, timeline, chains…",
+       "url": "/#/diagram/jobs-and-schedulers",
+       "hint": "jobs-and-schedulers.md",
+       "size": 100410,
+       "status": "draft",
+       "statusNote": "derived inventory plus resolution record. Nov 18: all gaps G1-G16 are resolved (section 11 states how and where); the binding text is now in"
+      },
+      {
+       "title": "Automation: Rules and Loops",
+       "url": "/#/diagram/09-automation-rules-and-loops",
+       "hint": "09-automation-rules-and-loops.md",
+       "size": 2758,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Draqen architecture diagrams",
+       "url": "/#/diagram/diagrams--README",
+       "hint": "diagrams/README.md",
+       "size": 5129,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Job and scheduler diagrams",
+       "url": "/#/diagram/diagrams--jobs--README",
+       "hint": "diagrams/jobs/README.md",
+       "size": 1223,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Flow diagrams",
+       "url": "/#/diagram/diagrams--flows--README",
+       "hint": "diagrams/flows/README.md",
+       "size": 3413,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "title": "Data model and DB explorer",
+   "blurb": "The offline database explorer, ER diagrams, table references, the six domain files and the merged permission and event catalogues.",
+   "n": 5,
+   "cards": [
+    {
+     "id": "db-explorer",
+     "title": "Database explorer",
+     "purpose": "Offline interactive explorer over 360 tables: search, domains, FK graph, lifecycle, isolation, shortest path between tables, stats.",
+     "why": "The fastest way to judge the model: follow keys between tables, spot orphans and missing tenancy columns.",
+     "questions": [
+      "Missing indexes, RLS holes, JSONB overuse, migration risks, naming drift? (REVIEW-PACK 5)",
+      "About 57 indexes on issues: write amplification and bulk update time acceptable? (PLAN 12-9)",
+      "What happens when the event or permission catalogue changes after launch? (PLAN 12-10)"
+     ],
+     "status": "draft",
+     "meta": "",
+     "size": 0,
+     "open": {
+      "label": "Open",
+      "url": "/db/explorer/",
+      "title": "Open the explorer"
+     },
+     "tiles": [
+      {
+       "title": "Open the explorer",
+       "url": "/db/explorer/",
+       "hint": "standalone, same server, rebuilt live from disk",
+       "status": "draft",
+       "kind": "app"
+      }
+     ]
+    },
+    {
+     "id": "db-er",
+     "title": "ER diagrams by subsystem",
+     "purpose": "Mermaid entity-relationship diagrams, split so each stays under about 25 tables.",
+     "why": "Visual check of relationships and tenant keys per area.",
+     "questions": [
+      "Missing indexes, RLS holes, JSONB overuse, migration risks, naming drift? (REVIEW-PACK 5)",
+      "About 57 indexes on issues: write amplification and bulk update time acceptable? (PLAN 12-9)",
+      "What happens when the event or permission catalogue changes after launch? (PLAN 12-10)"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "32 items · 279 KB",
+     "size": 285834,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/db--er--00-overview",
+      "title": "Draqen database: overview"
+     },
+     "tiles": [
+      {
+       "title": "Draqen database: overview",
+       "url": "/#/diagram/db--er--00-overview",
+       "hint": "db/er/00-overview.md",
+       "size": 14540,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Identity and access: Apps, API keys, OAuth, access tools, shares…",
+       "url": "/#/diagram/db--er--01-identity-access-apps-access-tools",
+       "hint": "db/er/01-identity-access-apps-access-tools.md",
+       "size": 13068,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Identity and access: Membership, invitations, organisations, teams",
+       "url": "/#/diagram/db--er--01-identity-access-membership-teams",
+       "hint": "db/er/01-identity-access-membership-teams.md",
+       "size": 8378,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Identity and access: Permissions, roles, groups",
+       "url": "/#/diagram/db--er--01-identity-access-roles-permissions",
+       "hint": "db/er/01-identity-access-roles-permissions.md",
+       "size": 5230,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Identity and access: Tenancy, users and authentication",
+       "url": "/#/diagram/db--er--01-identity-access-tenancy-users",
+       "hint": "db/er/01-identity-access-tenancy-users.md",
+       "size": 7517,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Issues core: Comments, reactions, mentions, files, attachments",
+       "url": "/#/diagram/db--er--02-issues-core-comments-files",
+       "hint": "db/er/02-issues-core-comments-files.md",
+       "size": 5593,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Issues core: Issues, types, counters, assignees, labels, relations",
+       "url": "/#/diagram/db--er--02-issues-core-issue-core",
+       "hint": "db/er/02-issues-core-issue-core.md",
+       "size": 9083,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Issues core: Checklists, worklogs, drafts, events, undo, security levels",
+       "url": "/#/diagram/db--er--02-issues-core-worklogs-events-security",
+       "hint": "db/er/02-issues-core-worklogs-events-security.md",
+       "size": 9692,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Workflow, fields, config: Terminology, blueprints, branding, regional",
+       "url": "/#/diagram/db--er--03-workflow-fields-config-blueprints-branding",
+       "hint": "db/er/03-workflow-fields-config-blueprints-branding.md",
+       "size": 6679,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Workflow, fields, config: Custom fields and field configuration",
+       "url": "/#/diagram/db--er--03-workflow-fields-config-custom-fields",
+       "hint": "db/er/03-workflow-fields-config-custom-fields.md",
+       "size": 7380,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Workflow, fields, config: Settings, drafts, versions, preferences",
+       "url": "/#/diagram/db--er--03-workflow-fields-config-settings-config",
+       "hint": "db/er/03-workflow-fields-config-settings-config.md",
+       "size": 6101,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Workflow, fields, config: Workflow engine",
+       "url": "/#/diagram/db--er--03-workflow-fields-config-workflow-engine",
+       "hint": "db/er/03-workflow-fields-config-workflow-engine.md",
+       "size": 6740,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Planning, views, content: Analytics rollups",
+       "url": "/#/diagram/db--er--04-planning-views-content-analytics",
+       "hint": "db/er/04-planning-views-content-analytics.md",
+       "size": 6547,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Planning, views, content: Cycles, releases, share links",
+       "url": "/#/diagram/db--er--04-planning-views-content-cycles-releases",
+       "hint": "db/er/04-planning-views-content-cycles-releases.md",
+       "size": 8973,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Planning, views, content: Dashboards",
+       "url": "/#/diagram/db--er--04-planning-views-content-dashboards",
+       "hint": "db/er/04-planning-views-content-dashboards.md",
+       "size": 5793,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Planning, views, content: Documents and collaboration",
+       "url": "/#/diagram/db--er--04-planning-views-content-documents",
+       "hint": "db/er/04-planning-views-content-documents.md",
+       "size": 9928,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Planning, views, content: Knowledge base and planning history",
+       "url": "/#/diagram/db--er--04-planning-views-content-knowledge-base",
+       "hint": "db/er/04-planning-views-content-knowledge-base.md",
+       "size": 9459,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Planning, views, content: Projects",
+       "url": "/#/diagram/db--er--04-planning-views-content-projects",
+       "hint": "db/er/04-planning-views-content-projects.md",
+       "size": 8423,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Planning, views, content: Saved views, favorites, recents",
+       "url": "/#/diagram/db--er--04-planning-views-content-views-favorites",
+       "hint": "db/er/04-planning-views-content-views-favorites.md",
+       "size": 6795,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Service desk: Customers, contacts, requests",
+       "url": "/#/diagram/db--er--05-service-desk-customers",
+       "hint": "db/er/05-service-desk-customers.md",
+       "size": 9217,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Service desk: Email channel, intake, presence",
+       "url": "/#/diagram/db--er--05-service-desk-email-intake",
+       "hint": "db/er/05-service-desk-email-intake.md",
+       "size": 9408,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Service desk: SLA policies, calendars, timers",
+       "url": "/#/diagram/db--er--05-service-desk-sla",
+       "hint": "db/er/05-service-desk-sla.md",
+       "size": 8397,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Service desk: Canned responses, macros, CSAT",
+       "url": "/#/diagram/db--er--05-service-desk-templates-csat",
+       "hint": "db/er/05-service-desk-templates-csat.md",
+       "size": 6669,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Automation, integrations, platform: Audit, retention, translation…",
+       "url": "/#/diagram/db--er--06-automation-integrations-platform-audit-retention-platform",
+       "hint": "db/er/06-automation-integrations-platform-audit-retention-platform.md",
+       "size": 11340,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Automation, integrations, platform: Multi-company control plane",
+       "url": "/#/diagram/db--er--06-automation-integrations-platform-control-plane",
+       "hint": "db/er/06-automation-integrations-platform-control-plane.md",
+       "size": 14331,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Automation, integrations, platform: Import, sync connectors, export",
+       "url": "/#/diagram/db--er--06-automation-integrations-platform-import-sync-export",
+       "hint": "db/er/06-automation-integrations-platform-import-sync-export.md",
+       "size": 11787,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Automation, integrations, platform: Integrations and Git",
+       "url": "/#/diagram/db--er--06-automation-integrations-platform-integrations-git",
+       "hint": "db/er/06-automation-integrations-platform-integrations-git.md",
+       "size": 10277,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Automation, integrations, platform: Licences, abuse state, code reviews",
+       "url": "/#/diagram/db--er--06-automation-integrations-platform-licensing-code-reviews",
+       "hint": "db/er/06-automation-integrations-platform-licensing-code-reviews.md",
+       "size": 11820,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Automation, integrations, platform: Plans, entitlements, usage, billing",
+       "url": "/#/diagram/db--er--06-automation-integrations-platform-plans-billing",
+       "hint": "db/er/06-automation-integrations-platform-plans-billing.md",
+       "size": 11299,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Automation, integrations, platform: Queue, outbox, sync id, idempotency",
+       "url": "/#/diagram/db--er--06-automation-integrations-platform-queue-outbox",
+       "hint": "db/er/06-automation-integrations-platform-queue-outbox.md",
+       "size": 5718,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Automation, integrations, platform: Channel routing and notifications",
+       "url": "/#/diagram/db--er--06-automation-integrations-platform-routing-notifications",
+       "hint": "db/er/06-automation-integrations-platform-routing-notifications.md",
+       "size": 8196,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Automation, integrations, platform: Rules engine and webhooks",
+       "url": "/#/diagram/db--er--06-automation-integrations-platform-rules-webhooks",
+       "hint": "db/er/06-automation-integrations-platform-rules-webhooks.md",
+       "size": 11456,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "db-tables",
+     "title": "Table reference",
+     "purpose": "Generated reference of every table and column per domain, plus the relationship list.",
+     "why": "Exact columns, keys, indexes and checks for each table.",
+     "questions": [
+      "Missing indexes, RLS holes, JSONB overuse, migration risks, naming drift? (REVIEW-PACK 5)",
+      "About 57 indexes on issues: write amplification and bulk update time acceptable? (PLAN 12-9)",
+      "What happens when the event or permission catalogue changes after launch? (PLAN 12-10)"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "7 items · 923 KB",
+     "size": 945643,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/db--tables--01-identity-access",
+      "title": "Identity and access: table reference (45 tables)"
+     },
+     "tiles": [
+      {
+       "title": "Identity and access: table reference (45 tables)",
+       "url": "/#/diagram/db--tables--01-identity-access",
+       "hint": "db/tables/01-identity-access.md",
+       "size": 124995,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Issues core: table reference (32 tables)",
+       "url": "/#/diagram/db--tables--02-issues-core",
+       "hint": "db/tables/02-issues-core.md",
+       "size": 100360,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Workflow, fields, config: table reference (35 tables)",
+       "url": "/#/diagram/db--tables--03-workflow-fields-config",
+       "hint": "db/tables/03-workflow-fields-config.md",
+       "size": 84046,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Planning, views, content: table reference (75 tables)",
+       "url": "/#/diagram/db--tables--04-planning-views-content",
+       "hint": "db/tables/04-planning-views-content.md",
+       "size": 185356,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Service desk: table reference (43 tables)",
+       "url": "/#/diagram/db--tables--05-service-desk",
+       "hint": "db/tables/05-service-desk.md",
+       "size": 114221,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Automation, integrations, platform: table reference (138 tables)",
+       "url": "/#/diagram/db--tables--06-automation-integrations-platform",
+       "hint": "db/tables/06-automation-integrations-platform.md",
+       "size": 316480,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Relationships",
+       "url": "/#/diagram/db--relationships",
+       "hint": "db/relationships.md",
+       "size": 20185,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "db-reports",
+     "title": "Database reports and fix list",
+     "purpose": "Extraction counts and warnings, the data-model fix list, the generator README and explorer test results.",
+     "why": "Shows what the generator found wrong in the docs and what is still to fix.",
+     "questions": [
+      "Missing indexes, RLS holes, JSONB overuse, migration risks, naming drift? (REVIEW-PACK 5)",
+      "About 57 indexes on issues: write amplification and bulk update time acceptable? (PLAN 12-9)",
+      "What happens when the event or permission catalogue changes after launch? (PLAN 12-10)"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "4 items · 50 KB",
+     "size": 50955,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/db--EXTRACT-REPORT",
+      "title": "Extract report"
+     },
+     "tiles": [
+      {
+       "title": "Extract report",
+       "url": "/#/diagram/db--EXTRACT-REPORT",
+       "hint": "db/EXTRACT-REPORT.md",
+       "size": 14234,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Data-model fix list (Nov 20)",
+       "url": "/#/diagram/db--DATA-MODEL-FIX-LIST",
+       "hint": "db/DATA-MODEL-FIX-LIST.md",
+       "size": 19833,
+       "status": "draft",
+       "statusNote": "applied and verified; all nine D-DB decisions resolved by the owner on Nov 20 (batch 14) (bash db/build.sh: 29/29 explorer tests pass, all M"
+      },
+      {
+       "title": "Draqen database: diagrams and explorer",
+       "url": "/#/diagram/db--README",
+       "hint": "db/README.md",
+       "size": 14646,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Explorer headless test results",
+       "url": "/#/diagram/db--screens--TEST-RESULTS",
+       "hint": "db/screens/TEST-RESULTS.md",
+       "size": 2242,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "data-model",
+     "title": "Data model: six domain files",
+     "purpose": "Conventions, identity and access, issues core, workflow and fields, planning and content, service desk, automation and platform. Very large: opened with a table of contents and lazy sections.",
+     "why": "The binding schema. 99-reconciliation overrides the domain files where they disagree.",
+     "questions": [
+      "Missing indexes, RLS holes, JSONB overuse, migration risks, naming drift? (REVIEW-PACK 5)",
+      "About 57 indexes on issues: write amplification and bulk update time acceptable? (PLAN 12-9)",
+      "What happens when the event or permission catalogue changes after launch? (PLAN 12-10)"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "11 items · 1.9 MB",
+     "size": 1998620,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/data-model--00-conventions",
+      "title": "Data model v0.3: conventions and ownership (binding for every domain…"
+     },
+     "tiles": [
+      {
+       "title": "Data model v0.3: conventions and ownership (binding for every domain…",
+       "url": "/#/diagram/data-model--00-conventions",
+       "hint": "data-model/00-conventions.md",
+       "size": 7706,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Data model v0.5 / 01: Identity and access",
+       "url": "/#/diagram/data-model--01-identity-access",
+       "hint": "data-model/01-identity-access.md",
+       "size": 284471,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Data model v0.4 (interview patches Nov 17, on top of the Nov 16…",
+       "url": "/#/diagram/data-model--02-issues-core",
+       "hint": "data-model/02-issues-core.md",
+       "size": 230152,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Data model v0.4 (interview patch P03, Nov 17): workflows, fields…",
+       "url": "/#/diagram/data-model--03-workflow-fields-config",
+       "hint": "data-model/03-workflow-fields-config.md",
+       "size": 250550,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Data model v0.4 / 04: planning, views, dashboards, analytics…",
+       "url": "/#/diagram/data-model--04-planning-views-content",
+       "hint": "data-model/04-planning-views-content.md",
+       "size": 348440,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Data model v0.4: service desk (05-service-desk.md)",
+       "url": "/#/diagram/data-model--05-service-desk",
+       "hint": "data-model/05-service-desk.md",
+       "size": 238126,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Data model v0.4: 06 automation, integrations, platform",
+       "url": "/#/diagram/data-model--06-automation-integrations-platform",
+       "hint": "data-model/06-automation-integrations-platform.md",
+       "size": 561578,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Interview patches (Nov 16-17): binding changes to apply per domain",
+       "url": "/#/diagram/data-model--96-interview-patches",
+       "hint": "data-model/96-interview-patches.md",
+       "size": 10805,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Decisions register (all open D- items)",
+       "url": "/#/diagram/data-model--98-decisions-register",
+       "hint": "data-model/98-decisions-register.md",
+       "size": 27019,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Cross-domain reconciliation rulings (binding, Nov 16)",
+       "url": "/#/diagram/data-model--99-reconciliation",
+       "hint": "data-model/99-reconciliation.md",
+       "size": 10795,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Data model (draft v0.1)",
+       "url": "/#/diagram/11-data-model",
+       "hint": "11-data-model.md",
+       "size": 28978,
+       "status": "pending",
+       "statusNote": "Proposed. Postgres 16+. Feature IDs refer to 02-feature-catalog.md. Phase tag: P1 = Phase 1 (MVP), P2 = later (tables can be created when th"
+      }
+     ]
+    },
+    {
+     "id": "catalogs",
+     "title": "Permission and event catalogues",
+     "purpose": "Merged permission atoms and events (generated), the merge report and the original base catalogues.",
+     "why": "Every action in the product is an atom and an event; naming drift here hurts everything.",
+     "questions": [
+      "Is every permission atom and event named consistently and granted to the right roles?",
+      "Are there events or atoms cited in docs but not registered, or registered but never used?",
+      "Does the merged catalogue change any decision made in a feature doc?"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "8 items · 1.5 MB",
+     "size": 1607294,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/catalogs--permissions.merged",
+      "title": "Permission atom catalogue (merged, generated)"
+     },
+     "tiles": [
+      {
+       "title": "Permission atom catalogue (merged, generated)",
+       "url": "/#/diagram/catalogs--permissions.merged",
+       "hint": "catalogs/permissions.merged.md",
+       "size": 136823,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Domain event catalogue (merged, generated)",
+       "url": "/#/diagram/catalogs--events.merged",
+       "hint": "catalogs/events.merged.md",
+       "size": 253857,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Catalogue merge report",
+       "url": "/#/diagram/catalogs--MERGE-REPORT",
+       "hint": "catalogs/MERGE-REPORT.md",
+       "size": 32572,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Catalogues: permission atoms and events",
+       "url": "/#/diagram/catalogs--README",
+       "hint": "catalogs/README.md",
+       "size": 7189,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Permission atom catalogue (draft v0.1)",
+       "url": "/#/diagram/catalogs--permissions",
+       "hint": "catalogs/permissions.md",
+       "size": 222294,
+       "status": "draft",
+       "statusNote": "draft for review. Owner: authorization (ADR-008). Binding name source for data-model/.md (\"permission atoms involved\") and catalogs/events.m"
+      },
+      {
+       "title": "Catalogue: domain events and outbox (v0.1)",
+       "url": "/#/diagram/catalogs--events",
+       "hint": "catalogs/events.md",
+       "size": 206624,
+       "status": "draft",
+       "statusNote": "draft for review. Binding for every domain file (data-model/00-conventions.md section 4: event types are <entity>.<verb> in the past tense)."
+      },
+      {
+       "title": "permissions.merged.yaml",
+       "url": "/files/permissions.merged.yaml",
+       "hint": "machine-readable",
+       "size": 226909,
+       "status": "draft",
+       "kind": "file"
+      },
+      {
+       "title": "events.merged.yaml",
+       "url": "/files/events.merged.yaml",
+       "hint": "machine-readable",
+       "size": 521026,
+       "status": "draft",
+       "kind": "file"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "browserdb",
+   "title": "Browser database (local-first store)",
+   "blurb": "The real per-user IndexedDB store of the sync engine: stores and keys, size model, quota and eviction, wipe and privacy. Not the server Postgres, not the mock demo store.",
+   "n": 6,
+   "cards": [
+    {
+     "id": "bdb-doc",
+     "title": "Browser database: design, limits and eviction",
+     "purpose": "The browser-side local-first store (IndexedDB, per user and workspace): what is and is not stored, 37 object stores and their keys, size model with S7 measurements, 50k/100k issue limits, quota thresholds, eviction ladder, multi-tab, wipe, encryption options, test plan and 15 decisions.",
+     "why": "This is what runs in every user's browser: check the privacy boundary, the eviction rules (never lose unsent edits) and the conflicts listed against F26 and ADR-012.",
+     "questions": [
+      "Missing indexes, RLS holes, JSONB overuse, migration risks, naming drift? (REVIEW-PACK 5)",
+      "About 57 indexes on issues: write amplification and bulk update time acceptable? (PLAN 12-9)",
+      "What happens when the event or permission catalogue changes after launch? (PLAN 12-10)"
+     ],
+     "status": "pending",
+     "statusNote": "proposed for owner review; the 11 conflicts with F26/ADR-012 were resolved Nov 20 in favour of ADR-012 (section 20.2) (design refinement of ",
+     "meta": "91 KB",
+     "size": 93259,
+     "open": {
+      "label": "Open",
+      "url": "/#/diagram/browser-database",
+      "title": "Browser database: the local-first store of the Draqen UI"
+     },
+     "tiles": [
+      {
+       "title": "Browser database: the local-first store of the Draqen UI",
+       "url": "/#/diagram/browser-database",
+       "hint": "browser-database.md",
+       "size": 93259,
+       "status": "pending",
+       "statusNote": "proposed for owner review; the 11 conflicts with F26/ADR-012 were resolved Nov 20 in favour of ADR-012 (section 20.2) (design refinement of "
+      }
+     ]
+    },
+    {
+     "id": "bdb-diagrams",
+     "title": "Browser database diagrams (A13)",
+     "purpose": "Layered architecture, object stores and keys, bootstrap/delta/outbox sequence, quota and eviction flow, multi-tab leader election, wipe and tombstone flow, lifecycle states and the size budget table.",
+     "why": "The pictures to attack: single points of failure in the leader, eviction of the wrong data, what happens on sign-out.",
+     "questions": [
+      "Missing indexes, RLS holes, JSONB overuse, migration risks, naming drift? (REVIEW-PACK 5)",
+      "About 57 indexes on issues: write amplification and bulk update time acceptable? (PLAN 12-9)",
+      "What happens when the event or permission catalogue changes after launch? (PLAN 12-10)"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "14 KB",
+     "size": 14510,
+     "open": {
+      "label": "Open",
+      "url": "/#/diagram/diagrams--A13-browser-database",
+      "title": "A13 Browser database (local-first store)"
+     },
+     "tiles": [
+      {
+       "title": "A13 Browser database (local-first store)",
+       "url": "/#/diagram/diagrams--A13-browser-database",
+       "hint": "diagrams/A13-browser-database.md",
+       "size": 14510,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "bdb-explorer",
+     "title": "Browser database explorer and size calculator",
+     "purpose": "Offline interactive explorer: store graph with keys, indexes and record examples, a size calculator (issues, comments, attachments, teams) with the quota thresholds, and an eviction simulator.",
+     "why": "Try your own workspace size and see when 70/85/95% quota and the 120 MB soft cap trigger.",
+     "questions": [
+      "Missing indexes, RLS holes, JSONB overuse, migration risks, naming drift? (REVIEW-PACK 5)",
+      "About 57 indexes on issues: write amplification and bulk update time acceptable? (PLAN 12-9)",
+      "What happens when the event or permission catalogue changes after launch? (PLAN 12-10)"
+     ],
+     "status": "draft",
+     "meta": "",
+     "size": 0,
+     "open": {
+      "label": "Open",
+      "url": "/browser-db/",
+      "title": "Open the browser database explorer"
+     },
+     "tiles": [
+      {
+       "title": "Open the browser database explorer",
+       "url": "/browser-db/",
+       "hint": "standalone, offline, same look as the DB explorer",
+       "status": "draft",
+       "kind": "app"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "title": "Security",
+   "blurb": "Defence in depth, issue security levels, leakage paths, ban policy and code-access risks.",
+   "n": 7,
+   "cards": [
+    {
+     "id": "security-layers",
+     "title": "Security layers and authorization",
+     "purpose": "Token, realm, account state, membership, authz, RLS and the visibility predicate, with the ADRs for auth routing and authorization.",
+     "why": "Visibility is in the SQL, never post-filtered: confirm no path bypasses it.",
+     "questions": [
+      "Find a path where restricted or internal data reaches a customer, guest or another workspace. (PLAN 12-1)",
+      "Does the customer predicate plus RLS stay correct for every combination of share, label, mode and security level? (PLAN 12-2)",
+      "Token handling, SSRF, XSS and the ban lock: any egress left open? (PLAN 12-4, 12-5)"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "5 items · 42 KB",
+     "size": 43476,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/diagrams--A06-security-layers",
+      "title": "A06 Security layers"
+     },
+     "tiles": [
+      {
+       "title": "A06 Security layers",
+       "url": "/#/diagram/diagrams--A06-security-layers",
+       "hint": "diagrams/A06-security-layers.md",
+       "size": 10226,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "ADR-006: Authentication and routing inside the Shadow DOM component",
+       "url": "/#/diagram/adr--006-auth-and-routing",
+       "hint": "adr/006-auth-and-routing.md",
+       "size": 5458,
+       "status": "pending",
+       "statusNote": "Proposed"
+      },
+      {
+       "title": "ADR-008: Authorization model",
+       "url": "/#/diagram/adr--008-authorization",
+       "hint": "adr/008-authorization.md",
+       "size": 4960,
+       "status": "pending",
+       "statusNote": "Proposed"
+      },
+      {
+       "title": "FL15 Access control",
+       "url": "/#/diagram/diagrams--flows--FL15-access-control",
+       "hint": "diagrams/flows/FL15-access-control.md",
+       "size": 11146,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "FL01 Authentication and session flows",
+       "url": "/#/diagram/diagrams--flows--FL01-auth-and-session",
+       "hint": "diagrams/flows/FL01-auth-and-session.md",
+       "size": 11686,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "security-features",
+     "title": "Security-sensitive feature docs",
+     "purpose": "Issue security levels, auth realms and sessions, members and roles, audit and retention, billing and ban, and code access (F29).",
+     "why": "Where leakage, abuse detection overreach and legal flags concentrate.",
+     "questions": [
+      "Is banning, export blocking and automation detection acceptable for customer-hosted installs? (REVIEW-PACK 3)",
+      "GDPR: ban versus export, retention and purge, translation providers, audit hash chain versus erasure? (PLAN 12-19)",
+      "Provider API mappings for F29 are from memory: who verifies them before build?"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "6 items · 833 KB",
+     "size": 852883,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/features--S1-issue-security-levels",
+      "title": "S1 Issue security levels (feature doc, reviewed by interview Nov 17)"
+     },
+     "tiles": [
+      {
+       "title": "S1 Issue security levels (feature doc, reviewed by interview Nov 17)",
+       "url": "/#/diagram/features--S1-issue-security-levels",
+       "hint": "features/S1-issue-security-levels.md",
+       "size": 5497,
+       "status": "reviewed",
+       "statusNote": "reviewed. Related: ADR-008, data-model/01..06, catalogs/permissions.md, catalogs/events.md, ui/dashboards.md, ui/views-search-home.md."
+      },
+      {
+       "title": "F01 Authentication, auth realms and sessions (feature doc v2)",
+       "url": "/#/diagram/features--F01-auth-realms-sessions",
+       "hint": "features/F01-auth-realms-sessions.md",
+       "size": 148450,
+       "status": "draft",
+       "statusNote": "ready to build. Owner modules: internal/auth (+ sub-packages), cmd/authorizer, UI src/features/auth/, src/features/admin-access/realms/, src"
+      },
+      {
+       "title": "F02 Members, roles and access",
+       "url": "/#/diagram/features--F02-members-roles-access",
+       "hint": "features/F02-members-roles-access.md",
+       "size": 223490,
+       "status": "draft",
+       "statusNote": "draft (conventions v2)"
+      },
+      {
+       "title": "F22 Audit log, retention, importance cleanup and issue security…",
+       "url": "/#/diagram/features--F22-audit-retention-security-levels",
+       "hint": "features/F22-audit-retention-security-levels.md",
+       "size": 111769,
+       "status": "draft",
+       "statusNote": "ready to build. Conventions: features/_CONVENTIONS-v2.md. Sources: data-model/06 12 (audit), 14 (retention), data-model/02 3.28 (security le"
+      },
+      {
+       "title": "F25 Billing, plans, entitlements, usage, licence, instance admin console",
+       "url": "/#/diagram/features--F25-billing-plans-instance-admin",
+       "hint": "features/F25-billing-plans-instance-admin.md",
+       "size": 174336,
+       "status": "draft",
+       "statusNote": "draft v2 (Nov 17). Conventions: features/_CONVENTIONS-v2.md. Owner modules: internal/billing, internal/entitlements (data-backed resolver), "
+      },
+      {
+       "title": "F29 Code reviews (Linear Diffs equivalent): Reviews list, in-app diff…",
+       "url": "/#/diagram/features--F29-code-reviews",
+       "hint": "features/F29-code-reviews.md",
+       "size": 189341,
+       "status": "draft",
+       "statusNote": "draft (v2 conventions). Phase 3-4, priority P1 (levels A, B) and P2 (level C). Stream 9 (integrations) for the backend, UI stream for pages."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "delivery",
+   "title": "Delivery plan, costs and pricing",
+   "blurb": "Feature docs, the generated build order and critical path, test and CI strategy, pricing and the cost model.",
+   "n": 8,
+   "cards": [
+    {
+     "id": "build-order",
+     "title": "Build order, units and critical path",
+     "purpose": "Generated global build order: every work unit with size, dependencies, waves, parallelism and the critical path; plus the parallel build plan.",
+     "why": "Tests whether the schedule is believable and where hidden coupling sits.",
+     "questions": [
+      "Gaps between docs, unrealistic units, hidden coupling? (REVIEW-PACK 7)",
+      "Does the critical path and the Wave 1 fan-out hold if F00:U00 interfaces change? (PLAN 12-12)",
+      "Which units are hidden-coupling hotspots, for example F04-U31 or the F26 and F17 contracts? (PLAN 12-13)"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "5 items · 1.7 MB",
+     "size": 1822649,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/19-build-order",
+      "title": "19. Global build order (generated)"
+     },
+     "tiles": [
+      {
+       "title": "19. Global build order (generated)",
+       "url": "/#/diagram/19-build-order",
+       "hint": "19-build-order.md",
+       "size": 28928,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Parallel build plan (elastic: as many sessions as can run safely)",
+       "url": "/#/diagram/18-parallel-build-plan",
+       "hint": "18-parallel-build-plan.md",
+       "size": 6746,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Working in parallel with many AI sessions",
+       "url": "/#/diagram/05-parallel-work",
+       "hint": "05-parallel-work.md",
+       "size": 1895,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "work-units.csv",
+       "url": "/files/work-units.csv",
+       "hint": "all units, spreadsheet",
+       "size": 506636,
+       "status": "draft",
+       "kind": "file"
+      },
+      {
+       "title": "work-units.json",
+       "url": "/files/work-units.json",
+       "hint": "machine-readable",
+       "size": 1278444,
+       "status": "draft",
+       "kind": "file"
+      }
+     ]
+    },
+    {
+     "id": "features",
+     "title": "Feature docs F00-F29 and S1",
+     "purpose": "One spec per feature with rules, data, API, UI, tests and the work-unit table; plus conventions, template, integration report and the F29 mock coverage.",
+     "why": "This is what builders will follow; gaps or duplicated logic between docs become bugs.",
+     "questions": [
+      "Gaps between docs, unrealistic units, hidden coupling? (REVIEW-PACK 7)",
+      "Does the critical path and the Wave 1 fan-out hold if F00:U00 interfaces change? (PLAN 12-12)",
+      "Which units are hidden-coupling hotspots, for example F04-U31 or the F26 and F17 contracts? (PLAN 12-13)"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "34 items · 4.6 MB",
+     "size": 4784806,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/features--F00-platform-kit",
+      "title": "F00 Platform kit: the Go backend foundation"
+     },
+     "tiles": [
+      {
+       "title": "F00 Platform kit: the Go backend foundation",
+       "url": "/#/diagram/features--F00-platform-kit",
+       "hint": "features/F00-platform-kit.md",
+       "size": 160776,
+       "status": "draft",
+       "statusNote": "draft for review (conventions v2). Module internal/platform/... plus cmd/{server,lambda,worker,scheduler}, tools/{gen,lint}, cmd/dq. This is"
+      },
+      {
+       "title": "F01 Authentication, auth realms and sessions (feature doc v2)",
+       "url": "/#/diagram/features--F01-auth-realms-sessions",
+       "hint": "features/F01-auth-realms-sessions.md",
+       "size": 148450,
+       "status": "draft",
+       "statusNote": "ready to build. Owner modules: internal/auth (+ sub-packages), cmd/authorizer, UI src/features/auth/, src/features/admin-access/realms/, src"
+      },
+      {
+       "title": "F02 Members, roles and access",
+       "url": "/#/diagram/features--F02-members-roles-access",
+       "hint": "features/F02-members-roles-access.md",
+       "size": 223490,
+       "status": "draft",
+       "statusNote": "draft (conventions v2)"
+      },
+      {
+       "title": "F03 Workspace, teams, blueprints, settings framework, draft/publish…",
+       "url": "/#/diagram/features--F03-workspace-teams-blueprints",
+       "hint": "features/F03-workspace-teams-blueprints.md",
+       "size": 149969,
+       "status": "draft",
+       "statusNote": "draft (v2 conventions). Phase 1, priority P0 (Wave 0/1 boundary: the settings and draft/publish frameworks are consumed by F-workflow, F-fie"
+      },
+      {
+       "title": "F04 Issues core: issue write model and the create flow",
+       "url": "/#/diagram/features--F04-issues-core",
+       "hint": "features/F04-issues-core.md",
+       "size": 186784,
+       "status": "draft",
+       "statusNote": "draft for review (conventions v2). Module internal/issues (backend) and src/features/issue-create/ (UI). Owner of tables: data-model/02-issu"
+      },
+      {
+       "title": "F05: Issue detail and collaboration (rich text, comments…",
+       "url": "/#/diagram/features--F05-issue-detail-collaboration",
+       "hint": "features/F05-issue-detail-collaboration.md",
+       "size": 118266,
+       "status": "draft",
+       "statusNote": "draft v1 (conventions v2). Sources: ui/issue-detail.md, ADR-007 (rich text), ADR-008 (authz), ADR-009 (translation), ADR-012 (sync/UI), data"
+      },
+      {
+       "title": "F06 Workflows, statuses, gates, custom fields and field configuration",
+       "url": "/#/diagram/features--F06-workflow-fields-gates",
+       "hint": "features/F06-workflow-fields-gates.md",
+       "size": 163372,
+       "status": "draft",
+       "statusNote": "draft for review. Conventions: features/_CONVENTIONS-v2.md. Data model owner: data-model/03-workflow-fields-config.md (sections 3.1-3.18, 4."
+      },
+      {
+       "title": "F07 Filters, query language, search, saved views, command menu…",
+       "url": "/#/diagram/features--F07-filters-search-views",
+       "hint": "features/F07-filters-search-views.md",
+       "size": 155121,
+       "status": "draft",
+       "statusNote": "ready for review. Feature IDs: F2 (filters), F4/F12 (AST + text query language, two-way builder), F5 (search), F9 (saved views), F10 (comman"
+      },
+      {
+       "title": "F08 Team issues page: list, table, board, timeline, graph layouts",
+       "url": "/#/diagram/features--F08-list-board-layouts",
+       "hint": "features/F08-list-board-layouts.md",
+       "size": 130437,
+       "status": "draft",
+       "statusNote": "draft for review (Nov 17). Follows features/_CONVENTIONS-v2.md. UI-heavy; the backend is small (view data endpoints, reorder, bulk, undo, pe"
+      },
+      {
+       "title": "F09 Triage, My issues, Home, favorites/recents, sidebar layout data",
+       "url": "/#/diagram/features--F09-triage-my-issues-home",
+       "hint": "features/F09-triage-my-issues-home.md",
+       "size": 110440,
+       "status": "draft",
+       "statusNote": "draft for review (conventions v2). Phase: 1 (triage, my issues, favorites, recents, navigation) and 2 (home widgets beyond the five core one"
+      },
+      {
+       "title": "F10 Projects and Roadmap",
+       "url": "/#/diagram/features--F10-projects-roadmap",
+       "hint": "features/F10-projects-roadmap.md",
+       "size": 124067,
+       "status": "draft",
+       "statusNote": "draft (conventions v2)"
+      },
+      {
+       "title": "F11 Cycles, releases, versions, jobs and schedulers (feature doc v2)",
+       "url": "/#/diagram/features--F11-cycles-releases",
+       "hint": "features/F11-cycles-releases.md",
+       "size": 117128,
+       "status": "draft",
+       "statusNote": "ready for build review. Conventions: features/_CONVENTIONS-v2.md. Sources read: data-model/04 sections 4, 6, 7, 8.1, 14a, 15, 17b; data-mode"
+      },
+      {
+       "title": "F12 Documents and collaborative editing (feature doc, v2 conventions)",
+       "url": "/#/diagram/features--F12-documents-collab-editing",
+       "hint": "features/F12-documents-collab-editing.md",
+       "size": 204395,
+       "status": "draft",
+       "statusNote": "draft for review. Owner modules: internal/docs (REST, versions, comments, templates, links, export), internal/collab (WebSocket protocol, co"
+      },
+      {
+       "title": "F13 Knowledge base (KB)",
+       "url": "/#/diagram/features--F13-knowledge-base",
+       "hint": "features/F13-knowledge-base.md",
+       "size": 161895,
+       "status": "draft",
+       "statusNote": "draft (v2 conventions)"
+      },
+      {
+       "title": "F14 Customers (customers, contacts, domains, requests and demand…",
+       "url": "/#/diagram/features--F14-customers",
+       "hint": "features/F14-customers.md",
+       "size": 195287,
+       "status": "draft",
+       "statusNote": "draft for build. Conventions: features/_CONVENTIONS-v2.md. Owner module: internal/customers (module tag desk, stream 7 of 18-parallel-build-"
+      },
+      {
+       "title": "F15 SLA policies, calendars and the clock engine (feature doc v2)",
+       "url": "/#/diagram/features--F15-sla-calendars",
+       "hint": "features/F15-sla-calendars.md",
+       "size": 158665,
+       "status": "draft",
+       "statusNote": "draft for review. Conventions: features/_CONVENTIONS-v2.md. Owners of data: data-model/05-service-desk.md section 4 (all sla_, calendars, ho"
+      },
+      {
+       "title": "F16 Support desk workspace and email channel",
+       "url": "/#/diagram/features--F16-support-desk-email",
+       "hint": "features/F16-support-desk-email.md",
+       "size": 154410,
+       "status": "draft",
+       "statusNote": "draft for build (conventions v2). Modules: internal/desk/ (queue, presence, composer, canned, macros, csat, merge hook, intake) and internal"
+      },
+      {
+       "title": "F17 Notifications, inbox and realtime (hybrid push + poll, sync…",
+       "url": "/#/diagram/features--F17-notifications-realtime",
+       "hint": "features/F17-notifications-realtime.md",
+       "size": 147336,
+       "status": "draft",
+       "statusNote": "draft (conventions v2). Phase: 1 (inbox, SSE, poll, sync server side), 2 (push, Slack/Teams, digests polish). Priority: P0. Stream: S6 backe"
+      },
+      {
+       "title": "F18 Rules engine (automation rules, Layer 1) and rule builder UI",
+       "url": "/#/diagram/features--F18-rules-engine",
+       "hint": "features/F18-rules-engine.md",
+       "size": 125323,
+       "status": "draft",
+       "statusNote": "draft (v2 conventions)"
+      },
+      {
+       "title": "F19 Webhooks, API keys, OAuth apps, rate limits, OpenAPI",
+       "url": "/#/diagram/features--F19-webhooks-api-keys-oauth",
+       "hint": "features/F19-webhooks-api-keys-oauth.md",
+       "size": 120965,
+       "status": "draft",
+       "statusNote": "draft for review. Related: 12-api-conventions.md sections 1-9, ui/admin-integrations.md sections 5-7, ui/preferences.md, ADR-004, ADR-008, A"
+      },
+      {
+       "title": "F20 Integrations: provider framework, Git, Slack, Microsoft Teams",
+       "url": "/#/diagram/features--F20-integrations-git-slack-teams",
+       "hint": "features/F20-integrations-git-slack-teams.md",
+       "size": 128637,
+       "status": "draft",
+       "statusNote": "draft (v2 conventions). Phase 2-3, priority P1. Stream 9 (automation and integrations) plus UI stream for admin pages and issue-detail panel"
+      },
+      {
+       "title": "F21 Import, sync connectors and export (feature doc v2)",
+       "url": "/#/diagram/features--F21-import-sync-export",
+       "hint": "features/F21-import-sync-export.md",
+       "size": 223219,
+       "status": "draft",
+       "statusNote": "ready to build. Owner module: internal/importer, internal/syncer, internal/exporter (06 tables, section 10 and 11). Written against _CONVENT"
+      },
+      {
+       "title": "F22 Audit log, retention, importance cleanup and issue security…",
+       "url": "/#/diagram/features--F22-audit-retention-security-levels",
+       "hint": "features/F22-audit-retention-security-levels.md",
+       "size": 111769,
+       "status": "draft",
+       "statusNote": "ready to build. Conventions: features/_CONVENTIONS-v2.md. Sources: data-model/06 12 (audit), 14 (retention), data-model/02 3.28 (security le"
+      },
+      {
+       "title": "F23 Dashboards, analytics and reporting (feature doc v2)",
+       "url": "/#/diagram/features--F23-dashboards-analytics",
+       "hint": "features/F23-dashboards-analytics.md",
+       "size": 162551,
+       "status": "draft",
+       "statusNote": "draft for review (Nov 17 2026). Feature IDs: I1-I6, I2/I4 of 02-feature-catalog.md; S1 dashboard contract. Sources: ui/dashboards.md, data-m"
+      },
+      {
+       "title": "F24 Content translation and protected glossary (feature doc…",
+       "url": "/#/diagram/features--F24-translation-glossary",
+       "hint": "features/F24-translation-glossary.md",
+       "size": 110169,
+       "status": "draft",
+       "statusNote": "ready to build. Sources: ADR-009, ui/admin-data.md section 6, data-model/06 section 15 (glossaries, glossary_entries, translation_providers,"
+      },
+      {
+       "title": "F25 Billing, plans, entitlements, usage, licence, instance admin console",
+       "url": "/#/diagram/features--F25-billing-plans-instance-admin",
+       "hint": "features/F25-billing-plans-instance-admin.md",
+       "size": 174336,
+       "status": "draft",
+       "statusNote": "draft v2 (Nov 17). Conventions: features/_CONVENTIONS-v2.md. Owner modules: internal/billing, internal/entitlements (data-backed resolver), "
+      },
+      {
+       "title": "F26 UI shell, <draqen-app> element and local-first sync engine…",
+       "url": "/#/diagram/features--F26-ui-shell-sync-engine",
+       "hint": "features/F26-ui-shell-sync-engine.md",
+       "size": 196377,
+       "status": "draft",
+       "statusNote": "ready for review. Owner: UI foundation (repo draqen-ui, folder src/platform/). Every other UI feature doc builds on the interfaces in sectio"
+      },
+      {
+       "title": "F27: Infrastructure, deployment, CI/CD, DR and observability",
+       "url": "/#/diagram/features--F27-infra-deploy-observability",
+       "hint": "features/F27-infra-deploy-observability.md",
+       "size": 225431,
+       "status": "draft",
+       "statusNote": "draft for review. Follows _CONVENTIONS-v2.md. Code paths are relative to the draqen-api/ repo (ADR-002 layout) unless stated. Prices and pla"
+      },
+      {
+       "title": "F28: SDKs (JS, Python, Go), dq CLI, MCP server, API explorer…",
+       "url": "/#/diagram/features--F28-sdks-cli-mcp-explorer",
+       "hint": "features/F28-sdks-cli-mcp-explorer.md",
+       "size": 116016,
+       "status": "draft",
+       "statusNote": "draft for review (Nov 17, 2026). Follows _CONVENTIONS-v2.md. Sources read: 12-api-conventions.md (sections 1-14), ADR-002, 007, 008, 010, 01"
+      },
+      {
+       "title": "F29 Code reviews (Linear Diffs equivalent): Reviews list, in-app diff…",
+       "url": "/#/diagram/features--F29-code-reviews",
+       "hint": "features/F29-code-reviews.md",
+       "size": 189341,
+       "status": "draft",
+       "statusNote": "draft (v2 conventions). Phase 3-4, priority P1 (levels A, B) and P2 (level C). Stream 9 (integrations) for the backend, UI stream for pages."
+      },
+      {
+       "title": "F30 Archive tiering: cold storage for old closed issues",
+       "url": "/#/diagram/features--F30-archive-tiering",
+       "hint": "features/F30-archive-tiering.md",
+       "size": 54690,
+       "status": "draft",
+       "statusNote": "draft (v2 conventions). Phase 3, priority P1, stream S2 (issues platform) with a small UI part. Written Nov 20 2026 on the owner's binding d"
+      },
+      {
+       "title": "Integration report (feature docs, cross-feature interfaces)",
+       "url": "/#/diagram/features--INTEGRATION-REPORT",
+       "hint": "features/INTEGRATION-REPORT.md",
+       "size": 27618,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Feature docs index",
+       "url": "/#/diagram/features--README",
+       "hint": "features/README.md",
+       "size": 2579,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "S1 Issue security levels (feature doc, reviewed by interview Nov 17)",
+       "url": "/#/diagram/features--S1-issue-security-levels",
+       "hint": "features/S1-issue-security-levels.md",
+       "size": 5497,
+       "status": "reviewed",
+       "statusNote": "reviewed. Related: ADR-008, data-model/01..06, catalogs/permissions.md, catalogs/events.md, ui/dashboards.md, ui/views-search-home.md."
+      }
+     ]
+    },
+    {
+     "id": "test-ci",
+     "title": "Testing, CI and reuse",
+     "purpose": "Test pyramid, leakage and RLS tests, CI pipeline, Floci stage, canary deploys, environment budgets and the reuse architecture.",
+     "why": "Evidence plan for security and quality; a plan without tests is a wish.",
+     "questions": [
+      "Untested risk areas? Are leakage, RLS and sync-tombstone tests really release blockers? (REVIEW-PACK 8)",
+      "Do CI budgets and the merge train fit the team, and is Floci enough as the integration backbone?",
+      "Environment budgets differ between D-ci-6 and F27: which is right? (PLAN risk R14)"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "3 items · 202 KB",
+     "size": 206571,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/testing-strategy",
+      "title": "Testing strategy (binding for every work unit)"
+     },
+     "tiles": [
+      {
+       "title": "Testing strategy (binding for every work unit)",
+       "url": "/#/diagram/testing-strategy",
+       "hint": "testing-strategy.md",
+       "size": 61920,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "CI/CD, environments and delivery (binding for F1 and every unit)",
+       "url": "/#/diagram/ci-cd",
+       "hint": "ci-cd.md",
+       "size": 63398,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Reuse architecture: shared building blocks, duplication rules, and…",
+       "url": "/#/diagram/reuse-architecture",
+       "hint": "reuse-architecture.md",
+       "size": 81253,
+       "status": "draft",
+       "statusNote": "proposal v1 for the integrator. Scope: reduce code volume by making every admin/work page a composition of shared blocks and every backend f"
+      }
+     ]
+    },
+    {
+     "id": "pricing",
+     "title": "Pricing and cost model",
+     "purpose": "Per-environment AWS cost model, per-company cost, plan pricing and the spreadsheet behind it.",
+     "why": "Decides whether the commercial plan and the idle cost hold up.",
+     "questions": [
+      "Are the cost numbers (SSE on Lambda, multi-region, RDS Proxy) realistic? Which are estimates only? (REVIEW-PACK 3)",
+      "Are Free, Pro, Plus and Enterprise limits commercially defensible? (PLAN 12-18)",
+      "Does the idle cost stay low enough per company in the multi-company deployment?"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "4 items · 215 KB",
+     "size": 220604,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/pricing-and-cost-model",
+      "title": "Pricing and cost model (proposal, Nov 20 2026)"
+     },
+     "tiles": [
+      {
+       "title": "Pricing and cost model (proposal, Nov 20 2026)",
+       "url": "/#/diagram/pricing-and-cost-model",
+       "hint": "pricing-and-cost-model.md",
+       "size": 60429,
+       "status": "draft",
+       "statusNote": "PROPOSAL for the owner. Nothing here is a decision except where it quotes a decided document. Author: cost/pricing subagent. All numbers are"
+      },
+      {
+       "title": "pricing-model.csv",
+       "url": "/files/pricing-model.csv",
+       "hint": "spreadsheet",
+       "size": 77547,
+       "status": "draft",
+       "kind": "file"
+      },
+      {
+       "title": "Editions and plans (proposal for discussion)",
+       "url": "/#/diagram/16-editions-and-plans",
+       "hint": "16-editions-and-plans.md",
+       "size": 16950,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Multi-company deployment: many companies on one deployment",
+       "url": "/#/diagram/multi-company-deployment",
+       "hint": "multi-company-deployment.md",
+       "size": 65678,
+       "status": "pending",
+       "statusNote": "Proposed (Nov 20). Decision record: adr/013-multi-company-tenancy-tiers.md. Diagrams: diagrams/A11-multi-company-deployment.md. Lifecycle fl"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spikes",
+   "title": "Spikes and risks",
+   "blurb": "Eleven spike briefs and reports with their verdicts, and what is still unverified or pending real AWS.",
+   "n": 9,
+   "cards": [
+    {
+     "id": "spike-s1",
+     "title": "S1 Floci as CI integration backbone",
+     "purpose": ">= 80% checklist, Go arm64 Lambda + API GW v2 authorizer + SQS + Scheduler pass, full stack up <= 90 s, 20 green runs, flake < 5%",
+     "why": "GO-WITH-FALLBACK",
+     "questions": [
+      "Are the thresholds sensible, and does the measured result really meet them?",
+      "What still needs real AWS or a real browser before the verdict can be trusted? (PLAN 12-14)",
+      "Should this spike gate Wave 1, or can F00 start before it?"
+     ],
+     "status": "unverified",
+     "statusNote": "Time box 2 d",
+     "verdict": "GO-WITH-FALLBACK",
+     "meta": "2 items · 38 KB",
+     "size": 38842,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/spikes--S1-floci-verification",
+      "title": "S1: Floci verification (Wave 0, Spike A, 2 days)"
+     },
+     "tiles": [
+      {
+       "title": "S1: Floci verification (Wave 0, Spike A, 2 days)",
+       "url": "/#/diagram/spikes--S1-floci-verification",
+       "hint": "brief",
+       "size": 11640,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "S1 Floci verification report",
+       "url": "/#/diagram/spikes--reports--S1-report",
+       "hint": "report",
+       "size": 27202,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "spike-s2",
+     "title": "S2 Yjs collab transport (Lambda WS / container / lock)",
+     "purpose": "S-1..S-11 of F12 10.4: p95 < 1 s, 100% convergence, cost <= $0.10/editor-hour",
+     "why": "GO (optional collab)",
+     "questions": [
+      "Are the thresholds sensible, and does the measured result really meet them?",
+      "What still needs real AWS or a real browser before the verdict can be trusted? (PLAN 12-14)",
+      "Should this spike gate Wave 1, or can F00 start before it?"
+     ],
+     "status": "unverified",
+     "statusNote": "Time box 6 d",
+     "verdict": "GO",
+     "meta": "2 items · 28 KB",
+     "size": 28583,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/spikes--S2-collab-websocket",
+      "title": "S2: Collaborative editing transport (Wave 0, Spike B = F12 unit…"
+     },
+     "tiles": [
+      {
+       "title": "S2: Collaborative editing transport (Wave 0, Spike B = F12 unit…",
+       "url": "/#/diagram/spikes--S2-collab-websocket",
+       "hint": "brief",
+       "size": 9755,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "S2 Collab transport report",
+       "url": "/#/diagram/spikes--reports--S2-report",
+       "hint": "report",
+       "size": 18828,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "spike-s2b",
+     "title": "S2b Lock default + polling",
+     "purpose": "45 scripted and browser checks: one acquire winner in 100, crash freed <= expiry, takeover, stale-save rejection, crash recovery, partition, polling p95 <= interval + 0.3",
+     "why": "GO",
+     "questions": [
+      "Are the thresholds sensible, and does the measured result really meet them?",
+      "What still needs real AWS or a real browser before the verdict can be trusted? (PLAN 12-14)",
+      "Should this spike gate Wave 1, or can F00 start before it?"
+     ],
+     "status": "unverified",
+     "statusNote": "Time box n/a",
+     "verdict": "GO",
+     "meta": "21 KB",
+     "size": 21806,
+     "open": {
+      "label": "Open",
+      "url": "/#/diagram/spikes--reports--S2b-report",
+      "title": "S2b Lock-mode default and polling-only realtime report"
+     },
+     "tiles": [
+      {
+       "title": "S2b Lock-mode default and polling-only realtime report",
+       "url": "/#/diagram/spikes--reports--S2b-report",
+       "hint": "report",
+       "size": 21806,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "spike-s3",
+     "title": "S3 TipTap/ProseMirror inside Shadow DOM",
+     "purpose": "100% P0 cases pass in Chromium, Firefox, WebKit inside shadow root",
+     "why": "open shadow root",
+     "questions": [
+      "Are the thresholds sensible, and does the measured result really meet them?",
+      "What still needs real AWS or a real browser before the verdict can be trusted? (PLAN 12-14)",
+      "Should this spike gate Wave 1, or can F00 start before it?"
+     ],
+     "status": "draft",
+     "statusNote": "Time box 3 d",
+     "verdict": "GO",
+     "meta": "2 items · 28 KB",
+     "size": 29039,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/spikes--S3-tiptap-shadow-dom",
+      "title": "S3: TipTap / ProseMirror inside Shadow DOM (Wave 0, D-ds-8, 3 days)"
+     },
+     "tiles": [
+      {
+       "title": "S3: TipTap / ProseMirror inside Shadow DOM (Wave 0, D-ds-8, 3 days)",
+       "url": "/#/diagram/spikes--S3-tiptap-shadow-dom",
+       "hint": "brief",
+       "size": 9498,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "S3 TipTap Shadow DOM report",
+       "url": "/#/diagram/spikes--reports--S3-report",
+       "hint": "report",
+       "size": 19541,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "spike-s4",
+     "title": "S4 Go Lambda cold start + DB modes",
+     "purpose": "cold p50 < 150 / p95 < 300 / p99 < 500 ms; first query p95 < 500 ms (rds) / < 600 ms (neon, wake reported separately); zero connection errors at burst 500",
+     "why": "RDS and Lambda arms first; Neon arm PENDING the owner's Neon key, UNMEASURED; Neon is the DEFAULT database, owner decision Nov 20)",
+     "questions": [
+      "Are the thresholds sensible, and does the measured result really meet them?",
+      "What still needs real AWS or a real browser before the verdict can be trusted? (PLAN 12-14)",
+      "Should this spike gate Wave 1, or can F00 start before it?"
+     ],
+     "status": "pending",
+     "statusNote": "Time box 2 d",
+     "verdict": "PENDING",
+     "meta": "16 KB",
+     "size": 16208,
+     "open": {
+      "label": "Open",
+      "url": "/#/diagram/spikes--S4-lambda-coldstart-db",
+      "title": "S4: Lambda cold start and database connection modes (Wave 0, Spike C…"
+     },
+     "tiles": [
+      {
+       "title": "S4: Lambda cold start and database connection modes (Wave 0, Spike C…",
+       "url": "/#/diagram/spikes--S4-lambda-coldstart-db",
+       "hint": "brief",
+       "size": 16208,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "spike-s5",
+     "title": "S5 First-load JS <= 180 KB gz",
+     "purpose": "first-load gz <= 180 KB with real React 19 + RTK + router + shell stubs; slices within allocation",
+     "why": "PASS (<= 160 target)",
+     "questions": [
+      "Are the thresholds sensible, and does the measured result really meet them?",
+      "What still needs real AWS or a real browser before the verdict can be trusted? (PLAN 12-14)",
+      "Should this spike gate Wave 1, or can F00 start before it?"
+     ],
+     "status": "draft",
+     "statusNote": "Time box 2 d",
+     "verdict": "PASS",
+     "meta": "2 items · 26 KB",
+     "size": 26919,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/spikes--S5-bundle-size-180kb",
+      "title": "S5: First-load bundle <= 180 KB gzip (Wave 0, D-ds-4, 2 days)"
+     },
+     "tiles": [
+      {
+       "title": "S5: First-load bundle <= 180 KB gzip (Wave 0, D-ds-4, 2 days)",
+       "url": "/#/diagram/spikes--S5-bundle-size-180kb",
+       "hint": "brief",
+       "size": 9023,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "S5 Bundle size report",
+       "url": "/#/diagram/spikes--reports--S5-report",
+       "hint": "report",
+       "size": 17896,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "spike-s6",
+     "title": "S6 WebSocket push half of hybrid realtime",
+     "purpose": "push p95 < 1 s at 200 conns, poll p95 < 5 s at 500 pollers, no lost invalidation, cost within +-50%",
+     "why": "PENDING (Saturday AWS sandbox)",
+     "questions": [
+      "Are the thresholds sensible, and does the measured result really meet them?",
+      "What still needs real AWS or a real browser before the verdict can be trusted? (PLAN 12-14)",
+      "Should this spike gate Wave 1, or can F00 start before it?"
+     ],
+     "status": "pending",
+     "statusNote": "Time box 2 d",
+     "verdict": "PENDING",
+     "meta": "10 KB",
+     "size": 9949,
+     "open": {
+      "label": "Open",
+      "url": "/#/diagram/spikes--S6-hybrid-realtime-push",
+      "title": "S6: Hybrid realtime push over API Gateway WebSocket (Wave 0, Spike D…"
+     },
+     "tiles": [
+      {
+       "title": "S6: Hybrid realtime push over API Gateway WebSocket (Wave 0, Spike D…",
+       "url": "/#/diagram/spikes--S6-hybrid-realtime-push",
+       "hint": "brief",
+       "size": 9949,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "spike-s7",
+     "title": "S7 Bootstrap + delta + local query worker, 100k issues",
+     "purpose": "100k issues: heap <= 240 MB, IDB <= 120 MB, filter+sort p95 <= 100 ms, bootstrap apply <= 30 s, no long task > 50 ms on main",
+     "why": "GO with one design change",
+     "questions": [
+      "Are the thresholds sensible, and does the measured result really meet them?",
+      "What still needs real AWS or a real browser before the verdict can be trusted? (PLAN 12-14)",
+      "Should this spike gate Wave 1, or can F00 start before it?"
+     ],
+     "status": "unverified",
+     "statusNote": "Time box 4 d",
+     "verdict": "GO",
+     "meta": "2 items · 34 KB",
+     "size": 34966,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/spikes--S7-sync-engine-prototype",
+      "title": "S7: Sync engine prototype (bootstrap + delta + local query worker…"
+     },
+     "tiles": [
+      {
+       "title": "S7: Sync engine prototype (bootstrap + delta + local query worker…",
+       "url": "/#/diagram/spikes--S7-sync-engine-prototype",
+       "hint": "brief",
+       "size": 13501,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "S7 Sync engine prototype report",
+       "url": "/#/diagram/spikes--reports--S7-report",
+       "hint": "report",
+       "size": 21465,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "spike-s8",
+     "title": "S8 Visibility predicate + RLS + gate cost at 1M issues",
+     "purpose": "list p95 < 150 ms at 1M with full predicate + RLS; RLS overhead <= 15%; gate cost <= 30 ms p95",
+     "why": "GO-WITH-CHANGES",
+     "questions": [
+      "Are the thresholds sensible, and does the measured result really meet them?",
+      "What still needs real AWS or a real browser before the verdict can be trusted? (PLAN 12-14)",
+      "Should this spike gate Wave 1, or can F00 start before it?"
+     ],
+     "status": "unverified",
+     "statusNote": "Time box 3 d",
+     "verdict": "GO-WITH-CHANGES",
+     "meta": "2 items · 81 KB",
+     "size": 82631,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/spikes--S8-gate-and-visibility-perf",
+      "title": "S8: Gate and visibility performance at 1M issues (Postgres / Neon)"
+     },
+     "tiles": [
+      {
+       "title": "S8: Gate and visibility performance at 1M issues (Postgres / Neon)",
+       "url": "/#/diagram/spikes--S8-gate-and-visibility-perf",
+       "hint": "brief",
+       "size": 16473,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "S8 Gate and visibility performance report",
+       "url": "/#/diagram/spikes--reports--S8-report",
+       "hint": "report",
+       "size": 66158,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "spike-s9",
+     "title": "S9 Pooled to silo move with logical replication (row filters), freeze < 5 s",
+     "purpose": "H1-H13 of brief: row-filter publication copies only the tenant, replica identity variant works, cut-over write freeze p95 < 5 s at 200 tx/s (10k/100k/1M issues, pool of 5",
+     "why": "NOT RUN",
+     "questions": [
+      "Are the thresholds sensible, and does the measured result really meet them?",
+      "What still needs real AWS or a real browser before the verdict can be trusted? (PLAN 12-14)",
+      "Should this spike gate Wave 1, or can F00 start before it?"
+     ],
+     "status": "pending",
+     "statusNote": "Time box 3 d",
+     "verdict": "NOT RUN",
+     "meta": "27 KB",
+     "size": 27983,
+     "open": {
+      "label": "Open",
+      "url": "/#/diagram/spikes--S9-tier-move-logical-replication",
+      "title": "S9: Tier move with Postgres logical replication, pooled to dedicated…"
+     },
+     "tiles": [
+      {
+       "title": "S9: Tier move with Postgres logical replication, pooled to dedicated…",
+       "url": "/#/diagram/spikes--S9-tier-move-logical-replication",
+       "hint": "brief",
+       "size": 27983,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "spike-s10",
+     "title": "S10 Per-tenant fairness on shared SQS + Lambda workers",
+     "purpose": "quiet-tenant queue latency p95 < 5 s (p99 < 10 s) at 100 msg/s total while one tenant enqueues 100k; 0 healthy messages in DLQ; fairness cost <= +25% per million messages",
+     "why": "NOT RUN",
+     "questions": [
+      "Are the thresholds sensible, and does the measured result really meet them?",
+      "What still needs real AWS or a real browser before the verdict can be trusted? (PLAN 12-14)",
+      "Should this spike gate Wave 1, or can F00 start before it?"
+     ],
+     "status": "pending",
+     "statusNote": "Time box 3 d",
+     "verdict": "NOT RUN",
+     "meta": "27 KB",
+     "size": 27665,
+     "open": {
+      "label": "Open",
+      "url": "/#/diagram/spikes--S10-fair-queueing",
+      "title": "S10: Fair queueing for shared workers (worker-events, worker-jobs)…"
+     },
+     "tiles": [
+      {
+       "title": "S10: Fair queueing for shared workers (worker-events, worker-jobs)…",
+       "url": "/#/diagram/spikes--S10-fair-queueing",
+       "hint": "brief",
+       "size": 27665,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "spikes-index",
+     "title": "Spike plan, gates and patch log",
+     "purpose": "The ten Wave 0 spike briefs, common rules, go/no-go checklist, AWS sandbox plan, Neon arms and what the reports changed in the docs.",
+     "why": "Wave 0 gate is not formally passed while S4 and S6 are pending.",
+     "questions": [
+      "Are the thresholds sensible, and does the measured result really meet them?",
+      "What still needs real AWS or a real browser before the verdict can be trusted? (PLAN 12-14)",
+      "Should this spike gate Wave 1, or can F00 start before it?"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "3 items · 97 KB",
+     "size": 99591,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/spikes--README",
+      "title": "Wave 0 spikes: index, order, gates"
+     },
+     "tiles": [
+      {
+       "title": "Wave 0 spikes: index, order, gates",
+       "url": "/#/diagram/spikes--README",
+       "hint": "spikes/README.md",
+       "size": 45584,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Spike patch log (Nov 19)",
+       "url": "/#/diagram/spikes--PATCH-LOG",
+       "hint": "spikes/PATCH-LOG.md",
+       "size": 53926,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "floci",
+       "url": "/#/diagram/spikes--floci",
+       "hint": "spikes/floci.md",
+       "size": 81,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "risks",
+     "title": "Risks and open questions",
+     "purpose": "Risk register and open questions in the plan, the integration report and the known weak spots of the review pack.",
+     "why": "Confirm or refute each known weak spot; add the ones we missed.",
+     "questions": [
+      "Does the plan match what you want built, and what is wrong or stale? (PLAN 12-D)",
+      "Are 1,000+ units realistic for AI sessions given review capacity and the 20-40% rework allowance? (PLAN 12-13)",
+      "Which known weak spots (REVIEW-PACK 3) matter most to you?"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "3 items · 81 KB",
+     "size": 82621,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/PLAN-FOR-REVIEW",
+      "title": "Draqen: plan for independent design review"
+     },
+     "tiles": [
+      {
+       "title": "Draqen: plan for independent design review",
+       "url": "/#/diagram/PLAN-FOR-REVIEW",
+       "hint": "section 10 (risks)",
+       "size": 52101,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Review pack for an independent reviewer (human or AI)",
+       "url": "/#/diagram/REVIEW-PACK",
+       "hint": "section 3 (weak spots)",
+       "size": 2902,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Integration report (feature docs, cross-feature interfaces)",
+       "url": "/#/diagram/features--INTEGRATION-REPORT",
+       "hint": "features/INTEGRATION-REPORT.md",
+       "size": 27618,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "decisions",
+   "title": "Decisions pending",
+   "blurb": "Owner answers already recorded, proposals waiting for your yes, and the open questions.",
+   "n": 10,
+   "cards": [
+    {
+     "id": "decisions-owner",
+     "title": "Owner decisions recorded",
+     "purpose": "Every product-owner answer with caveats, the decisions extracted from feature docs, and the decisions register.",
+     "why": "Check that each answer is recorded as you meant it and that none contradict.",
+     "questions": [
+      "Do you agree with each recorded answer, and are the caveats next to ban and export acceptable? (PLAN 12-19)",
+      "Which proposed decision do you accept, reject or change?",
+      "What open question blocks the most units if left unanswered?"
+     ],
+     "status": "draft",
+     "statusNote": "",
+     "meta": "3 items · 183 KB",
+     "size": 187731,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/features--DECISIONS-ANSWERED",
+      "title": "Feature-doc decisions answered by the product owner (running log)"
+     },
+     "tiles": [
+      {
+       "title": "Feature-doc decisions answered by the product owner (running log)",
+       "url": "/#/diagram/features--DECISIONS-ANSWERED",
+       "hint": "features/DECISIONS-ANSWERED.md",
+       "size": 51708,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "DECISIONS-FDOCS: compiled open decisions from the feature docs",
+       "url": "/#/diagram/features--DECISIONS-FDOCS",
+       "hint": "features/DECISIONS-FDOCS.md",
+       "size": 109004,
+       "status": "draft",
+       "statusNote": "compiled, read-only digest. Source docs are unchanged."
+      },
+      {
+       "title": "Decisions register (all open D- items)",
+       "url": "/#/diagram/data-model--98-decisions-register",
+       "hint": "data-model/98-decisions-register.md",
+       "size": 27019,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "decisions-proposed",
+     "title": "Proposals waiting for you",
+     "purpose": "ADR-013 (multi-company tiers, Proposed), the Neon addendum, the data-model fix list and the interview patches.",
+     "why": "These need an explicit accept, reject or change before the affected units start.",
+     "questions": [
+      "Do you agree with each recorded answer, and are the caveats next to ban and export acceptable? (PLAN 12-19)",
+      "Which proposed decision do you accept, reject or change?",
+      "What open question blocks the most units if left unanswered?"
+     ],
+     "status": "pending",
+     "statusNote": "",
+     "meta": "4 items · 41 KB",
+     "size": 42090,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/adr--013-multi-company-tenancy-tiers",
+      "title": "ADR-013: Multi-company deployment and tenancy tiers (pooled, schema…"
+     },
+     "tiles": [
+      {
+       "title": "ADR-013: Multi-company deployment and tenancy tiers (pooled, schema…",
+       "url": "/#/diagram/adr--013-multi-company-tenancy-tiers",
+       "hint": "adr/013-multi-company-tenancy-tiers.md",
+       "size": 10097,
+       "status": "pending",
+       "statusNote": "Proposed (Nov 20, owner request; needs owner review of section 8 before F00/F25 units start)"
+      },
+      {
+       "title": "ADR-001 addendum: environments",
+       "url": "/#/diagram/adr--001-addendum-neon",
+       "hint": "adr/001-addendum-neon.md",
+       "size": 1355,
+       "status": "draft",
+       "statusNote": "Accepted (rewritten Nov 20 2026 after the owner decision \"Neon is the default database for all environments including production\")"
+      },
+      {
+       "title": "Data-model fix list (Nov 20)",
+       "url": "/#/diagram/db--DATA-MODEL-FIX-LIST",
+       "hint": "db/DATA-MODEL-FIX-LIST.md",
+       "size": 19833,
+       "status": "draft",
+       "statusNote": "applied and verified; all nine D-DB decisions resolved by the owner on Nov 20 (batch 14) (bash db/build.sh: 29/29 explorer tests pass, all M"
+      },
+      {
+       "title": "Interview patches (Nov 16-17): binding changes to apply per domain",
+       "url": "/#/diagram/data-model--96-interview-patches",
+       "hint": "data-model/96-interview-patches.md",
+       "size": 10805,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    },
+    {
+     "id": "decisions-legal",
+     "title": "Legal and commercial flags",
+     "purpose": "Ban policy and export blocking, GDPR, seat counting and trial-abuse detection, and the F29 provider mappings that are unverified.",
+     "why": "Legally sensitive for customer-hosted installs; needs an owner call and probably legal advice.",
+     "questions": [
+      "Is banning, export blocking and automation detection acceptable for customer-hosted installs? (REVIEW-PACK 3)",
+      "GDPR: ban versus export, retention and purge, translation providers, audit hash chain versus erasure? (PLAN 12-19)",
+      "Provider API mappings for F29 are from memory: who verifies them before build?"
+     ],
+     "status": "unverified",
+     "statusNote": "",
+     "meta": "4 items · 457 KB",
+     "size": 467486,
+     "open": {
+      "label": "Open first item",
+      "url": "/#/diagram/features--DECISIONS-ANSWERED",
+      "title": "Feature-doc decisions answered by the product owner (running log)"
+     },
+     "tiles": [
+      {
+       "title": "Feature-doc decisions answered by the product owner (running log)",
+       "url": "/#/diagram/features--DECISIONS-ANSWERED",
+       "hint": "features/DECISIONS-ANSWERED.md",
+       "size": 51708,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "F25 Billing, plans, entitlements, usage, licence, instance admin console",
+       "url": "/#/diagram/features--F25-billing-plans-instance-admin",
+       "hint": "features/F25-billing-plans-instance-admin.md",
+       "size": 174336,
+       "status": "draft",
+       "statusNote": "draft v2 (Nov 17). Conventions: features/_CONVENTIONS-v2.md. Owner modules: internal/billing, internal/entitlements (data-backed resolver), "
+      },
+      {
+       "title": "F29 Code reviews (Linear Diffs equivalent): Reviews list, in-app diff…",
+       "url": "/#/diagram/features--F29-code-reviews",
+       "hint": "features/F29-code-reviews.md",
+       "size": 189341,
+       "status": "draft",
+       "statusNote": "draft (v2 conventions). Phase 3-4, priority P1 (levels A, B) and P2 (level C). Stream 9 (integrations) for the backend, UI stream for pages."
+      },
+      {
+       "title": "Draqen: plan for independent design review",
+       "url": "/#/diagram/PLAN-FOR-REVIEW",
+       "hint": "section 12 F (questions)",
+       "size": 52101,
+       "status": "draft",
+       "statusNote": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "personas": [
+  {
+   "id": "admin",
+   "title": "Admin",
+   "hint": "Everything: Admin menu, matrices, rules",
+   "url": "/?persona=admin#/"
+  },
+  {
+   "id": "developer",
+   "title": "Developer",
+   "hint": "No Admin items; /admin/roles shows 403",
+   "url": "/?persona=developer#/"
+  },
+  {
+   "id": "support_agent",
+   "title": "Support agent",
+   "hint": "Support queue and ticket workspace",
+   "url": "/?persona=support_agent#/"
+  },
+  {
+   "id": "customer_user",
+   "title": "Customer user",
+   "hint": "Customer portal shell only",
+   "url": "/?persona=customer_user#/"
+  },
+  {
+   "id": "superadmin",
+   "title": "Superadmin",
+   "hint": "Instance console, licences, ban preview",
+   "url": "/?persona=superadmin#/"
+  }
+ ],
+ "plans": [
+  {
+   "id": "Free",
+   "title": "Free plan",
+   "hint": "Pro features show a lock",
+   "url": "/?plan=Free#/"
+  },
+  {
+   "id": "Pro",
+   "title": "Pro plan",
+   "hint": "Cycles, roadmap, dashboards",
+   "url": "/?plan=Pro#/"
+  },
+  {
+   "id": "Plus",
+   "title": "Plus plan",
+   "hint": "Customers, SLA, automation",
+   "url": "/?plan=Plus#/"
+  },
+  {
+   "id": "Enterprise",
+   "title": "Enterprise plan",
+   "hint": "Audit, retention, blueprints, SSO",
+   "url": "/?plan=Enterprise#/"
+  }
+ ],
+ "tour": [
+  {
+   "n": 1,
+   "time": "0:00",
+   "title": "Shell and keyboard",
+   "text": "Show the sidebar (teams tree, Favorites). Press Mod+K, type my issues, Enter. Press ? for the shortcut help. C opens create; Esc returns focus. In the sidebar press *Customise sidebar* and drag a team or section by its handle (or Alt+Up/Down), pin one, Done."
+  },
+  {
+   "n": 2,
+   "time": "1:30",
+   "title": "Issue flow",
+   "text": "G A (active issues), J/K through the list, Space quick look, S set status inline, Mod+B board (Alt+Left/Right moves a card), click an issue, add an internal vs external comment, undo with Mod+Z."
+  },
+  {
+   "n": 3,
+   "time": "3:00",
+   "title": "Gate prompt",
+   "text": "Open an issue that is not Done (e.g. ENG-2), set the status to In Progress and then Done: the workflow gate asks for resolution notes (gate_failed), submit with notes, Undo toast."
+  },
+  {
+   "n": 4,
+   "time": "3:45",
+   "title": "Plans",
+   "text": "Toolbar -> Plan Free: Cycles, Roadmap, Dashboards, Customers show a plan lock (Pro/Plus); Plus unlocks customers/automation/SLA; Enterprise unlocks audit/retention/blueprints. Return to Enterprise."
+  },
+  {
+   "n": 5,
+   "time": "4:30",
+   "title": "Personas",
+   "text": "Developer: no Admin menu items (403 if you open /admin/roles). Support agent: Support queue (G Q), open a ticket in the workspace (composer leader chord Mod+; then R canned responses / I internal-external; N claims the next ticket in the queue). Persists across reload."
+  },
+  {
+   "n": 6,
+   "time": "5:30",
+   "title": "Customer portal",
+   "text": "Customer user: customer shell (My tickets, New ticket, Knowledge base only), create a ticket, see it listed. Guest: knowledge base only."
+  },
+  {
+   "n": 7,
+   "time": "6:15",
+   "title": "Admin matrices",
+   "text": "Back to Admin: Settings menu -> Roles and permissions (Allow/Deny/Inherit, draft bar, \"Review changes\" diff, Publish), Workflows (transitions matrix), then Rules and gates (list, test panel, draft/publish). Edit something and reload: it stays; toolbar -> Reset data clears it."
+  },
+  {
+   "n": 8,
+   "time": "7:45",
+   "title": "Dashboards with hidden counts",
+   "text": "Developer or Viewer persona: Dashboards -> open the SLA or Support dashboard. Widgets on the SLA and Support dashboards show \"2 restricted issues you cannot see\" for work they may not view; switch to Admin to compare (Admin sees everything, no annotation; a Guest gets 403)."
+  },
+  {
+   "n": 9,
+   "time": "8:45",
+   "title": "Superadmin and ban preview",
+   "text": "Superadmin persona: Instance -> Workspaces, Licences and trials, Abuse flags, then Ban screen preview (what users see plus the machine-readable flags). Toolbar -> workspace_state = banned to show the full-page ban screen for everyone, then switch it back."
+  },
+  {
+   "n": 10,
+   "time": "9:30",
+   "title": "Embedding and i18n",
+   "text": "Language Español/Français (shell, command menu, help translated), Theme dark, High contrast, \"Rename Issue to Ticket\" terminology, fullscreen (Mod+Shift+F), ?shadow=1 Shadow DOM mode."
+  }
+ ],
+ "health": {
+  "items": [
+   {
+    "id": "merge-atoms",
+    "label": "Open atom conflicts",
+    "value": "0",
+    "tone": "success",
+    "source": "catalogs/MERGE-REPORT.md",
+    "note": "catalogs/tools/merge.py"
+   },
+   {
+    "id": "merge-events",
+    "label": "Open event conflicts",
+    "value": "0",
+    "tone": "success",
+    "source": "catalogs/MERGE-REPORT.md",
+    "note": "catalogs/tools/merge.py"
+   },
+   {
+    "id": "merge-valid",
+    "label": "Catalogue validation errors",
+    "value": "0, 0",
+    "tone": "success",
+    "source": "catalogs/MERGE-REPORT.md",
+    "note": "atoms, events"
+   },
+   {
+    "id": "merge-unresolved",
+    "label": "Unresolved catalogue items",
+    "value": "0",
+    "tone": "success",
+    "source": "catalogs/MERGE-REPORT.md",
+    "note": "merge.py"
+   },
+   {
+    "id": "merge-style",
+    "label": "Event style warnings",
+    "value": "21",
+    "tone": "warning",
+    "source": "catalogs/MERGE-REPORT.md",
+    "note": "verb tense"
+   },
+   {
+    "id": "wu-problems",
+    "label": "Work-unit parse problems",
+    "value": "0",
+    "tone": "success",
+    "source": "tools/work-units/work-units.json",
+    "note": "tools/work-units/build.py"
+   },
+   {
+    "id": "wu-conflicts",
+    "label": "Work-unit file conflicts",
+    "value": "0",
+    "tone": "success",
+    "source": "tools/work-units/work-units.json",
+    "note": "parallel units editing one file"
+   },
+   {
+    "id": "wu-sync",
+    "label": "Build order matches JSON",
+    "value": "1134 / 1134 units",
+    "tone": "success",
+    "source": "19-build-order.md",
+    "note": "header total vs generated JSON"
+   },
+   {
+    "id": "db-extract",
+    "label": "Tables extracted",
+    "value": "368",
+    "tone": "success",
+    "source": "db/EXTRACT-REPORT.md",
+    "note": "generated 2026-11-20T15:23:45Z"
+   }
+  ],
+  "commands": [
+   {
+    "label": "Rebuild the permission and event catalogues",
+    "cmd": "python3 catalogs/tools/merge.py",
+    "cwd": "draqen/docs"
+   },
+   {
+    "label": "Rebuild the build order and work units",
+    "cmd": "python3 tools/work-units/build.py",
+    "cwd": "draqen/docs"
+   },
+   {
+    "label": "Rebuild the database explorer, ER and tables",
+    "cmd": "bash db/build.sh",
+    "cwd": "draqen/docs"
+   },
+   {
+    "label": "Refresh this hub manifest",
+    "cmd": "npm run hub:sync",
+    "cwd": "draqen/draqen-mock-ui"
+   }
+  ]
+ }
+}

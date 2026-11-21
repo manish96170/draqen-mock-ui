@@ -1,0 +1,11 @@
+.dq-input, .dq-textarea, .dq-select { width:100%; height:var(--dq-control-h); padding:0 var(--dq-pad-x); border:0; border-radius:var(--dq-radius-md);
+  background:var(--dq-bg-surface); box-shadow:inset 0 0 0 1px var(--dq-border-default); outline:none; }
+.dq-input:hover, .dq-textarea:hover, .dq-select:hover { box-shadow:inset 0 0 0 1px var(--dq-border-strong); }
+.dq-input:focus-visible, .dq-textarea:focus-visible, .dq-select:focus-visible { box-shadow:0 0 0 2px var(--dq-bg-surface), 0 0 0 4px var(--dq-focus-ring); }
+.dq-input.is-invalid, .dq-textarea.is-invalid { box-shadow:inset 0 0 0 1px var(--dq-danger-solid); }
+.dq-input:disabled, .dq-textarea:disabled, .dq-select:disabled { opacity:.55; }
+.dq-input::placeholder, .dq-textarea::placeholder { color:var(--dq-text-tertiary); }
+.dq-input--title { height:auto; font-size:var(--dq-f24); line-height:2rem; font-weight:600; padding:var(--dq-space-2) var(--dq-space-3); box-shadow:none; background:transparent; }
+.dq-input--title:hover { background:var(--dq-bg-hover); box-shadow:none; }
+/* Native validation feedback only after the user has interacted (Baseline 2023, Safari 16.5+); kept apart so older engines drop just this rule. */
+.dq-input:user-invalid, .dq-textarea:user-invalid { box-shadow:inset 0 0 0 1px var(--dq-danger-solid); }

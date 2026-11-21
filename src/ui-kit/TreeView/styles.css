@@ -1,0 +1,8 @@
+.dq-tree { display:grid; gap:1px; font-size:var(--dq-f13); }
+.dq-tree__item { display:flex; align-items:center; gap:6px; height:var(--dq-row-h-sm); padding-inline-end:8px; border-radius:var(--dq-radius-sm); cursor:pointer; color:var(--dq-text-secondary); }
+.dq-tree__item:hover { background:var(--dq-bg-hover); }
+.dq-tree__item.is-selected { background:var(--dq-bg-selected); color:var(--dq-text-primary); }
+.dq-tree__item:focus-visible { outline:2px solid var(--dq-focus-ring); outline-offset:-2px; }
+.dq-tree__item.is-over { box-shadow:inset 0 0 0 2px var(--dq-accent-solid); }
+.dq-tree__twist { display:grid; place-items:center; width:16px; height:16px; background:none; border:0; color:inherit; cursor:pointer; padding:0; }
+.dq-tree__label { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }

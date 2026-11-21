@@ -1,0 +1,8 @@
+.dq-wgrid { display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:var(--dq-space-5); }
+.dq-wgrid__item { position:relative; min-width:0; border-radius:var(--dq-radius-lg); }
+.dq-wgrid.is-edit .dq-wgrid__item { outline:1px dashed var(--dq-border-strong); outline-offset:2px; }
+.dq-wgrid__item:focus-visible { outline:2px solid var(--dq-focus-ring); }
+.dq-wgrid__move, .dq-wgrid__size { position:absolute; border:0; background:var(--dq-bg-raised); color:var(--dq-text-secondary); cursor:grab; box-shadow:var(--dq-shadow-1); touch-action:none; }
+.dq-wgrid__move { bottom:6px; inset-inline-start:6px; border-radius:var(--dq-radius-sm); width:22px; height:22px; display:grid; place-items:center; }
+.dq-wgrid__size { bottom:2px; inset-inline-end:2px; width:14px; height:14px; cursor:nwse-resize; border-radius:3px; background:var(--dq-accent-solid); }
+@media (max-width: 50rem) { .dq-wgrid { grid-template-columns:1fr; } .dq-wgrid__item { grid-column:1 !important; grid-row:auto !important; min-height:200px; } }

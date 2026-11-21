@@ -1,0 +1,7 @@
+.dq-ring { position:relative; display:inline-grid; place-items:center; flex:none; }
+.dq-ring svg { position:absolute; inset:0; }
+.dq-ring__track, .dq-ring__bar { fill:none; stroke-width:3.5; }
+.dq-ring__track { stroke:var(--dq-bg-active); }
+.dq-ring__bar { stroke:var(--dq-accent-solid); stroke-linecap:round; transition:stroke-dasharray var(--dq-dur-layout) var(--dq-ease-standard); }
+.dq-ring--success .dq-ring__bar { stroke:var(--dq-success-solid); } .dq-ring--warning .dq-ring__bar { stroke:var(--dq-warning-solid); } .dq-ring--danger .dq-ring__bar { stroke:var(--dq-danger-solid); }
+.dq-ring__text { position:relative; font-size:var(--dq-f11); font-weight:600; }

@@ -1,0 +1,8 @@
+.dq-sugg { background:var(--dq-accent-subtle); border-radius:var(--dq-radius-lg); padding:var(--dq-space-5); box-shadow:inset 0 0 0 1px var(--dq-border-subtle); }
+.dq-sugg--done { display:flex; gap:var(--dq-gap); align-items:center; background:var(--dq-success-subtle); color:var(--dq-success-text); }
+.dq-sugg__title { display:flex; gap:6px; align-items:center; font-size:var(--dq-f12); font-weight:600; color:var(--dq-text-secondary); margin-bottom:var(--dq-space-3); }
+.dq-sugg__list { list-style:none; display:grid; gap:var(--dq-space-2); }
+.dq-sugg__item { display:flex; gap:var(--dq-gap); align-items:center; justify-content:space-between; }
+.dq-sugg__open { display:grid; text-align:start; gap:2px; background:none; border:0; cursor:pointer; color:var(--dq-text-primary); font:inherit; padding:2px; border-radius:var(--dq-radius-sm); }
+.dq-sugg__open:hover strong { color:var(--dq-text-link); text-decoration:underline; }
+.dq-sugg__open span { font-size:var(--dq-f12); color:var(--dq-text-secondary); }

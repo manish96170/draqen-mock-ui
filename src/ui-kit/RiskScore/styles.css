@@ -1,0 +1,3 @@
+.dq-risk { display:grid; gap:var(--dq-space-4); justify-items:start; width:100%; }
+.dq-risk__meta { margin:0; font-size:var(--dq-f12); color:var(--dq-text-secondary); }
+.dq-risk__why { margin:0; padding-inline-start:var(--dq-space-6); font-size:var(--dq-f12); color:var(--dq-text-secondary); display:grid; gap:var(--dq-space-2); } .dq-risk__why code { font:var(--dq-f12) var(--dq-font-mono); color:var(--dq-text-primary); }

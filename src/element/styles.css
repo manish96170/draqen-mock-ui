@@ -1,0 +1,15 @@
+/* Everything the app needs, inlined into one constructable stylesheet for Shadow DOM mode. */
+@import '../tokens/tokens.css';
+@import '../ui-kit/all.css';
+@import '../shell/shell.css';
+@import '../shell/sidebar.css';
+@import '../shell/command.css';
+@import '../keymap/help.css';
+@import '../personas/devtoolbar.css';
+@import '../templates/ListPage/styles.css';
+@import '../templates/DetailPage/styles.css';
+@import '../templates/SettingsPage/styles.css';
+@import '../templates/MatrixEditorPage/styles.css';
+@import '../templates/WizardPage/styles.css';
+@import '../templates/DashboardPage/styles.css';
+@import '../ui-kit/CommentThread/styles.css';

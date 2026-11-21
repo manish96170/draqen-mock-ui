@@ -1,0 +1,7 @@
+.dq-presence { display:grid; gap:var(--dq-space-3); }
+.dq-presence__row { display:flex; align-items:center; gap:var(--dq-gap); font-size:var(--dq-f12); color:var(--dq-text-secondary); }
+.dq-cursors { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.dq-cursors__c { position:absolute; transition:left .8s var(--dq-ease-standard), top .8s var(--dq-ease-standard); }
+.dq-cursors__c i { display:block; width:2px; height:16px; background:var(--c); }
+.dq-cursors__c b { position:absolute; top:-16px; left:0; font-size:var(--dq-f10); font-weight:600; padding:0 4px; border-radius:var(--dq-radius-xs); background:var(--c); color:#fff; white-space:nowrap; }
+@media (prefers-reduced-motion: reduce) { .dq-cursors__c { transition:none; } }

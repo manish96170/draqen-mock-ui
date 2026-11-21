@@ -1,0 +1,4 @@
+.dq-cf { display:grid; gap:var(--dq-space-4); padding:var(--dq-space-4); min-width:300px; max-width:min(440px,90vw); }
+.dq-cf__list { list-style:none; margin:0; padding:0; display:grid; gap:var(--dq-space-2); }
+.dq-cf__row { display:flex; gap:var(--dq-space-4); align-items:baseline; cursor:pointer; min-width:0; } .dq-cf__row code { font:var(--dq-f12) var(--dq-font-mono); color:var(--dq-text-secondary); } .dq-cf__row span { overflow-wrap:anywhere; }
+.dq-cf__hint { margin:0; font-size:var(--dq-f12); color:var(--dq-text-secondary); }

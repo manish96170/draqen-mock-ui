@@ -1,0 +1,4 @@
+.dq-prop { display:grid; grid-template-columns:96px 1fr; align-items:center; min-height:var(--dq-control-h); gap:var(--dq-gap); }
+.dq-prop__label { color:var(--dq-text-secondary); font-size:var(--dq-f12); }
+.dq-prop__value { min-width:0; display:flex; align-items:center; }
+.dq-prop__value > .dq-btn--ghost { justify-content:flex-start; max-width:100%; }

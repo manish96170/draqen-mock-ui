@@ -1,0 +1,16 @@
+.dq-prose { font-size:var(--dq-f14); line-height:1.65; color:var(--dq-text-primary); max-width:72ch; }
+.dq-prose h1, .dq-prose h2, .dq-prose h3 { font-weight:600; margin:1.2em 0 .4em; line-height:1.25; }
+.dq-prose h1 { font-size:var(--dq-f22); } .dq-prose h2 { font-size:var(--dq-f18); } .dq-prose h3 { font-size:var(--dq-f15); }
+.dq-prose p, .dq-prose ul, .dq-prose ol { margin:0 0 .8em; }
+.dq-prose ul, .dq-prose ol { padding-inline-start:1.4em; }
+.dq-prose code { font-family:var(--dq-font-mono); background:var(--dq-bg-sunken); padding:1px 4px; border-radius:var(--dq-radius-xs); }
+.dq-prose pre { background:var(--dq-bg-sunken); padding:var(--dq-space-4); border-radius:var(--dq-radius-md); overflow:auto; }
+.dq-prose mark, .dq-prose [data-comment] { background:var(--dq-warning-subtle); border-bottom:2px solid var(--dq-warning-solid); }
+.dq-prose a { color:var(--dq-text-link); }
+.dq-prose table { border-collapse:collapse; margin:0 0 1em; display:block; overflow-x:auto; max-width:100%; font-size:var(--dq-f13); }
+.dq-prose th, .dq-prose td { border:1px solid var(--dq-border-subtle); padding:4px 8px; text-align:start; vertical-align:top; }
+.dq-prose th { background:var(--dq-bg-sunken); font-weight:600; }
+.dq-prose blockquote { margin:0 0 .8em; padding-inline-start:12px; border-inline-start:3px solid var(--dq-border-default); color:var(--dq-text-secondary); }
+.dq-prose hr { border:0; border-block-start:1px solid var(--dq-border-subtle); margin:1.2em 0; }
+.dq-prose pre code { background:none; padding:0; }
+.dq-prose pre { font-size:var(--dq-f12); }

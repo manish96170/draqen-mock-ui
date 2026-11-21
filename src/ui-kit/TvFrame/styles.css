@@ -1,0 +1,5 @@
+.dq-tv { position:fixed; inset:0; z-index:200; background:var(--dq-bg-app); color:var(--dq-text-primary); display:flex; flex-direction:column; font-size:calc(var(--dq-font-size) * 1.4); }
+.dq-tv__head { display:flex; align-items:center; gap:var(--dq-space-6); padding:var(--dq-space-6) var(--dq-space-8); }
+.dq-tv__head h1 { margin:0; font-size:2em; flex:1; }
+.dq-tv__dots { display:flex; gap:var(--dq-space-3); } .dq-tv__dots i { width:10px; height:10px; border-radius:50%; background:var(--dq-border-default); } .dq-tv__dots i.is-on { background:var(--dq-accent-solid); }
+.dq-tv__body { flex:1; overflow:auto; padding:0 var(--dq-space-8) var(--dq-space-8); }

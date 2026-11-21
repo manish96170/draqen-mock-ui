@@ -1,0 +1,7 @@
+.dq-smart { position:relative; display:grid; gap:var(--dq-space-2); }
+.dq-smart__list { position:absolute; z-index:20; inset-inline:0; top:100%; margin:2px 0 0; padding:var(--dq-space-2); list-style:none; max-height:200px; overflow:auto;
+  background:var(--dq-bg-elevated, var(--dq-bg-surface)); border-radius:var(--dq-radius-md); box-shadow:var(--dq-shadow-popover, 0 4px 16px #0003), inset 0 0 0 1px var(--dq-border-default); }
+.dq-smart__list li { display:flex; justify-content:space-between; gap:var(--dq-gap); padding:var(--dq-space-2) var(--dq-space-3); border-radius:var(--dq-radius-sm); cursor:pointer; font-size:var(--dq-f12); }
+.dq-smart__list li.is-on, .dq-smart__list li:hover { background:var(--dq-bg-hover); }
+.dq-smart__list span { color:var(--dq-text-secondary); }
+.dq-smart__preview { margin:0; font-size:var(--dq-f12); color:var(--dq-text-secondary); }

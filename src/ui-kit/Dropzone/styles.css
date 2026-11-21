@@ -1,0 +1,4 @@
+.dq-drop { display:flex; align-items:center; gap:var(--dq-gap); flex-wrap:wrap; padding:var(--dq-space-4) var(--dq-space-5); border:1.5px dashed var(--dq-border-strong, var(--dq-border-subtle)); border-radius:var(--dq-radius-md); color:var(--dq-text-secondary); cursor:pointer; }
+.dq-drop:hover, .dq-drop.is-over { background:var(--dq-bg-hover); border-color:var(--dq-accent-solid, currentColor); }
+.dq-drop small { color:var(--dq-text-tertiary); }
+.dq-drop__list { list-style:none; margin:var(--dq-space-3) 0 0; padding:0; display:flex; flex-wrap:wrap; gap:var(--dq-space-2); }

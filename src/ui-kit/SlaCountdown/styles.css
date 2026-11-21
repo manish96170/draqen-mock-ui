@@ -1,0 +1,5 @@
+.dq-sla { display:inline-flex; align-items:center; gap:var(--dq-space-2); font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--dq-text-secondary); }
+.dq-sla__kind { font-weight:600; color:var(--dq-text-tertiary); }
+.dq-sla__pause { font-size:var(--dq-f8); letter-spacing:-1px; }
+.dq-sla--warning { color:var(--dq-warning-text); } .dq-sla--breached { color:var(--dq-danger-text); font-weight:600; }
+.dq-sla--paused { color:var(--dq-text-tertiary); font-style:italic; }

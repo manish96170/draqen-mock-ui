@@ -1,0 +1,32 @@
+import { memo, useMemo, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { IssueRow } from '../../ui-kit/IssueRow/index.jsx';
+import { StatusPicker, PriorityPicker, AssigneePicker } from '../../ui-kit/IssueFields/index.jsx';
+import { StatusIcon } from '../../ui-kit/StatusIcon/index.jsx';
+import { PriorityIcon } from '../../ui-kit/PriorityIcon/index.jsx';
+import { Avatar } from '../../ui-kit/Avatar/index.jsx';
+import { personaById } from '../../personas/index.js';
+import { NOW, DAY } from '../../data/prng.js';
+
+const ago = (iso) => { const d = Math.max(0, Math.round((NOW - Date.parse(iso)) / DAY)); return d < 1 ? 'today' : d < 30 ? `${d}d` : `${Math.round(d / 30)}mo`; };
+
+/** One list row bound to the store: inline pickers (status / priority / assignee) with optimistic updates. */
+export const IssueRowConnected = memo(function IssueRowConnected({ id, statuses, members, labels, selected, active, onSelect, onOpen, onUpdate, openKind, onPickerClose }) {
+  const issue = useSelector((s) => s.issues.entities[id]);
+  const [armed, setArmed] = useState(false);
+  const me = useSelector((s) => personaById(s.settings.persona).memberId);
+  const view = useMemo(() => issue && ({ ...issue, labels: (issue.labelIds || []).map((l) => labels.find((x) => x.id === l)).filter(Boolean) }), [issue, labels]);
+  if (!view) return null;
+  const live = armed || !!openKind;
+  const arm = () => setArmed(true);
+  const st = statuses.find((x) => x.id === issue.statusId);
+  const who = members.find((m) => m.id === issue.assigneeId);
+  const closing = (kind) => (o) => { if (!o && openKind === kind) onPickerClose(); };
+  return (
+    <IssueRow issue={view} selected={selected} active={active} onSelect={onSelect} onOpen={onOpen} updated={ago(issue.updatedAt)} onPointerEnter={arm} onFocus={arm}
+      swipe={{ start: { label: 'Assign me', onAction: () => onUpdate(id, { assigneeId: me }) }, end: { label: 'Done', onAction: () => { const done = statuses.find((x) => x.category === 'completed'); if (done) onUpdate(id, { statusId: done.id }); } } }}
+      priority={!live ? <span className="dq-btn dq-btn--ghost dq-btn--sm"><PriorityIcon level={issue.priority} /></span> : <PriorityPicker bare value={issue.priority} onChange={(v) => onUpdate(id, { priority: v })} open={openKind === 'priority' ? true : undefined} onOpenChange={closing('priority')} />}
+      status={!live ? <span className="dq-btn dq-btn--ghost dq-btn--sm"><StatusIcon category={st?.category} color={st?.color} /></span> : <StatusPicker bare statuses={statuses} value={issue.statusId} onChange={(v) => onUpdate(id, { statusId: v })} open={openKind === 'status' ? true : undefined} onOpenChange={closing('status')} />}
+      assignee={!live ? <span className="dq-btn dq-btn--ghost dq-btn--sm"><Avatar id={who?.id} name={who?.name} size={16} /></span> : <AssigneePicker bare members={members} value={issue.assigneeId} onChange={(v) => onUpdate(id, { assigneeId: v })} open={openKind === 'assignee' ? true : undefined} onOpenChange={closing('assignee')} />} />
+  );
+});

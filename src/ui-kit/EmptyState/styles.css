@@ -1,0 +1,4 @@
+.dq-empty { display:flex; flex-direction:column; align-items:center; gap:var(--dq-gap); padding:var(--dq-space-10) var(--dq-space-6); text-align:center; color:var(--dq-text-secondary); }
+.dq-empty__icon { display:grid; place-items:center; width:48px; height:48px; border-radius:var(--dq-radius-full); background:var(--dq-bg-hover); }
+.dq-empty__title { font-size:var(--dq-f16); font-weight:600; color:var(--dq-text-primary); }
+.dq-empty__desc { max-width:42ch; }

@@ -1,0 +1,8 @@
+/* Personal preference hooks (settings.prefs), applied as classes on .dq-root */
+.dq-root.pref-font-sm { --dq-font-scale:.92; } .dq-root.pref-font-lg { --dq-font-scale:1.15; }
+.dq-root.pref-pointer button, .dq-root.pref-pointer [role="button"], .dq-root.pref-pointer select { cursor:pointer; }
+.dq-root.pref-underline a { text-decoration:underline; }
+.dq-root.pref-reduce-motion *, .dq-root.pref-reduce-motion *::before { animation-duration:.001ms !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+.dq-root.pref-targets { --dq-control-h:2.25rem; --dq-control-h-sm:2rem; --dq-row-h-sm:36px; }
+.dq-root.pref-ring-thick :focus-visible { outline:3px solid var(--dq-accent-solid, currentColor) !important; outline-offset:2px; }
+.dq-root.pref-sr-hints [aria-keyshortcuts]::after { content:''; }

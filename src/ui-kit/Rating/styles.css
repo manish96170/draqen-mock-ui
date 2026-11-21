@@ -1,0 +1,5 @@
+.dq-rating { display:inline-flex; align-items:center; gap:var(--dq-space-1); }
+.dq-rating__star { display:inline-flex; color:var(--dq-border-strong); }
+.dq-rating__star[data-on="true"] { color:var(--dq-warning-solid); } .dq-rating__star[data-on="true"] svg { fill:currentColor; }
+.dq-rating__btn { display:inline-flex; padding:0; border:0; background:none; cursor:pointer; border-radius:var(--dq-radius-sm); }
+.dq-rating__num { margin-inline-start:var(--dq-space-3); font-variant-numeric:tabular-nums; color:var(--dq-text-secondary); }

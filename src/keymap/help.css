@@ -1,0 +1,7 @@
+.dq-help { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:var(--dq-space-6); }
+.dq-help h3 { font-size:var(--dq-f12); text-transform:uppercase; color:var(--dq-text-secondary); margin-bottom:var(--dq-space-3); }
+.dq-help dl { margin:0; } .dq-help dd { margin:0; }
+.dq-help__row { display:flex; justify-content:space-between; align-items:center; min-height:var(--dq-row-h-sm); border-bottom:1px solid var(--dq-border-subtle); }
+.dq-help__note { color:var(--dq-text-secondary); font-size:var(--dq-f12); margin:var(--dq-space-3) 0; }
+.dq-help__search { width:100%; margin-bottom:var(--dq-space-3); }
+.dq-help__warn { margin-inline-end:var(--dq-space-3); color:var(--dq-text-warning, currentColor); cursor:help; }

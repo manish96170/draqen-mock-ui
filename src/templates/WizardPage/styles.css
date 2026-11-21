@@ -1,0 +1,8 @@
+.dq-wp { max-width:880px; margin:0 auto; padding:var(--dq-space-7) var(--dq-space-8); display:flex; flex-direction:column; gap:var(--dq-space-6); }
+.dq-wp__title { font-size:var(--dq-f20); line-height:1.75rem; font-weight:600; margin-bottom:var(--dq-space-4); }
+.dq-wp__row { display:flex; gap:var(--dq-space-8); } .dq-wp__body { flex:1; min-height:240px; }
+.dq-wp__steps { width:200px; display:flex; flex-direction:column; gap:var(--dq-space-4); color:var(--dq-text-secondary); }
+.dq-wp__steps li { display:flex; gap:var(--dq-gap); align-items:center; } .dq-wp__steps li[aria-current="step"] { color:var(--dq-text-primary); font-weight:600; }
+.dq-wp__steps span { display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--dq-bg-active); font-size:var(--dq-f11); }
+.dq-wp__steps .is-done span, .dq-wp__steps [aria-current="step"] span { background:var(--dq-accent-solid); color:var(--dq-text-on-accent); }
+.dq-wp__foot { display:flex; justify-content:space-between; }

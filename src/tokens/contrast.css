@@ -1,0 +1,13 @@
+/* High contrast (design-system 2.3) */
+.dq-root[data-contrast="more"][data-theme="light"] {
+  --dq-text-primary:#000; --dq-text-secondary:#2B2F33; --dq-text-tertiary:#4A4F55;
+  --dq-border-default:#5B616A; --dq-border-subtle:#8A9099; --dq-border-strong:#1D2024;
+  --dq-accent-solid:#3B46A8; --dq-focus-ring:#000;
+}
+.dq-root[data-contrast="more"][data-theme="dark"] {
+  --dq-text-primary:#fff; --dq-text-secondary:#E4E6E8; --dq-text-tertiary:#C2C6CB;
+  --dq-border-default:#A6ABB2; --dq-border-subtle:#6B7178; --dq-border-strong:#EDEEF0;
+  --dq-accent-solid:#8C97FF; --dq-text-on-accent:#0F1011; --dq-focus-ring:#fff;
+}
+.dq-root[data-contrast="more"] { --dq-border-width:1.5px; }
+@media (forced-colors: active) { .dq-root { forced-color-adjust: auto; } }

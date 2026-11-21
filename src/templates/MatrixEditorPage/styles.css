@@ -1,0 +1,3 @@
+.dq-mp { padding:var(--dq-space-7) var(--dq-space-8); display:flex; flex-direction:column; gap:var(--dq-space-5); min-height:100%; }
+.dq-mp__title { font-size:var(--dq-f20); line-height:1.75rem; font-weight:600; } .dq-mp__desc { color:var(--dq-text-secondary); }
+.dq-mp__toolbar { display:flex; gap:var(--dq-gap); } .dq-mp__body { flex:1; }

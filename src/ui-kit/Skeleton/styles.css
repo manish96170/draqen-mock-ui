@@ -1,0 +1,4 @@
+.dq-skel-wrap { display:flex; flex-direction:column; gap:var(--dq-space-3); }
+.dq-skel { display:block; border-radius:var(--dq-radius-sm); background:linear-gradient(90deg,var(--dq-bg-hover),var(--dq-bg-active),var(--dq-bg-hover)); background-size:200% 100%; animation:dq-shimmer 1.4s linear infinite; }
+@keyframes dq-shimmer { to { background-position:-200% 0; } }
+@media (prefers-reduced-motion: reduce) { .dq-skel { animation:none; } }

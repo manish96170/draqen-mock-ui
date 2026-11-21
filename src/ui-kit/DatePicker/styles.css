@@ -1,0 +1,6 @@
+.dq-cal { width:224px; }
+.dq-cal__head { display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--dq-space-3); }
+.dq-cal__grid { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; }
+.dq-cal__day { height:28px; border:0; background:none; border-radius:var(--dq-radius-md); cursor:pointer; color:var(--dq-text-primary); }
+.dq-cal__day:hover { background:var(--dq-bg-hover); }
+.dq-cal__day.is-on { background:var(--dq-accent-solid); color:var(--dq-text-on-accent); }

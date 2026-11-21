@@ -1,0 +1,5 @@
+.dq-refresh { display:inline-flex; align-items:center; gap:var(--dq-space-3); font-size:var(--dq-f12); color:var(--dq-text-secondary); }
+.dq-refresh__txt { display:inline-flex; align-items:center; gap:var(--dq-space-2); }
+.dq-refresh__pulse { width:8px; height:8px; border-radius:50%; background:var(--dq-success-9); animation:dq-pulse 2s infinite; }
+@keyframes dq-pulse { 50% { opacity:.3; } }
+@media (prefers-reduced-motion: reduce) { .dq-refresh__pulse { animation:none; } }

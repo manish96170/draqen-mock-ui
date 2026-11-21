@@ -1,0 +1,4 @@
+.dq-field { display:flex; flex-direction:column; gap:var(--dq-space-2); }
+.dq-field__label { font-size:var(--dq-f12); font-weight:600; color:var(--dq-text-secondary); }
+.dq-field__hint { font-size:var(--dq-f12); color:var(--dq-text-secondary); }
+.dq-field__error { font-size:var(--dq-f12); color:var(--dq-danger-text); }

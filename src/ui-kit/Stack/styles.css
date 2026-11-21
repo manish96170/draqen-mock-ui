@@ -1,0 +1,8 @@
+.dq-stack { display:flex; min-width:0; }
+.dq-stack--row { flex-direction:row; } .dq-stack--col { flex-direction:column; }
+.dq-stack--wrap { flex-wrap:wrap; } .dq-stack--grow { flex:1; }
+.dq-stack--g1 { gap:var(--dq-space-1); } .dq-stack--g2 { gap:var(--dq-space-2); } .dq-stack--g3 { gap:var(--dq-space-3); }
+.dq-stack--g4 { gap:var(--dq-space-4); } .dq-stack--g5 { gap:var(--dq-space-5); } .dq-stack--g6 { gap:var(--dq-space-6); }
+.dq-stack--a-start { align-items:flex-start; } .dq-stack--a-center { align-items:center; } .dq-stack--a-end { align-items:flex-end; } .dq-stack--a-stretch { align-items:stretch; }
+.dq-stack--j-between { justify-content:space-between; } .dq-stack--j-end { justify-content:flex-end; }
+.dq-stack--row > .dq-input, .dq-stack--row > .dq-select, .dq-stack--row > .dq-field { flex:0 1 220px; width:auto; min-width:140px; }

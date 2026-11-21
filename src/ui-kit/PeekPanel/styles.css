@@ -1,0 +1,7 @@
+.dq-peek { flex:none; height:100%; display:flex; flex-direction:column; background:var(--dq-bg-surface); border-inline-start:1px solid var(--dq-border-subtle);
+  box-shadow:-4px 0 12px rgb(0 0 0 / .05); z-index:var(--dq-z-panel); animation:dq-peek var(--dq-dur-slow) var(--dq-ease-out); max-width:90%; }
+@keyframes dq-peek { from { transform:translateX(16px); opacity:0; } }
+.dq-peek__head { display:flex; align-items:center; gap:var(--dq-space-2); height:var(--dq-row-h); padding:0 var(--dq-space-4) 0 var(--dq-space-6); border-bottom:1px solid var(--dq-border-subtle); }
+.dq-peek__title { flex:1; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dq-peek__body { flex:1; overflow:auto; }
+@container dq-app (max-width: 56.25rem) { .dq-peek { position:fixed; inset:0; width:100% !important; max-width:100%; z-index:var(--dq-z-panel); } }

@@ -1,0 +1,1 @@
+.dq-prv { display:inline-flex; flex-wrap:wrap; gap:var(--dq-space-3); align-items:center; font-size:var(--dq-f12); } .dq-prv__a { display:inline-flex; gap:var(--dq-space-2); align-items:center; color:var(--dq-text-link); overflow-wrap:anywhere; } .dq-prv__more { color:var(--dq-text-secondary); }

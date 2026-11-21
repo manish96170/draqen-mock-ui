@@ -1,0 +1,31 @@
+/* Phone / narrow-embed fixes shared by every template (container queries on .dq-root, so they apply embedded too). */
+@container dq-app (max-width: 40rem) {
+  .dq-lp__head { height:auto; min-height:var(--dq-row-h); flex-wrap:wrap; padding-block:var(--dq-space-3); }
+  .dq-lp__titles, .dq-lp__actions { flex-wrap:wrap; min-width:0; max-width:100%; }
+  .dq-lp__actions .dq-input, .dq-lp__actions .dq-select { min-width:0; max-width:100%; width:auto; }
+  .dq-dp__main { padding:var(--dq-space-4); }
+  .dq-dp__titlerow { flex-wrap:wrap; }
+  .dq-dp__actions { flex-wrap:wrap; }
+  .dq-shell__content { overflow-x:hidden; }
+  .dq-shell__content select, .dq-shell__content .dq-select { max-width:100%; }
+}
+@container dq-app (max-width: 56.25rem) {
+  .dq-dp__main { max-width:100%; min-width:0; }
+}
+@container dq-app (max-width: 40rem) {
+  .dq-dash { padding:var(--dq-space-4); }
+  .dq-shell__content > * { min-width:0; max-width:100%; }
+  .dq-dp__main, .dq-dp { min-width:0; max-width:100%; }
+  /* pages that lay out with inline flex/grid rows: let rows wrap and grids shrink instead of widening the page */
+  .dq-shell__content [style*="display: grid"]:not([style*="grid-template-columns"]) { grid-template-columns:minmax(0,1fr); }
+  .dq-shell__content [style*="display: flex"] { flex-wrap:wrap; min-width:0; max-width:100%; }
+  .dq-tabs { max-width:100%; }
+  .dq-card, .dq-card__body { min-width:0; max-width:100%; }
+  .dq-card__body ul, .dq-card__body li, .dq-card__body .dq-btn { max-width:100%; min-width:0; }
+}
+@container dq-app (max-width: 56.25rem) {
+  .dq-dp__main { width:100%; box-sizing:border-box; }
+  .dq-shell__content [style*="display: flex"] { min-width:0; max-width:100%; }
+  .dq-shell__content select { max-width:100%; }
+}
+@container dq-app (max-width: 40rem) { .dq-stack--row { flex-wrap:wrap; } }

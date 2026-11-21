@@ -1,0 +1,6 @@
+.dq-sp { display:flex; gap:var(--dq-space-8); padding:var(--dq-space-7) var(--dq-space-8); max-width:1040px; margin-inline:auto; }
+.dq-sp__nav { flex:none; width:180px; display:flex; flex-direction:column; gap:var(--dq-space-2); position:sticky; top:0; align-self:flex-start; }
+.dq-sp__nav a { padding:var(--dq-space-3) var(--dq-space-4); border-radius:var(--dq-radius-md); color:var(--dq-text-secondary); text-decoration:none; } .dq-sp__nav a:hover { background:var(--dq-bg-hover); }
+.dq-sp__main { flex:1; min-width:0; display:flex; flex-direction:column; gap:var(--dq-section-gap); }
+.dq-sp__title { font-size:var(--dq-f20); line-height:1.75rem; font-weight:600; } .dq-sp__desc { color:var(--dq-text-secondary); }
+@container dq-app (max-width: 47.5rem) { .dq-sp__nav { display:none; } .dq-sp { padding:var(--dq-space-5); } }

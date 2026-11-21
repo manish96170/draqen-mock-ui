@@ -1,0 +1,5 @@
+.dq-usage { display:grid; gap:var(--dq-space-3); }
+.dq-usage__row { display:flex; align-items:center; gap:var(--dq-gap); flex-wrap:wrap; }
+.dq-usage__label { font-weight:600; flex:1; }
+.dq-usage__num { color:var(--dq-text-secondary); font-size:var(--dq-f12); font-variant-numeric:tabular-nums; }
+.dq-usage__hint { color:var(--dq-text-secondary); font-size:var(--dq-f12); margin:0; }

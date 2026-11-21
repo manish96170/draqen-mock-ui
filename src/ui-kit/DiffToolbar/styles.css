@@ -1,0 +1,1 @@
+.dq-dtb { display:flex; flex-wrap:wrap; align-items:center; gap:var(--dq-space-5); padding:var(--dq-space-3) 0; min-width:0; } .dq-dtb__grp { display:inline-flex; gap:var(--dq-space-2); align-items:center; }

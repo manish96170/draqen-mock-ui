@@ -1,0 +1,18 @@
+/* Type scale (rem). The number is the px size at a 16px root; every value scales with the browser/OS text size
+   (WCAG 1.4.4). Never set a font-size on :root/html (guide respect-os-text-scale). */
+.dq-root, :host {
+  --dq-f8:0.5rem;
+  --dq-f10:0.625rem;
+  --dq-f11:0.6875rem;
+  --dq-f12:0.75rem;
+  --dq-f13:0.8125rem;
+  --dq-f14:0.875rem;
+  --dq-f15:0.9375rem;
+  --dq-f16:1rem;
+  --dq-f18:1.125rem;
+  --dq-f19:1.1875rem;
+  --dq-f20:1.25rem;
+  --dq-f22:1.375rem;
+  --dq-f24:1.5rem;
+  --dq-f32:2rem;
+}

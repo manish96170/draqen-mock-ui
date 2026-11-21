@@ -1,0 +1,11 @@
+node_modules
+dist
+build
+.DS_Store
+public/catalog
+test-results/
+playwright-report/
+playwright/.cache/
+*.log
+.env*
+LOCAL-PRIVATE.md

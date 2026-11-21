@@ -1,0 +1,4 @@
+.dq-prefs { max-width:860px; padding:var(--dq-space-6); display:flex; flex-direction:column; gap:var(--dq-space-5); container-type:inline-size; }
+.dq-prefs__title { font-size:var(--dq-f20); font-weight:600; }
+.dq-prefs__desc { color:var(--dq-text-secondary); }
+@container dq-app (max-width: 40rem) { .dq-prefs { padding:var(--dq-space-4); } }

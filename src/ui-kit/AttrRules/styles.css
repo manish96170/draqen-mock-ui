@@ -1,0 +1,6 @@
+.dq-attr { display:grid; gap:var(--dq-space-4); min-width:0; }
+.dq-attr__ta { font:var(--dq-f12)/1.5 var(--dq-font-mono); }
+.dq-attr__hint { margin:0; font-size:var(--dq-f12); color:var(--dq-text-secondary); }
+.dq-attr__list { list-style:none; margin:0; padding:0; display:grid; gap:var(--dq-space-2); }
+.dq-attr__list li { display:flex; align-items:center; justify-content:space-between; gap:var(--dq-space-4); min-width:0; }
+.dq-attr__list code { font:var(--dq-f12) var(--dq-font-mono); overflow-wrap:anywhere; }

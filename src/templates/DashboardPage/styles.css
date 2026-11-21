@@ -1,0 +1,6 @@
+.dq-dash { padding:var(--dq-space-7) var(--dq-space-8); }
+.dq-dash__head { display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--dq-space-6); } .dq-dash__title { font-size:var(--dq-f20); line-height:1.75rem; font-weight:600; }
+.dq-dash__grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--dq-space-6); }
+@container dq-app (max-width: 56.25rem) { .dq-dash__grid { grid-template-columns:minmax(0,1fr); } .dq-dash__grid > * { grid-column:auto !important; } }
+.dq-dash__filters { margin-bottom:var(--dq-space-5); }
+.dq-dash__acts { display:flex; gap:var(--dq-space-3); align-items:center; flex-wrap:wrap; }

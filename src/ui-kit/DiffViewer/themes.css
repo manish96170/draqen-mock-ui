@@ -1,0 +1,15 @@
+/* Code themes: only token colours. Light and dark pickers choose one each (preferences). */
+[data-code-theme="github-light"] { --dq-tok-kw:#cf222e; --dq-tok-str:#0a3069; --dq-tok-num:#0550ae; --dq-tok-com:#57606a; --dq-tok-fn:#6639ba; }
+[data-code-theme="solarized-light"] { --dq-tok-kw:#5f6f00; --dq-tok-str:#2a7a70; --dq-tok-num:#a05a00; --dq-tok-com:#52666d; --dq-tok-fn:#1d6fa5; }
+[data-code-theme="quiet-light"] { --dq-tok-kw:#4b69c6; --dq-tok-str:#448c27; --dq-tok-num:#9c5d27; --dq-tok-com:#5a5a5a; --dq-tok-fn:#7a3e9d; }
+[data-code-theme="draqen-light"] { --dq-tok-kw:#4338ca; --dq-tok-str:#166534; --dq-tok-num:#92400e; --dq-tok-com:#565e6b; --dq-tok-fn:#1d4ed8; }
+[data-code-theme="draqen-dark"] { --dq-tok-kw:#a5b4fc; --dq-tok-str:#86efac; --dq-tok-num:#fcd34d; --dq-tok-com:#9ca3af; --dq-tok-fn:#93c5fd; }
+[data-code-theme="dracula"] { --dq-tok-kw:#ff79c6; --dq-tok-str:#f1fa8c; --dq-tok-num:#bd93f9; --dq-tok-com:#9aa4d6; --dq-tok-fn:#50fa7b; }
+[data-code-theme="nord"] { --dq-tok-kw:#81a1c1; --dq-tok-str:#a3be8c; --dq-tok-num:#d6a8c8; --dq-tok-com:#8f9bb3; --dq-tok-fn:#88c0d0; }
+[data-code-theme="monokai"] { --dq-tok-kw:#f92672; --dq-tok-str:#e6db74; --dq-tok-num:#ae81ff; --dq-tok-com:#a6a28c; --dq-tok-fn:#a6e22e; }
+[data-code-theme="draqen-colorblind-light"] { --dq-tok-kw:#0b4a8f; --dq-tok-str:#7a4b00; --dq-tok-num:#0b4a8f; --dq-tok-com:#565e6b; --dq-tok-fn:#6b2d8c; --dq-code-bg:#fff; --dq-code-fg:#1f2328; }
+[data-code-theme="draqen-colorblind-dark"] { --dq-tok-kw:#8ec5ff; --dq-tok-str:#ffc46b; --dq-tok-num:#8ec5ff; --dq-tok-com:#9ca3af; --dq-tok-fn:#d9a8ff; --dq-code-bg:#0d1117; --dq-code-fg:#e6edf3; }
+[data-code-theme="github-light"], [data-code-theme="draqen-light"], [data-code-theme="quiet-light"] { --dq-code-bg:#fff; --dq-code-fg:#1f2328; }
+[data-code-theme="solarized-light"] { --dq-code-bg:#fdf6e3; --dq-code-fg:#073642; }
+[data-code-theme="draqen-dark"] { --dq-code-bg:#0d1117; --dq-code-fg:#e6edf3; } [data-code-theme="dracula"] { --dq-code-bg:#282a36; --dq-code-fg:#f8f8f2; }
+[data-code-theme="nord"] { --dq-code-bg:#2e3440; --dq-code-fg:#e5e9f0; } [data-code-theme="monokai"] { --dq-code-bg:#272822; --dq-code-fg:#f8f8f2; }

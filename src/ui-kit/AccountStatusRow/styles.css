@@ -1,0 +1,2 @@
+.dq-acc { display:flex; align-items:center; gap:var(--dq-space-4); flex-wrap:wrap; padding:var(--dq-space-3) 0; min-width:0; } .dq-acc__who { min-width:110px; font-weight:500; } .dq-acc__name { min-width:150px; } .dq-acc__name code { font:var(--dq-f12) var(--dq-font-mono); }
+.dq-acc__act { margin-inline-start:auto; display:inline-flex; gap:var(--dq-space-3); align-items:center; } .dq-acc__note { font-size:var(--dq-f12); color:var(--dq-text-secondary); }

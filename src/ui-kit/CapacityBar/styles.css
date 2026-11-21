@@ -1,0 +1,6 @@
+.dq-cap { display:flex; align-items:center; gap:var(--dq-space-4); font-size:var(--dq-f12); }
+.dq-cap__track { position:relative; flex:1; min-width:80px; height:8px; border-radius:var(--dq-radius-full); background:var(--dq-bg-active); display:flex; overflow:visible; }
+.dq-cap__fill { background:var(--dq-accent-solid); border-radius:var(--dq-radius-full) 0 0 var(--dq-radius-full); }
+.dq-cap__over { background:repeating-linear-gradient(135deg, var(--dq-danger-solid) 0 3px, var(--dq-danger-9) 3px 6px); border-radius:0 var(--dq-radius-full) var(--dq-radius-full) 0; }
+.dq-cap__mark { position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--dq-text-secondary); }
+.dq-cap__txt { color:var(--dq-text-secondary); white-space:nowrap; }

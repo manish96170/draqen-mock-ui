@@ -1,0 +1,5 @@
+.dq-checks { list-style:none; margin:0; padding:0; display:grid; gap:var(--dq-space-3); }
+.dq-checks__i { display:flex; align-items:center; gap:var(--dq-space-4); font-size:var(--dq-f13); }
+.dq-checks__n { flex:1; } .dq-checks__s { color:var(--dq-text-secondary); font-size:var(--dq-f12); }
+.dq-checks__i--passed { color:var(--dq-success-text); } .dq-checks__i--failed { color:var(--dq-danger-text); } .dq-checks__i--running { color:var(--dq-warning-text); }
+.dq-checks__i--passed .dq-checks__n, .dq-checks__i--failed .dq-checks__n, .dq-checks__i--running .dq-checks__n { color:var(--dq-text-primary); }

@@ -1,0 +1,3 @@
+.dq-radios { display:flex; flex-direction:column; gap:var(--dq-space-3); }
+.dq-radio { display:inline-flex; align-items:center; gap:var(--dq-gap); cursor:pointer; }
+.dq-radio input { accent-color:var(--dq-accent-solid); margin:0; }
