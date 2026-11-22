@@ -15,17 +15,17 @@
   "adrs": 14,
   "spikeBriefs": 12,
   "spikeReports": 11,
-  "tables": 369,
-  "columns": 5275,
+  "tables": 372,
+  "columns": 5262,
   "atoms": 438,
   "events": 823,
   "entitlements": 95,
-  "workUnits": 1137,
-  "sessionDays": 1368,
+  "workUnits": 1152,
+  "sessionDays": 1382.5,
   "criticalPathUnits": 16,
   "criticalPathDays": 22,
   "diagrams": 40,
-  "artifacts": 260,
+  "artifacts": 261,
   "cards": 48
  },
  "steps": [
@@ -877,8 +877,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "15 items · 104 KB",
-     "size": 107001,
+     "meta": "15 items · 105 KB",
+     "size": 107708,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/adr--001-addendum-neon",
@@ -897,7 +897,7 @@
        "title": "ADR-001: Database",
        "url": "/#/diagram/adr--001-database",
        "hint": "adr/001-database.md",
-       "size": 5582,
+       "size": 5839,
        "status": "draft",
        "statusNote": "Accepted for PostgreSQL; Neon is the default hosting for Postgres in all environments including production (owner decision Nov 20 2026, see "
       },
@@ -977,7 +977,7 @@
        "title": "ADR-011: AWS-serverless-first, Go, small files, local via Floci",
        "url": "/#/diagram/adr--011-serverless-architecture",
        "hint": "adr/011-serverless-architecture.md",
-       "size": 17404,
+       "size": 17854,
        "status": "draft",
        "statusNote": "Accepted (Nov 16): Go stays; console editing dropped; DB access configurable."
       },
@@ -1456,7 +1456,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "32 items · 280 KB",
-     "size": 286468,
+     "size": 287059,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/db--er--00-overview",
@@ -1467,7 +1467,7 @@
        "title": "Draqen database: overview",
        "url": "/#/diagram/db--er--00-overview",
        "hint": "db/er/00-overview.md",
-       "size": 14540,
+       "size": 14551,
        "status": "draft",
        "statusNote": ""
       },
@@ -1475,7 +1475,7 @@
        "title": "Identity and access: Apps, API keys, OAuth, access tools, shares…",
        "url": "/#/diagram/db--er--01-identity-access-apps-access-tools",
        "hint": "db/er/01-identity-access-apps-access-tools.md",
-       "size": 13068,
+       "size": 12868,
        "status": "draft",
        "statusNote": ""
       },
@@ -1483,7 +1483,7 @@
        "title": "Identity and access: Membership, invitations, organisations, teams",
        "url": "/#/diagram/db--er--01-identity-access-membership-teams",
        "hint": "db/er/01-identity-access-membership-teams.md",
-       "size": 8378,
+       "size": 8379,
        "status": "draft",
        "statusNote": ""
       },
@@ -1499,7 +1499,7 @@
        "title": "Identity and access: Tenancy, users and authentication",
        "url": "/#/diagram/db--er--01-identity-access-tenancy-users",
        "hint": "db/er/01-identity-access-tenancy-users.md",
-       "size": 7517,
+       "size": 7557,
        "status": "draft",
        "statusNote": ""
       },
@@ -1507,7 +1507,7 @@
        "title": "Issues core: Comments, reactions, mentions, files, attachments",
        "url": "/#/diagram/db--er--02-issues-core-comments-files",
        "hint": "db/er/02-issues-core-comments-files.md",
-       "size": 5593,
+       "size": 5624,
        "status": "draft",
        "statusNote": ""
       },
@@ -1515,7 +1515,7 @@
        "title": "Issues core: Issues, types, counters, assignees, labels, relations",
        "url": "/#/diagram/db--er--02-issues-core-issue-core",
        "hint": "db/er/02-issues-core-issue-core.md",
-       "size": 9083,
+       "size": 10224,
        "status": "draft",
        "statusNote": ""
       },
@@ -1523,7 +1523,7 @@
        "title": "Issues core: Checklists, worklogs, drafts, events, undo, security levels",
        "url": "/#/diagram/db--er--02-issues-core-worklogs-events-security",
        "hint": "db/er/02-issues-core-worklogs-events-security.md",
-       "size": 9692,
+       "size": 9752,
        "status": "draft",
        "statusNote": ""
       },
@@ -1539,7 +1539,7 @@
        "title": "Workflow, fields, config: Custom fields and field configuration",
        "url": "/#/diagram/db--er--03-workflow-fields-config-custom-fields",
        "hint": "db/er/03-workflow-fields-config-custom-fields.md",
-       "size": 7380,
+       "size": 7365,
        "status": "draft",
        "statusNote": ""
       },
@@ -1555,7 +1555,7 @@
        "title": "Workflow, fields, config: Workflow engine",
        "url": "/#/diagram/db--er--03-workflow-fields-config-workflow-engine",
        "hint": "db/er/03-workflow-fields-config-workflow-engine.md",
-       "size": 6740,
+       "size": 6753,
        "status": "draft",
        "statusNote": ""
       },
@@ -1571,7 +1571,7 @@
        "title": "Planning, views, content: Cycles, releases, share links",
        "url": "/#/diagram/db--er--04-planning-views-content-cycles-releases",
        "hint": "db/er/04-planning-views-content-cycles-releases.md",
-       "size": 8973,
+       "size": 8951,
        "status": "draft",
        "statusNote": ""
       },
@@ -1595,7 +1595,7 @@
        "title": "Planning, views, content: Knowledge base and planning history",
        "url": "/#/diagram/db--er--04-planning-views-content-knowledge-base",
        "hint": "db/er/04-planning-views-content-knowledge-base.md",
-       "size": 9459,
+       "size": 9437,
        "status": "draft",
        "statusNote": ""
       },
@@ -1619,7 +1619,7 @@
        "title": "Service desk: Customers, contacts, requests",
        "url": "/#/diagram/db--er--05-service-desk-customers",
        "hint": "db/er/05-service-desk-customers.md",
-       "size": 9217,
+       "size": 9195,
        "status": "draft",
        "statusNote": ""
       },
@@ -1627,7 +1627,7 @@
        "title": "Service desk: Email channel, intake, presence",
        "url": "/#/diagram/db--er--05-service-desk-email-intake",
        "hint": "db/er/05-service-desk-email-intake.md",
-       "size": 9408,
+       "size": 9386,
        "status": "draft",
        "statusNote": ""
       },
@@ -1635,7 +1635,7 @@
        "title": "Service desk: SLA policies, calendars, timers",
        "url": "/#/diagram/db--er--05-service-desk-sla",
        "hint": "db/er/05-service-desk-sla.md",
-       "size": 8397,
+       "size": 8375,
        "status": "draft",
        "statusNote": ""
       },
@@ -1643,7 +1643,7 @@
        "title": "Service desk: Canned responses, macros, CSAT",
        "url": "/#/diagram/db--er--05-service-desk-templates-csat",
        "hint": "db/er/05-service-desk-templates-csat.md",
-       "size": 6669,
+       "size": 6647,
        "status": "draft",
        "statusNote": ""
       },
@@ -1651,7 +1651,7 @@
        "title": "Automation, integrations, platform: Audit, retention, translation…",
        "url": "/#/diagram/db--er--06-automation-integrations-platform-audit-retention-platform",
        "hint": "db/er/06-automation-integrations-platform-audit-retention-platform.md",
-       "size": 11340,
+       "size": 12799,
        "status": "draft",
        "statusNote": ""
       },
@@ -1659,7 +1659,7 @@
        "title": "Automation, integrations, platform: Multi-company control plane",
        "url": "/#/diagram/db--er--06-automation-integrations-platform-control-plane",
        "hint": "db/er/06-automation-integrations-platform-control-plane.md",
-       "size": 14331,
+       "size": 14287,
        "status": "draft",
        "statusNote": ""
       },
@@ -1675,7 +1675,7 @@
        "title": "Automation, integrations, platform: Integrations and Git",
        "url": "/#/diagram/db--er--06-automation-integrations-platform-integrations-git",
        "hint": "db/er/06-automation-integrations-platform-integrations-git.md",
-       "size": 10311,
+       "size": 10313,
        "status": "draft",
        "statusNote": ""
       },
@@ -1683,7 +1683,7 @@
        "title": "Automation, integrations, platform: Licences, abuse state, code reviews",
        "url": "/#/diagram/db--er--06-automation-integrations-platform-licensing-code-reviews",
        "hint": "db/er/06-automation-integrations-platform-licensing-code-reviews.md",
-       "size": 11820,
+       "size": 10110,
        "status": "draft",
        "statusNote": ""
       },
@@ -1691,7 +1691,7 @@
        "title": "Automation, integrations, platform: Plans, entitlements, usage, billing",
        "url": "/#/diagram/db--er--06-automation-integrations-platform-plans-billing",
        "hint": "db/er/06-automation-integrations-platform-plans-billing.md",
-       "size": 11299,
+       "size": 11257,
        "status": "draft",
        "statusNote": ""
       },
@@ -1699,7 +1699,7 @@
        "title": "Automation, integrations, platform: Queue, outbox, sync id, idempotency",
        "url": "/#/diagram/db--er--06-automation-integrations-platform-queue-outbox",
        "hint": "db/er/06-automation-integrations-platform-queue-outbox.md",
-       "size": 5862,
+       "size": 5849,
        "status": "draft",
        "statusNote": ""
       },
@@ -1707,7 +1707,7 @@
        "title": "Automation, integrations, platform: Channel routing and notifications",
        "url": "/#/diagram/db--er--06-automation-integrations-platform-routing-notifications",
        "hint": "db/er/06-automation-integrations-platform-routing-notifications.md",
-       "size": 8196,
+       "size": 8159,
        "status": "draft",
        "statusNote": ""
       },
@@ -1715,7 +1715,7 @@
        "title": "Automation, integrations, platform: Rules engine and webhooks",
        "url": "/#/diagram/db--er--06-automation-integrations-platform-rules-webhooks",
        "hint": "db/er/06-automation-integrations-platform-rules-webhooks.md",
-       "size": 11912,
+       "size": 11938,
        "status": "draft",
        "statusNote": ""
       }
@@ -1733,8 +1733,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "7 items · 928 KB",
-     "size": 950180,
+     "meta": "7 items · 927 KB",
+     "size": 948790,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/db--tables--01-identity-access",
@@ -1745,15 +1745,15 @@
        "title": "Identity and access: table reference (45 tables)",
        "url": "/#/diagram/db--tables--01-identity-access",
        "hint": "db/tables/01-identity-access.md",
-       "size": 124994,
+       "size": 125080,
        "status": "draft",
        "statusNote": ""
       },
       {
-       "title": "Issues core: table reference (32 tables)",
+       "title": "Issues core: table reference (34 tables)",
        "url": "/#/diagram/db--tables--02-issues-core",
        "hint": "db/tables/02-issues-core.md",
-       "size": 100646,
+       "size": 102657,
        "status": "draft",
        "statusNote": ""
       },
@@ -1761,7 +1761,7 @@
        "title": "Workflow, fields, config: table reference (35 tables)",
        "url": "/#/diagram/db--tables--03-workflow-fields-config",
        "hint": "db/tables/03-workflow-fields-config.md",
-       "size": 84045,
+       "size": 84069,
        "status": "draft",
        "statusNote": ""
       },
@@ -1782,10 +1782,10 @@
        "statusNote": ""
       },
       {
-       "title": "Automation, integrations, platform: table reference (139 tables)",
+       "title": "Automation, integrations, platform: table reference (140 tables)",
        "url": "/#/diagram/db--tables--06-automation-integrations-platform",
        "hint": "db/tables/06-automation-integrations-platform.md",
-       "size": 320733,
+       "size": 317227,
        "status": "draft",
        "statusNote": ""
       },
@@ -1793,7 +1793,7 @@
        "title": "Relationships",
        "url": "/#/diagram/db--relationships",
        "hint": "db/relationships.md",
-       "size": 20185,
+       "size": 20180,
        "status": "draft",
        "statusNote": ""
       }
@@ -1812,7 +1812,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "4 items · 50 KB",
-     "size": 50955,
+     "size": 51329,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/db--EXTRACT-REPORT",
@@ -1823,7 +1823,7 @@
        "title": "Extract report",
        "url": "/#/diagram/db--EXTRACT-REPORT",
        "hint": "db/EXTRACT-REPORT.md",
-       "size": 14234,
+       "size": 14609,
        "status": "draft",
        "statusNote": ""
       },
@@ -1839,7 +1839,7 @@
        "title": "Draqen database: diagrams and explorer",
        "url": "/#/diagram/db--README",
        "hint": "db/README.md",
-       "size": 14646,
+       "size": 14645,
        "status": "draft",
        "statusNote": ""
       },
@@ -1865,8 +1865,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "11 items · 1.9 MB",
-     "size": 2003593,
+     "meta": "11 items · 1.7 MB",
+     "size": 1782609,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/data-model--00-conventions",
@@ -1885,7 +1885,7 @@
        "title": "Data model v0.5 / 01: Identity and access",
        "url": "/#/diagram/data-model--01-identity-access",
        "hint": "data-model/01-identity-access.md",
-       "size": 284655,
+       "size": 286218,
        "status": "draft",
        "statusNote": ""
       },
@@ -1893,7 +1893,7 @@
        "title": "Data model v0.4 (interview patches Nov 17, on top of the Nov 16…",
        "url": "/#/diagram/data-model--02-issues-core",
        "hint": "data-model/02-issues-core.md",
-       "size": 230722,
+       "size": 234251,
        "status": "draft",
        "statusNote": ""
       },
@@ -1901,7 +1901,7 @@
        "title": "Data model v0.4 (interview patch P03, Nov 17): workflows, fields…",
        "url": "/#/diagram/data-model--03-workflow-fields-config",
        "hint": "data-model/03-workflow-fields-config.md",
-       "size": 250627,
+       "size": 230366,
        "status": "draft",
        "statusNote": ""
       },
@@ -1909,7 +1909,7 @@
        "title": "Data model v0.4 / 04: planning, views, dashboards, analytics…",
        "url": "/#/diagram/data-model--04-planning-views-content",
        "hint": "data-model/04-planning-views-content.md",
-       "size": 348457,
+       "size": 334447,
        "status": "draft",
        "statusNote": ""
       },
@@ -1917,7 +1917,7 @@
        "title": "Data model v0.4: service desk (05-service-desk.md)",
        "url": "/#/diagram/data-model--05-service-desk",
        "hint": "data-model/05-service-desk.md",
-       "size": 238122,
+       "size": 211366,
        "status": "draft",
        "statusNote": ""
       },
@@ -1925,7 +1925,7 @@
        "title": "Data model v0.4: 06 automation, integrations, platform",
        "url": "/#/diagram/data-model--06-automation-integrations-platform",
        "hint": "data-model/06-automation-integrations-platform.md",
-       "size": 565717,
+       "size": 400668,
        "status": "draft",
        "statusNote": ""
       },
@@ -1976,7 +1976,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "8 items · 1.5 MB",
-     "size": 1607288,
+     "size": 1607356,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/catalogs--permissions.merged",
@@ -2003,7 +2003,7 @@
        "title": "Catalogue merge report",
        "url": "/#/diagram/catalogs--MERGE-REPORT",
        "hint": "catalogs/MERGE-REPORT.md",
-       "size": 32571,
+       "size": 32639,
        "status": "draft",
        "statusNote": ""
       },
@@ -2306,7 +2306,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "5 items · 1.8 MB",
-     "size": 1846208,
+     "size": 1870622,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/19-build-order",
@@ -2317,7 +2317,7 @@
        "title": "19. Global build order (generated)",
        "url": "/#/diagram/19-build-order",
        "hint": "19-build-order.md",
-       "size": 28855,
+       "size": 28858,
        "status": "draft",
        "statusNote": ""
       },
@@ -2341,7 +2341,7 @@
        "title": "work-units.csv",
        "url": "/files/work-units.csv",
        "hint": "all units, spreadsheet",
-       "size": 510988,
+       "size": 518550,
        "status": "draft",
        "kind": "file"
       },
@@ -2349,7 +2349,7 @@
        "title": "work-units.json",
        "url": "/files/work-units.json",
        "hint": "machine-readable",
-       "size": 1297724,
+       "size": 1314573,
        "status": "draft",
        "kind": "file"
       }
@@ -2367,8 +2367,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "34 items · 4.6 MB",
-     "size": 4841781,
+     "meta": "35 items · 4.6 MB",
+     "size": 4856967,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/features--F00-platform-kit",
@@ -2379,7 +2379,7 @@
        "title": "F00 Platform kit: the Go backend foundation",
        "url": "/#/diagram/features--F00-platform-kit",
        "hint": "features/F00-platform-kit.md",
-       "size": 162842,
+       "size": 168510,
        "status": "draft",
        "statusNote": "draft for review (conventions v2). Module internal/platform/... plus cmd/{server,lambda,worker,scheduler}, tools/{gen,lint}, cmd/dq. This is"
       },
@@ -2424,12 +2424,20 @@
        "statusNote": "draft v1 (conventions v2). Sources: ui/issue-detail.md, ADR-007 (rich text), ADR-008 (authz), ADR-009 (translation), ADR-012 (sync/UI), data"
       },
       {
-       "title": "F06 Workflows, statuses, gates, custom fields and field configuration",
+       "title": "F06a Workflows, statuses and gates (custom fields moved to F06b)",
        "url": "/#/diagram/features--F06-workflow-fields-gates",
        "hint": "features/F06-workflow-fields-gates.md",
-       "size": 163372,
+       "size": 166517,
        "status": "draft",
        "statusNote": "draft for review. Conventions: features/_CONVENTIONS-v2.md. Data model owner: data-model/03-workflow-fields-config.md (sections 3.1-3.18, 4."
+      },
+      {
+       "title": "F06b Custom fields and field configuration",
+       "url": "/#/diagram/features--F06b-fields-and-field-config",
+       "hint": "features/F06b-fields-and-field-config.md",
+       "size": 6373,
+       "status": "draft",
+       "statusNote": "draft for review, split out of F06 in round 3 (DEC-4). Conventions: features/_CONVENTIONS-v2.md. Data model owner: data-model/03-workflow-fi"
       },
       {
        "title": "F07 Filters, query language, search, saved views, command menu…",
@@ -3552,8 +3560,8 @@
    {
     "id": "merge-unresolved",
     "label": "Unresolved catalogue items",
-    "value": "0",
-    "tone": "success",
+    "value": "1",
+    "tone": "warning",
     "source": "catalogs/MERGE-REPORT.md",
     "note": "merge.py"
    },
@@ -3584,7 +3592,7 @@
    {
     "id": "wu-sync",
     "label": "Build order matches JSON",
-    "value": "1137 / 1137 units",
+    "value": "1152 / 1152 units",
     "tone": "success",
     "source": "19-build-order.md",
     "note": "header total vs generated JSON"
@@ -3592,10 +3600,10 @@
    {
     "id": "db-extract",
     "label": "Tables extracted",
-    "value": "369",
+    "value": "372",
     "tone": "success",
     "source": "db/EXTRACT-REPORT.md",
-    "note": "generated 2026-11-22T04:48:44Z"
+    "note": "generated 2026-11-22T09:36:56Z"
    }
   ],
   "commands": [
