@@ -5,7 +5,7 @@ import { useKitLabels } from '../_core/labels.jsx';
 
 /**
  * Settings layout: grouped left menu (+ search) and content area. Store-free; locked items stay visible with a plan hint.
- * @param {{groups:{id:string,label:string,items:{id:string,label:string,href:string,active?:boolean,lock?:string}[]}[], query?:string, onQuery?:(q:string)=>void, searchLabel?:string, navLabel?:string, empty?:string, heading?:string, children:any}} props
+ * @param {{groups:{id:string,label:string,items:{id:string,label:string,href:string,active?:boolean,lock?:string,note?:string}[]}[], query?:string, onQuery?:(q:string)=>void, searchLabel?:string, navLabel?:string, empty?:string, heading?:string, children:any}} props
  */
 export function SettingsLayout({ groups, query = '', onQuery, searchLabel, navLabel, empty, heading, children }) {
   const L = useKitLabels();
@@ -22,7 +22,7 @@ export function SettingsLayout({ groups, query = '', onQuery, searchLabel, navLa
             <div className="dq-setnav__label">{g.label}</div>
             {g.items.map((i) => (
               <a key={i.id} href={i.href} className="dq-setnav__item" aria-current={i.active ? 'page' : undefined}>
-                <span>{i.label}</span>{i.lock && <span className="dq-setnav__lock" title={i.lock}><Icon name="lock" size={12} title={i.lock} /></span>}
+                <span>{i.label}</span>{i.note && <span className="dq-setnav__note">{i.note}</span>}{i.lock && <span className="dq-setnav__lock" title={i.lock}><Icon name="lock" size={12} title={i.lock} /></span>}
               </a>
             ))}
           </div>

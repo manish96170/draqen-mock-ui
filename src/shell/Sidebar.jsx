@@ -13,6 +13,8 @@ import { SidebarItem } from './SidebarItem.jsx';
 import { SidebarTree } from './SidebarTree.jsx';
 import { useNavigate, Link } from '../router/index.jsx';
 import { Icon } from '../ui-kit/Icon/index.jsx';
+import { WorkspaceMenu } from './WorkspaceMenu.jsx';
+import { UserMenu } from './UserMenu.jsx';
 import './sidebar.css';
 
 const ReviewBadgeSource = lazy(() => import('./ReviewBadgeSource.jsx'));
@@ -46,7 +48,7 @@ export function Sidebar({ onCreate, forceRail }) {
     <nav className="dq-sb" aria-label={t('shell.primary')} style={{ width: rail ? 'var(--dq-sidebar-rail-w)' : layout.width }}>
       <Suspense fallback={null}><ReviewBadgeSource onCount={setReviewBadge} /></Suspense>
       <div className="dq-sb__top">
-        {!rail && <strong className="dq-sb__ws">{ws?.name}</strong>}
+        {customer ? !rail && <strong className="dq-sb__ws">{ws?.name}</strong> : <WorkspaceMenu name={ws?.name || ''} rail={rail} />}
         <IconButton icon="panel" label={t(rail ? 'shell.sidebar.expand' : 'shell.sidebar.collapse')} size="sm" onClick={() => set({ rail: !rail })} />
       </div>
       <Link to="/hub" className="dq-sb__hub" aria-current={path === '/hub' ? 'page' : undefined} title={rail ? t('nav.hub') : undefined} aria-label={rail ? t('nav.hub') : undefined}><Icon name="star" />{!rail && <span>{t('nav.hub')}</span>}</Link>
@@ -66,6 +68,7 @@ export function Sidebar({ onCreate, forceRail }) {
       <div className="dq-sb__bottom">
         {!rail && !customer && <Button variant="ghost" size="sm" icon="settings" onClick={() => setEditing(!editing)}>{editing ? t('shell.sidebar.done') : t('nav.customize')}</Button>}
         {editing && !customer && <Button variant="ghost" size="sm" onClick={() => dispatch(settingsActions.resetSidebar())}>{t('nav.reset')}</Button>}
+        <UserMenu rail={rail} />
       </div>
     </nav>
   );

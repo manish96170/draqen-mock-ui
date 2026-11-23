@@ -6,6 +6,7 @@ import { IconButton } from '../ui-kit/IconButton/index.jsx';
 import { sel } from '../store/index.js';
 import { useNavigate } from '../router/index.jsx';
 import { useT } from '../i18n/index.jsx';
+import { HelpMenu } from './HelpMenu.jsx';
 import { ModeToggle } from './ModeToggle.jsx';
 import { ConnectedSyncStatus } from './SystemChrome.jsx';
 import { useCrumbs } from './useCrumbs.js';
@@ -28,7 +29,7 @@ export function TopBar({ onCommand, onHelp, customer }) {
       {!customer && <Suspense fallback={null}><RealtimeChip /></Suspense>}
       {!customer && <ConnectedSyncStatus />}
       <Button size="sm" icon="search" kbd="⌘K" onClick={onCommand} aria-label={t('common.search')}>{t('common.search')}</Button>
-      <IconButton icon="help" label={t('nav.help')} onClick={onHelp} />
+      <HelpMenu onShortcuts={onHelp} />
       {!customer && <span className="dq-topbar__bell">
         <IconButton icon="bell" label={t('shell.notifications', { count: unread })} onClick={() => nav('/inbox')} />
         {unread > 0 && <span className="dq-topbar__badge dq-tabular" aria-hidden="true">{unread}</span>}

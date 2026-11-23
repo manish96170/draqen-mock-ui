@@ -1,7 +1,7 @@
 import { INVENTORY } from '../../src/pages/inventory.js';
 
 export const PARAMS = { team: 'ENG', key: 'ENG-1' };
-const ID_BY_PREFIX = { '/view/': 'v-urgent', '/project/': 'p-1', '/customer/': 'c-1', '/dashboard/': 'd-sla', '/support/ticket/': 'tk-1', '/portal/ticket/': 'tk-1', '/admin/team/': 'ENG', '/review/': 'pr-1', '/diagram/': 'diagrams--A01-system-context' };
+const ID_BY_PREFIX = { '/view/': 'v-urgent', '/project/': 'p-1', '/customer/': 'c-1', '/dashboard/': 'd-sla', '/support/ticket/': 'tk-1', '/portal/ticket/': 'tk-1', '/admin/team/': 'ENG', '/settings/planned/': 'loops', '/review/': 'pr-1', '/diagram/': 'diagrams--A01-system-context' };
 
 export const concretePath = (path) => path.replace(/:(\w+)/g, (_, k) => {
   if (PARAMS[k]) return PARAMS[k];

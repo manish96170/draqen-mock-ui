@@ -5,6 +5,7 @@ import { bootstrapData } from '../store/thunks.js';
 import { simulateRemoteEdit } from '../store/outbox.js';
 import { session } from '../mock-api/index.js';
 import { Select } from '../ui-kit/Select/index.jsx';
+import { useHostConfig } from '../shell/hostConfig.js';
 import { Switch } from '../ui-kit/Switch/index.jsx';
 import { Button } from '../ui-kit/Button/index.jsx';
 import { IconButton } from '../ui-kit/IconButton/index.jsx';
@@ -22,6 +23,7 @@ export default function DevPanel({ onClose }) {
   const dispatch = useDispatch();
   const s = useSelector((st) => st.settings);
   const status = useSelector((st) => st.ui);
+  const [host, setHost] = useHostConfig();
   const set = (p) => dispatch(settingsActions.set(p));
   const rescale = (scale) => { set({ scale: Number(scale) }); setTimeout(() => dispatch(bootstrapData({ reset: true })), 0); };
   return (
@@ -45,6 +47,9 @@ export default function DevPanel({ onClose }) {
       <Switch checked={s.offline} onChange={(v) => set({ offline: v })} label="Offline (queue writes)" />
       <Switch checked={s.workspaceState === 'banned'} onChange={(v) => set({ workspaceState: v ? 'banned' : 'active' })} label="workspace_state = banned" />
       <Switch checked={s.workspaceState === 'empty'} onChange={(v) => set({ workspaceState: v ? 'empty' : 'active' })} label="Empty workspace (onboarding)" />
+      <Switch checked={host.helpLinks} onChange={(v) => setHost({ ...host, helpLinks: v })} label="Host: help links (docs, contact, status)" />
+      <Switch checked={host.downloadApp} onChange={(v) => setHost({ ...host, downloadApp: v })} label="Host: download app link" />
+      <Switch checked={host.workspaces > 1} onChange={(v) => setHost({ ...host, workspaces: v ? 3 : 1 })} label="Host: several workspaces" />
       <Suspense fallback={null}><RealtimeDev /></Suspense>
       <Button size="sm" onClick={() => dispatch(simulateRemoteEdit())}>Remote edit of a queued issue</Button>
       <div className="dq-dev__foot"><Button size="sm" onClick={() => dispatch(bootstrapData({ reset: true }))}>Reset data</Button><span>{status.status} · {status.dataMs}ms</span></div>

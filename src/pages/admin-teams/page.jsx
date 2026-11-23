@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { ListPage } from '../../templates/index.js';
 import { DataTable } from '../../ui-kit/DataTable/index.jsx';
@@ -11,11 +11,12 @@ import { TeamSettings } from './TeamSettings.jsx';
 
 export const settings = { group: 'teams', label: 'Teams', order: 10, perm: 'admin.settings' };
 
-export default function AdminTeamsPage() {
+export default function AdminTeamsPage({ query = {} }) {
   const t = useT();
   const teams = useSelector(sel.teams.selectAll);
   const members = useSelector(sel.members.selectAll);
-  const [open, setOpen] = useState(null);
+  const [open, setOpen] = useState(() => teams.find((x) => x.key === query.team) || null);
+  useEffect(() => { setOpen(teams.find((x) => x.key === query.team) || null); }, [query.team, teams]);
   if (open) return <TeamSettings team={open} crumbs={<Breadcrumbs items={[{ id: 'all', label: t.term('team', true), onClick: () => setOpen(null) }, { id: open.id, label: open.name }]} />} />;
   const rows = teams.map((x) => ({ ...x, count: members.filter((m) => m.teamIds?.includes(x.id)).length, priv: x.key === 'OPS' }));
   return (

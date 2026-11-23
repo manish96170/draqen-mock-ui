@@ -19,10 +19,11 @@ import { useBreakpoint } from './useBreakpoint.js';
 import { binding } from '../keymap/shortcuts.js';
 import { useT } from '../i18n/index.jsx';
 import { pinnedItems, buildSections, applyLayout } from './navModel.js';
+import { hostSignOut } from './hostConfig.js';
 import './shell.css';
 import './responsive.css';
 
-const NAV = { 'nav.plan': '/plan', 'nav.billing': '/billing', 'nav.instance': '/instance', 'nav.inbox': '/inbox', 'nav.my': '/my-issues', 'nav.triage': '/triage', 'nav.cycles': '/team/ENG/cycles', 'nav.projects': '/projects', 'nav.views': '/views',
+const NAV = { 'nav.settings': '/settings', 'nav.plan': '/plan', 'nav.billing': '/billing', 'nav.instance': '/instance', 'nav.inbox': '/inbox', 'nav.my': '/my-issues', 'nav.triage': '/triage', 'nav.cycles': '/team/ENG/cycles', 'nav.projects': '/projects', 'nav.views': '/views',
   'nav.dashboards': '/dashboards', 'nav.roadmap': '/roadmap', 'nav.reviews': '/reviews', 'nav.customers': '/customers', 'nav.kb': '/kb', 'nav.queue': '/support/queue', 'nav.docs': '/docs',
   'nav.active': '/team/ENG/issues?view=active', 'nav.backlog': '/team/ENG/issues?view=backlog' };
 
@@ -71,7 +72,7 @@ export function Shell({ hint }) {
   useNavActions(nav, customer);
 
   const km = useKeymap();
-  useCommands(buildGlobalCommands({ nav, dispatch, set: settingsActions.set, settings, run: km.run, teams, customer, t }), [settings.theme, settings.density, settings.contrast, settings.mode, teams.length, customer, t]);
+  useCommands(buildGlobalCommands({ nav, dispatch, set: settingsActions.set, settings, run: km.run, teams, customer, t, signOut: () => { hostSignOut(); toast.push({ title: t('wsmenu.signed_out') }); } }), [settings.theme, settings.density, settings.contrast, settings.mode, teams.length, customer, t]);
 
   const favorites = pinnedItems(applyLayout(buildSections({ teams, memberTeamIds: teams.map((t) => t.id), kind: 'staff' }), settings.sidebar), settings.sidebar).map((i) => ({ id: i.id, label: i.label || i.id, to: i.to, run: () => nav(i.to) }));
   const tabs = customer ? [

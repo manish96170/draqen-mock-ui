@@ -100,6 +100,19 @@ Tests: `npm run check` now 52 unit tests (`src/data/review/f29.test.js`), `npm r
 
 Known gaps for this feature: `/r/*` interstitial route (dialog only); tree-sitter / moved-block structural highlighting (word-level fallback only); snooze wake sweep, auto-convert and queue jobs are click-driven; keys `1/2`, `Alt+1/2/3`, `T`, `S`, `H`, `N/P`, `] [`, `X` not bound; pending-comment batching, own-comment edit / delete, hunk collapse, binary / large / generated file states other than binary; split below 900 px not disabled; es/fr missing for the new strings.
 
+## Settings shell and menus (Nov 23, batch 26; autopilot picks, proposals awaiting owner)
+Cause of "I cannot see the settings" (`../docs/review/linear-settings-parity.md` section 1): no entry point and no single settings sidebar. Added in `src/shell` and `src/pages/settings-shell`:
+
+| Piece | What | Where |
+|---|---|---|
+| Workspace menu | Settings `G S`, Invite and manage members, Download desktop app (host flag, hidden by default), Switch workspace `O W` (2+ workspaces), Log out | `WorkspaceMenu.jsx`, `WorkspaceSwitcher.jsx` |
+| Help menu | Keyboard shortcuts; Docs, Contact us, Community, Status, What's new only when the host sets the links (off by default) | `HelpMenu.jsx`, `hostConfig.js` |
+| User menu | Profile, Preferences, theme, language, Log out (host event `draqen:sign-out`) | `UserMenu.jsx` |
+| Settings shell | one side nav: Personal, Issues, Projects, Features, Integrations, Administration, Your teams; `/preferences/*` inside it; planned pages are placeholders | `settingsNav.js`, `settings-shell/index.jsx`, `settings-planned/page.jsx` |
+| Keymap | `G S` (nav.settings), `O W` (workspace.switch); no Log out key (Alt+Shift forbidden; command menu entry) | `keymap/shortcuts.js` |
+
+New routes: `/settings` (alias of `/preferences`) and `/settings/planned/:item` (inventory 98 to 100 rows); `/admin/team/:team` now opens the team settings (`/admin/teams?team=KEY`). Tests: 152 unit tests (18 files; +19: `shell/menus.test.js`, `shell/settingsNav.test.js`), `npm run smoke:settings` (new). First load 159.5 KB gzip (`npm run size`; target 160). Known gaps: Slack and Teams rows in Connected accounts, the create-team dialog, planned pages are placeholders, the customer persona cannot open `/preferences` (existing 403 rule, not changed).
+
 ## Accessibility
 
 `npm run smoke:a11y`: axe-core 4.x on 20 staff pages (light and dark) and the 4 customer pages: **0 serious, 0 critical**. Fixed: tab `aria-controls` pointing at unmounted panels, listbox `aria-rowcount`, grid/rowgroup/row structure of `DataTable` (rows now `rowgroup > row` with `aria-rowindex`), interactive controls inside `option` rows (issue list, inbox, my issues, triage, search use `role="list"` rows), `role=combobox` buttons without a name (Picker triggers are plain buttons with `aria-haspopup`), `aria-readonly` on a plain div, unread dot name, unlabeled switches in tables, colour contrast (tertiary text, danger badge, kbd in primary button, and the button colour bug above).

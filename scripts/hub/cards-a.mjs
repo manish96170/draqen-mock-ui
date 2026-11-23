@@ -30,7 +30,7 @@ export const CARDS_A = [
     items: [{ url: '/catalog/', title: 'Component catalogue (Ladle)', hint: 'static build, a11y addon' }, r('mock/COMPONENTS.md')] },
   { id: 'design-system', step: 'ux', title: 'Design system and shortcuts', purpose: 'Tokens, components, accessibility roles, keyboard shortcuts, i18n keys, page inventory and the performance budget.',
     why: 'These rules bind every UI work unit; contradictions here multiply later.', q: Q.mock,
-    items: [r('design-system.md'), r('08-keyboard-shortcuts.md'), r('i18n-keys.md'), r('13-ui-pages-inventory.md'), r('15-performance-budget.md')] },
+    items: [r('design-system.md'), r('08-keyboard-shortcuts.md'), r('i18n-keys.md'), r('13-ui-pages-inventory.md'), r('review/linear-settings-parity.md', { hint: 'Linear settings, workspace and help menu parity' }), r('15-performance-budget.md')] },
   { id: 'ui-specs', step: 'ux', title: 'UI page specs', purpose: 'One spec per page group: shell, issues, planning, customers and support, dashboards, admin and more.',
     why: 'The reviewed spec behind every mock page; compare spec and mock side by side.', q: Q.uispec, items: [dir('ui')] },
   { id: 'mock-qa', step: 'ux', title: 'Mock QA reports', purpose: 'Route-by-route QA review, modern-web audit, F29 mock coverage and the mock README.',

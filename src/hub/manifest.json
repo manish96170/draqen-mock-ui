@@ -5,7 +5,7 @@
   "tagline": "A self-hostable issue and project tracker: Linear speed, Jira workflow power, one deployment for many companies."
  },
  "stats": {
-  "routes": 98,
+  "routes": 100,
   "personas": 12,
   "components": 142,
   "diagramsArch": 13,
@@ -20,12 +20,12 @@
   "atoms": 438,
   "events": 825,
   "entitlements": 95,
-  "workUnits": 1149,
-  "sessionDays": 1373.5,
+  "workUnits": 1156,
+  "sessionDays": 1378.5,
   "criticalPathUnits": 16,
   "criticalPathDays": 22,
   "diagrams": 40,
-  "artifacts": 265,
+  "artifacts": 266,
   "cards": 49
  },
  "steps": [
@@ -47,8 +47,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "54 KB",
-     "size": 55477,
+     "meta": "55 KB",
+     "size": 55849,
      "open": {
       "label": "Open",
       "url": "/#/diagram/PLAN-FOR-REVIEW",
@@ -59,7 +59,7 @@
        "title": "Draqen: plan for independent design review",
        "url": "/#/diagram/PLAN-FOR-REVIEW",
        "hint": "PLAN-FOR-REVIEW.md",
-       "size": 55477,
+       "size": 55849,
        "status": "draft",
        "statusNote": ""
       }
@@ -107,8 +107,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "4 items · 39 KB",
-     "size": 40011,
+     "meta": "4 items · 41 KB",
+     "size": 41992,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/repo--HANDOFF",
@@ -119,7 +119,7 @@
        "title": "Draqen HANDOFF (rewritten Nov 20 2026 for a fresh session with zero…",
        "url": "/#/diagram/repo--HANDOFF",
        "hint": "repo: HANDOFF.md",
-       "size": 33743,
+       "size": 35724,
        "status": "draft",
        "statusNote": ""
       },
@@ -162,7 +162,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "6 items · 63 KB",
-     "size": 64584,
+     "size": 64716,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/00-vision",
@@ -181,7 +181,7 @@
        "title": "Feature catalog",
        "url": "/#/diagram/02-feature-catalog",
        "hint": "02-feature-catalog.md",
-       "size": 15993,
+       "size": 16101,
        "status": "draft",
        "statusNote": ""
       },
@@ -213,7 +213,7 @@
        "title": "Draqen docs index (Nov 17)",
        "url": "/#/diagram/README-docs-index",
        "hint": "README-docs-index.md",
-       "size": 2742,
+       "size": 2766,
        "status": "draft",
        "statusNote": ""
       }
@@ -232,7 +232,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "4 items · 10 KB",
-     "size": 9847,
+     "size": 9944,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/01-benchmarks",
@@ -259,7 +259,7 @@
        "title": "Linear deep dive (from official docs)",
        "url": "/#/diagram/07-linear-deep-dive",
        "hint": "07-linear-deep-dive.md",
-       "size": 2025,
+       "size": 2122,
        "status": "draft",
        "statusNote": ""
       },
@@ -337,8 +337,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "38 KB",
-     "size": 39167,
+     "meta": "40 KB",
+     "size": 40931,
      "open": {
       "label": "Open",
       "url": "/#/diagram/mock--REVIEW",
@@ -349,7 +349,7 @@
        "title": "Draqen mock UI: QA / integration review",
        "url": "/#/diagram/mock--REVIEW",
        "hint": "mock: REVIEW.md",
-       "size": 39167,
+       "size": 40931,
        "status": "draft",
        "statusNote": ""
       }
@@ -405,8 +405,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "5 items · 324 KB",
-     "size": 332132,
+     "meta": "6 items · 367 KB",
+     "size": 375850,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/design-system",
@@ -425,7 +425,7 @@
        "title": "Keyboard shortcuts (Linear-compatible defaults)",
        "url": "/#/diagram/08-keyboard-shortcuts",
        "hint": "08-keyboard-shortcuts.md",
-       "size": 31445,
+       "size": 32711,
        "status": "draft",
        "statusNote": ""
       },
@@ -433,7 +433,7 @@
        "title": "i18n architecture and key conventions (draft v0.1)",
        "url": "/#/diagram/i18n-keys",
        "hint": "i18n-keys.md",
-       "size": 109730,
+       "size": 112038,
        "status": "draft",
        "statusNote": "draft for review. Scope: everything about UI text, its keys, and how text is composed, loaded, formatted and translated. Builds on ADR-009 ("
       },
@@ -441,7 +441,15 @@
        "title": "UI pages inventory",
        "url": "/#/diagram/13-ui-pages-inventory",
        "hint": "13-ui-pages-inventory.md",
-       "size": 15265,
+       "size": 16994,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "Linear settings parity analysis (Nov 23, 2026)",
+       "url": "/#/diagram/review--linear-settings-parity",
+       "hint": "Linear settings, workspace and help menu parity",
+       "size": 38415,
        "status": "draft",
        "statusNote": ""
       },
@@ -467,8 +475,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "25 items · 155 KB",
-     "size": 158476,
+     "meta": "25 items · 167 KB",
+     "size": 170963,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/ui--admin-access",
@@ -511,7 +519,7 @@
        "title": "UI: Admin / Integrations (Git, Slack, Teams, Email, Webhooks, API…",
        "url": "/#/diagram/ui--admin-integrations",
        "hint": "ui/admin-integrations.md",
-       "size": 6960,
+       "size": 8325,
        "status": "draft",
        "statusNote": ""
       },
@@ -527,7 +535,7 @@
        "title": "UI: Admin / Team settings (reviewed)",
        "url": "/#/diagram/ui--admin-teams",
        "hint": "ui/admin-teams.md",
-       "size": 6898,
+       "size": 7599,
        "status": "draft",
        "statusNote": ""
       },
@@ -543,7 +551,7 @@
        "title": "UI: Admin / Workspace settings, terminology, blueprints, branding…",
        "url": "/#/diagram/ui--admin-workspace",
        "hint": "ui/admin-workspace.md",
-       "size": 13831,
+       "size": 14936,
        "status": "draft",
        "statusNote": ""
       },
@@ -551,7 +559,7 @@
        "title": "UI: Admin / Settings area (draft v0.1)",
        "url": "/#/diagram/ui--admin",
        "hint": "ui/admin.md",
-       "size": 3323,
+       "size": 4440,
        "status": "draft",
        "statusNote": "structure decided Nov 16; each sub-page gets its own doc later (ui/admin-.md)."
       },
@@ -615,7 +623,7 @@
        "title": "UI: Knowledge base and Documents (draft v0.1)",
        "url": "/#/diagram/ui--knowledge-docs",
        "hint": "ui/knowledge-docs.md",
-       "size": 6077,
+       "size": 6306,
        "status": "draft",
        "statusNote": "draft from Nov 16 answers. Related: ADR-007, ADR-009, ADR-008, catalog G11, M1."
       },
@@ -623,7 +631,7 @@
        "title": "UI: Planning: Projects, Cycles, Roadmap, Releases (reviewed)",
        "url": "/#/diagram/ui--planning",
        "hint": "ui/planning.md",
-       "size": 5863,
+       "size": 7554,
        "status": "draft",
        "statusNote": ""
       },
@@ -631,7 +639,7 @@
        "title": "UI: Personal preferences (draft v0.1)",
        "url": "/#/diagram/ui--preferences",
        "hint": "ui/preferences.md",
-       "size": 2137,
+       "size": 3195,
        "status": "draft",
        "statusNote": "draft from Nov 16 answers. Related: ui/shell.md, ui/inbox.md, Linear preferences doc, ADR-009."
       },
@@ -663,7 +671,7 @@
        "title": "UI: App shell and navigation (reviewed)",
        "url": "/#/diagram/ui--shell",
        "hint": "ui/shell.md",
-       "size": 5518,
+       "size": 10739,
        "status": "reviewed",
        "statusNote": "reviewed (shell); only minor open items in section 8. Related: ADR-003, ADR-006, 08-keyboard-shortcuts.md, 15-performance-budget.md."
       },
@@ -689,8 +697,8 @@
      ],
      "status": "reviewed",
      "statusNote": "",
-     "meta": "4 items · 89 KB",
-     "size": 91027,
+     "meta": "4 items · 92 KB",
+     "size": 94265,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/mock--REVIEW",
@@ -701,7 +709,7 @@
        "title": "Draqen mock UI: QA / integration review",
        "url": "/#/diagram/mock--REVIEW",
        "hint": "mock: REVIEW.md",
-       "size": 39167,
+       "size": 40931,
        "status": "draft",
        "statusNote": ""
       },
@@ -725,7 +733,7 @@
        "title": "Draqen mock UI (design-review prototype)",
        "url": "/#/diagram/mock--README",
        "hint": "mock: README.md",
-       "size": 12074,
+       "size": 13548,
        "status": "draft",
        "statusNote": ""
       }
@@ -752,7 +760,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "13 items · 120 KB",
-     "size": 122610,
+     "size": 122634,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/diagrams--A01-system-context",
@@ -827,7 +835,7 @@
        "title": "A09 Environments and CI/CD",
        "url": "/#/diagram/diagrams--A09-environments-and-cicd",
        "hint": "diagrams/A09-environments-and-cicd.md",
-       "size": 7957,
+       "size": 7981,
        "status": "draft",
        "statusNote": ""
       },
@@ -1019,8 +1027,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "6 items · 238 KB",
-     "size": 243765,
+     "meta": "6 items · 239 KB",
+     "size": 244384,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/03-architecture",
@@ -1039,7 +1047,7 @@
        "title": "API conventions (REST, Linear-style rules)",
        "url": "/#/diagram/12-api-conventions",
        "hint": "12-api-conventions.md",
-       "size": 26719,
+       "size": 27338,
        "status": "draft",
        "statusNote": ""
       },
@@ -1866,7 +1874,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "11 items · 1.7 MB",
-     "size": 1786017,
+     "size": 1786849,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/data-model--00-conventions",
@@ -1901,7 +1909,7 @@
        "title": "Data model v0.4 (interview patch P03, Nov 17): workflows, fields…",
        "url": "/#/diagram/data-model--03-workflow-fields-config",
        "hint": "data-model/03-workflow-fields-config.md",
-       "size": 229962,
+       "size": 230664,
        "status": "draft",
        "statusNote": ""
       },
@@ -1925,7 +1933,7 @@
        "title": "Data model v0.4: 06 automation, integrations, platform",
        "url": "/#/diagram/data-model--06-automation-integrations-platform",
        "hint": "data-model/06-automation-integrations-platform.md",
-       "size": 402677,
+       "size": 402807,
        "status": "draft",
        "statusNote": ""
       },
@@ -2228,7 +2236,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "6 items · 845 KB",
-     "size": 864827,
+     "size": 865101,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/features--S1-issue-security-levels",
@@ -2279,7 +2287,7 @@
        "title": "F29 Code reviews (Linear Diffs equivalent): Reviews list, in-app diff…",
        "url": "/#/diagram/features--F29-code-reviews",
        "hint": "features/F29-code-reviews.md",
-       "size": 189715,
+       "size": 189989,
        "status": "draft",
        "statusNote": "draft (v2 conventions). Phase 3-4, priority P1 (levels A, B) and P2 (level C). Stream 9 (integrations) for the backend, UI stream for pages."
       }
@@ -2306,7 +2314,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "5 items · 1.8 MB",
-     "size": 1875250,
+     "size": 1914030,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/19-build-order",
@@ -2317,7 +2325,7 @@
        "title": "19. Global build order (generated)",
        "url": "/#/diagram/19-build-order",
        "hint": "19-build-order.md",
-       "size": 28848,
+       "size": 28827,
        "status": "draft",
        "statusNote": ""
       },
@@ -2341,7 +2349,7 @@
        "title": "work-units.csv",
        "url": "/files/work-units.csv",
        "hint": "all units, spreadsheet",
-       "size": 522763,
+       "size": 539729,
        "status": "draft",
        "kind": "file"
       },
@@ -2349,7 +2357,7 @@
        "title": "work-units.json",
        "url": "/files/work-units.json",
        "hint": "machine-readable",
-       "size": 1314998,
+       "size": 1336833,
        "status": "draft",
        "kind": "file"
       }
@@ -2367,8 +2375,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "4 items · 89 KB",
-     "size": 90879,
+     "meta": "4 items · 96 KB",
+     "size": 97870,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/build--SKIP-LIST",
@@ -2379,7 +2387,7 @@
        "title": "Skip list: what is skipped, deferred or held back from the plan",
        "url": "/#/diagram/build--SKIP-LIST",
        "hint": "build/SKIP-LIST.md",
-       "size": 40847,
+       "size": 47323,
        "status": "draft",
        "statusNote": "living tracker, started Nov 23 2026 (owner request, features/DECISIONS-ANSWERED.md batch 23). Planning docs only."
       },
@@ -2387,7 +2395,7 @@
        "title": "Sequence: waves, batches, critical path, and what each skipped item…",
        "url": "/#/diagram/build--SEQUENCE",
        "hint": "build/SEQUENCE.md",
-       "size": 9904,
+       "size": 10419,
        "status": "draft",
        "statusNote": "living tracker, started Nov 23 2026 (owner request, features/DECISIONS-ANSWERED.md batch 23). Companion: [SKIP-LIST.md](SKIP-LIST.md) (what "
       },
@@ -2422,7 +2430,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "35 items · 4.7 MB",
-     "size": 4940893,
+     "size": 4975050,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/features--F00-platform-kit",
@@ -2433,7 +2441,7 @@
        "title": "F00 Platform kit: the Go backend foundation",
        "url": "/#/diagram/features--F00-platform-kit",
        "hint": "features/F00-platform-kit.md",
-       "size": 197595,
+       "size": 218427,
        "status": "draft",
        "statusNote": "draft for review (conventions v2). Module internal/platform/... plus cmd/{server,lambda,worker,scheduler}, tools/{gen,lint}, cmd/dq. This is"
       },
@@ -2473,7 +2481,7 @@
        "title": "F05: Issue detail and collaboration (rich text, comments…",
        "url": "/#/diagram/features--F05-issue-detail-collaboration",
        "hint": "features/F05-issue-detail-collaboration.md",
-       "size": 128292,
+       "size": 129466,
        "status": "draft",
        "statusNote": "draft v1 (conventions v2). Sources: ui/issue-detail.md, ADR-007 (rich text), ADR-008 (authz), ADR-009 (translation), ADR-012 (sync/UI), data"
       },
@@ -2521,7 +2529,7 @@
        "title": "F10 Projects and Roadmap",
        "url": "/#/diagram/features--F10-projects-roadmap",
        "hint": "features/F10-projects-roadmap.md",
-       "size": 124067,
+       "size": 124317,
        "status": "draft",
        "statusNote": "draft (conventions v2)"
       },
@@ -2577,7 +2585,7 @@
        "title": "F17 Notifications, inbox and realtime (hybrid push + poll, sync…",
        "url": "/#/diagram/features--F17-notifications-realtime",
        "hint": "features/F17-notifications-realtime.md",
-       "size": 157609,
+       "size": 157840,
        "status": "draft",
        "statusNote": ""
       },
@@ -2585,7 +2593,7 @@
        "title": "F18 Rules engine (automation rules, Layer 1) and rule builder UI",
        "url": "/#/diagram/features--F18-rules-engine",
        "hint": "features/F18-rules-engine.md",
-       "size": 125323,
+       "size": 130508,
        "status": "draft",
        "statusNote": "draft (v2 conventions)"
       },
@@ -2609,7 +2617,7 @@
        "title": "F21 Import, sync connectors and export (feature doc v2)",
        "url": "/#/diagram/features--F21-import-sync-export",
        "hint": "features/F21-import-sync-export.md",
-       "size": 233748,
+       "size": 234845,
        "status": "draft",
        "statusNote": "draft, open items listed in sections 14 and 16 (round 3 applied Nov 22, batch 20). Owner module: internal/importer, internal/syncer, interna"
       },
@@ -2649,7 +2657,7 @@
        "title": "F26 UI shell, <draqen-app> element and local-first sync engine…",
        "url": "/#/diagram/features--F26-ui-shell-sync-engine",
        "hint": "features/F26-ui-shell-sync-engine.md",
-       "size": 193510,
+       "size": 196315,
        "status": "draft",
        "statusNote": "ready for review. Owner: UI foundation (repo draqen-ui, folder src/platform/). Every other UI feature doc builds on the interfaces in sectio"
       },
@@ -2657,7 +2665,7 @@
        "title": "F27: Infrastructure, deployment, CI/CD, DR and observability",
        "url": "/#/diagram/features--F27-infra-deploy-observability",
        "hint": "features/F27-infra-deploy-observability.md",
-       "size": 226588,
+       "size": 226742,
        "status": "draft",
        "statusNote": "draft for review. Follows _CONVENTIONS-v2.md. Code paths are relative to the draqen-api/ repo (ADR-002 layout) unless stated. Prices and pla"
       },
@@ -2665,7 +2673,7 @@
        "title": "F28: SDKs (JS, Python, Go), dq CLI, MCP server, API explorer…",
        "url": "/#/diagram/features--F28-sdks-cli-mcp-explorer",
        "hint": "features/F28-sdks-cli-mcp-explorer.md",
-       "size": 133344,
+       "size": 135499,
        "status": "draft",
        "statusNote": "draft for review (Nov 17, 2026). Follows _CONVENTIONS-v2.md. Sources read: 12-api-conventions.md (sections 1-14), ADR-002, 007, 008, 010, 01"
       },
@@ -2673,7 +2681,7 @@
        "title": "F29 Code reviews (Linear Diffs equivalent): Reviews list, in-app diff…",
        "url": "/#/diagram/features--F29-code-reviews",
        "hint": "features/F29-code-reviews.md",
-       "size": 189715,
+       "size": 189989,
        "status": "draft",
        "statusNote": "draft (v2 conventions). Phase 3-4, priority P1 (levels A, B) and P2 (level C). Stream 9 (integrations) for the backend, UI stream for pages."
       },
@@ -2723,8 +2731,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "3 items · 202 KB",
-     "size": 207079,
+     "meta": "3 items · 203 KB",
+     "size": 207552,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/testing-strategy",
@@ -2743,7 +2751,7 @@
        "title": "CI/CD, environments and delivery (binding for F1 and every unit)",
        "url": "/#/diagram/ci-cd",
        "hint": "ci-cd.md",
-       "size": 63906,
+       "size": 64379,
        "status": "draft",
        "statusNote": ""
       },
@@ -3220,8 +3228,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "3 items · 114 KB",
-     "size": 116696,
+     "meta": "3 items · 118 KB",
+     "size": 120820,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/spikes--README",
@@ -3240,7 +3248,7 @@
        "title": "Spike patch log (Nov 19)",
        "url": "/#/diagram/spikes--PATCH-LOG",
        "hint": "spikes/PATCH-LOG.md",
-       "size": 71053,
+       "size": 75177,
        "status": "draft",
        "statusNote": ""
       },
@@ -3267,7 +3275,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "3 items · 84 KB",
-     "size": 85997,
+     "size": 86369,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/PLAN-FOR-REVIEW",
@@ -3278,7 +3286,7 @@
        "title": "Draqen: plan for independent design review",
        "url": "/#/diagram/PLAN-FOR-REVIEW",
        "hint": "section 10 (risks)",
-       "size": 55477,
+       "size": 55849,
        "status": "draft",
        "statusNote": ""
       },
@@ -3320,8 +3328,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "3 items · 218 KB",
-     "size": 223258,
+     "meta": "3 items · 227 KB",
+     "size": 232443,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/features--DECISIONS-ANSWERED",
@@ -3332,7 +3340,7 @@
        "title": "Feature-doc decisions answered by the product owner (running log)",
        "url": "/#/diagram/features--DECISIONS-ANSWERED",
        "hint": "features/DECISIONS-ANSWERED.md",
-       "size": 87236,
+       "size": 96421,
        "status": "draft",
        "statusNote": ""
       },
@@ -3420,8 +3428,8 @@
      ],
      "status": "unverified",
      "statusNote": "",
-     "meta": "4 items · 495 KB",
-     "size": 506764,
+     "meta": "4 items · 504 KB",
+     "size": 516595,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/features--DECISIONS-ANSWERED",
@@ -3432,7 +3440,7 @@
        "title": "Feature-doc decisions answered by the product owner (running log)",
        "url": "/#/diagram/features--DECISIONS-ANSWERED",
        "hint": "features/DECISIONS-ANSWERED.md",
-       "size": 87236,
+       "size": 96421,
        "status": "draft",
        "statusNote": ""
       },
@@ -3448,7 +3456,7 @@
        "title": "F29 Code reviews (Linear Diffs equivalent): Reviews list, in-app diff…",
        "url": "/#/diagram/features--F29-code-reviews",
        "hint": "features/F29-code-reviews.md",
-       "size": 189715,
+       "size": 189989,
        "status": "draft",
        "statusNote": "draft (v2 conventions). Phase 3-4, priority P1 (levels A, B) and P2 (level C). Stream 9 (integrations) for the backend, UI stream for pages."
       },
@@ -3456,7 +3464,7 @@
        "title": "Draqen: plan for independent design review",
        "url": "/#/diagram/PLAN-FOR-REVIEW",
        "hint": "section 12 F (questions)",
-       "size": 55477,
+       "size": 55849,
        "status": "draft",
        "statusNote": ""
       }
@@ -3646,7 +3654,7 @@
    {
     "id": "wu-sync",
     "label": "Build order matches JSON",
-    "value": "1149 / 1149 units",
+    "value": "1156 / 1156 units",
     "tone": "success",
     "source": "19-build-order.md",
     "note": "header total vs generated JSON"

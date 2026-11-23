@@ -1,7 +1,7 @@
 import { PAGES } from '../pages/index.js';
 
 /** Static command list (navigation + preferences). Handlers are injected by Shell; the customer shell only gets portal pages and preferences. */
-export function buildGlobalCommands({ nav, dispatch, set, settings, run, teams, customer, t }) {
+export function buildGlobalCommands({ nav, dispatch, set, settings, run, teams, customer, t, signOut }) {
   const go = t('cmd.group.go'), act = t('cmd.group.actions'), pref = t('cmd.group.prefs');
   const goto = PAGES.filter((p) => !p.path.includes(':') && p.id !== 'design-map' && p.id !== 'hub' && (!customer || p.kind === 'customer' || p.open)).map((p) => ({
     id: `go-${p.id}`, label: p.title, group: go, perm: p.perm, feature: p.feature, run: () => nav(p.path), keywords: p.area,
@@ -15,6 +15,7 @@ export function buildGlobalCommands({ nav, dispatch, set, settings, run, teams, 
   ];
   return [
     ...staff,
+    { id: 'logout', label: t('wsmenu.logout'), group: act, keywords: 'sign out log out host session', run: () => signOut?.() },
     { id: 'help', label: t('cmd.help'), group: act, shortcut: 'Mod+/', run: () => run('help.open') },
     { id: 'theme', label: t(dark ? 'cmd.theme_light' : 'cmd.theme_dark'), group: pref, run: () => dispatch(set({ theme: dark ? 'light' : 'dark' })) },
     { id: 'density', label: t('cmd.density', { to: t(settings.density === 'compact' ? 'cmd.comfortable' : 'cmd.compact') }), group: pref, run: () => dispatch(set({ density: settings.density === 'compact' ? 'comfortable' : 'compact' })) },

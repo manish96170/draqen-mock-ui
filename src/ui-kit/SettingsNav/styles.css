@@ -9,3 +9,4 @@
 .dq-setnav__empty { color:var(--dq-text-tertiary); padding:var(--dq-space-4); }
 .dq-setnav__content { flex:1; min-width:0; overflow:auto; }
 @container dq-app (max-width: 47.5rem) { .dq-setnav { flex-direction:column; } .dq-setnav__menu { width:auto; max-height:40%; border-right:0; border-bottom:1px solid var(--dq-border-subtle); } }
+.dq-setnav__note { font-size:var(--dq-f11); color:var(--dq-text-tertiary); border:1px solid var(--dq-border-subtle); border-radius:var(--dq-radius-sm); padding:0 var(--dq-space-2); margin-inline-start:var(--dq-space-3); white-space:nowrap; }

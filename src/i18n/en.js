@@ -7,7 +7,7 @@ export default {
   ...support,
   'nav.inbox': 'Inbox', 'nav.my_issues': 'My {term.issue.other|lower}', 'nav.teams': '{term.team.other}', 'nav.issues': '{term.issue.other}', 'nav.cycles': '{term.cycle.other}',
   'nav.projects': '{term.project.other}', 'nav.views': 'Views', 'nav.customers': '{term.customer.other}', 'nav.dashboards': 'Dashboards', 'nav.roadmap': 'Roadmap', 'nav.reviews': 'Reviews',
-  'nav.settings': 'Settings', 'nav.favorites': 'Favorites', 'nav.workspace': '{term.workspace.one}', 'nav.personal': 'Personal', 'nav.help': 'Shortcuts',
+  'nav.settings': 'Settings', 'nav.favorites': 'Favorites', 'nav.workspace': '{term.workspace.one}', 'nav.personal': 'Personal', 'nav.help': 'Help',
   'nav.my_tickets': 'My tickets', 'nav.new_ticket': 'New ticket', 'nav.kb': 'Knowledge base', 'nav.customize': 'Customise sidebar', 'nav.reset': 'Reset to default',
   'create.new_issue': 'New {term.issue.one|lower}', 'create.title.placeholder': '{term.issue.one} title', 'create.submit': 'Create {term.issue.one|lower}',
   'list.bulk.selected': '{count, plural, one {# {term.issue.one|lower} selected} other {# {term.issue.other|lower} selected}}',

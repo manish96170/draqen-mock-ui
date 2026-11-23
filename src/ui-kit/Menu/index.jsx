@@ -30,9 +30,9 @@ export function MenuList({ items, onClose, label }) {
 }
 
 /** Button-triggered menu. */
-export function Menu({ trigger, items, label, placement }) {
+export function Menu({ trigger, items, label, placement, open, onOpenChange }) {
   return (
-    <Popover trigger={trigger} role="menu" label={label} placement={placement} initialFocus={-1}>
+    <Popover trigger={trigger} role="menu" label={label} placement={placement} initialFocus={-1} open={open} onOpenChange={onOpenChange}>
       {({ close }) => <MenuList items={items} onClose={close} label={label} />}
     </Popover>
   );

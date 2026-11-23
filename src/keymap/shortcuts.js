@@ -21,6 +21,7 @@ export const SHORTCUTS = [
   b('g q', 'nav.queue', 'Go to Support queue', 'global', 'Navigation'), b('g e', 'nav.docs', 'Go to Docs', 'global', 'Navigation'),
   b('g shift+p', 'nav.plan', 'Go to Plan and usage', 'global', 'Navigation'), b('g shift+b', 'nav.billing', 'Go to Billing', 'global', 'Navigation'),
   b('g shift+i', 'nav.instance', 'Go to Instance console', 'global', 'Navigation'),
+  b('g s', 'nav.settings', 'Go to Settings', 'global', 'Navigation'), b('o w', 'workspace.switch', 'Switch workspace', 'global', 'Navigation'),
   b('j', 'list.next', 'Next item', 'list', 'List'), b('k', 'list.prev', 'Previous item', 'list', 'List'), b('enter', 'list.open', 'Open item', 'list', 'List'),
   b('x', 'list.select', 'Select item', 'list', 'List'), b('mod+a', 'list.selectAll', 'Select all', 'list', 'List'), b('space', 'list.peek', 'Quick look', 'list', 'List'),
   b('mod+b', 'list.toggleLayout', 'Toggle list / board', 'list', 'List', { linear: true }), b('f', 'list.filter', 'Filter menu', 'list', 'List'), b('shift+v', 'list.display', 'Display options', 'list', 'List'),

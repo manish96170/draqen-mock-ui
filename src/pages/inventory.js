@@ -70,6 +70,8 @@ export const INVENTORY = [
   ['admin-sla', '/admin/sla', 'SLA policies', 'Admin', 'ui/admin-sla.md', ['ListPage', 'DataTable'], { feature: 'sla', perm: 'admin.settings' }],
   ['admin-calendars', '/admin/calendars', 'Business calendars', 'Admin', 'ui/admin-sla.md', S, { feature: 'sla', perm: 'admin.settings' }],
   ['admin-escalations', '/admin/escalations', 'Escalations', 'Admin', 'ui/admin-sla.md', ['ListPage'], { feature: 'sla', perm: 'admin.settings' }],
+  ['settings', '/settings', 'Settings', 'Settings', 'ui/shell.md', S],
+  ['settings-planned', '/settings/planned/:item', 'Planned settings page', 'Settings', 'ui/shell.md', ['SettingsPage', 'EmptyState', 'Chip']],
   ['preferences', '/preferences', 'Preferences', 'Personal', 'ui/preferences.md', S],
   ['preferences-shortcuts', '/preferences/shortcuts', 'Shortcuts', 'Personal', 'ui/preferences.md', ['SettingsPage', 'Kbd']],
   ['preferences-notifications', '/preferences/notifications', 'Notifications', 'Personal', 'ui/preferences.md', ['SettingsPage', 'Switch']],
