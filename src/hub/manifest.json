@@ -20,8 +20,8 @@
   "atoms": 438,
   "events": 825,
   "entitlements": 95,
-  "workUnits": 1144,
-  "sessionDays": 1370.5,
+  "workUnits": 1149,
+  "sessionDays": 1373.5,
   "criticalPathUnits": 16,
   "criticalPathDays": 22,
   "diagrams": 40,
@@ -48,7 +48,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "54 KB",
-     "size": 55100,
+     "size": 55477,
      "open": {
       "label": "Open",
       "url": "/#/diagram/PLAN-FOR-REVIEW",
@@ -59,7 +59,7 @@
        "title": "Draqen: plan for independent design review",
        "url": "/#/diagram/PLAN-FOR-REVIEW",
        "hint": "PLAN-FOR-REVIEW.md",
-       "size": 55100,
+       "size": 55477,
        "status": "draft",
        "statusNote": ""
       }
@@ -107,8 +107,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "4 items · 38 KB",
-     "size": 38869,
+     "meta": "4 items · 39 KB",
+     "size": 40011,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/repo--HANDOFF",
@@ -119,7 +119,7 @@
        "title": "Draqen HANDOFF (rewritten Nov 20 2026 for a fresh session with zero…",
        "url": "/#/diagram/repo--HANDOFF",
        "hint": "repo: HANDOFF.md",
-       "size": 32601,
+       "size": 33743,
        "status": "draft",
        "statusNote": ""
       },
@@ -162,7 +162,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "6 items · 63 KB",
-     "size": 64551,
+     "size": 64584,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/00-vision",
@@ -213,7 +213,7 @@
        "title": "Draqen docs index (Nov 17)",
        "url": "/#/diagram/README-docs-index",
        "hint": "README-docs-index.md",
-       "size": 2709,
+       "size": 2742,
        "status": "draft",
        "statusNote": ""
       }
@@ -1019,8 +1019,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "6 items · 237 KB",
-     "size": 243105,
+     "meta": "6 items · 238 KB",
+     "size": 243765,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/03-architecture",
@@ -1039,7 +1039,7 @@
        "title": "API conventions (REST, Linear-style rules)",
        "url": "/#/diagram/12-api-conventions",
        "hint": "12-api-conventions.md",
-       "size": 26576,
+       "size": 26719,
        "status": "draft",
        "statusNote": ""
       },
@@ -1071,7 +1071,7 @@
        "title": "Cloud portability: ports, adapters, deployment shapes (AWS, GCP, OCI…",
        "url": "/#/diagram/portability",
        "hint": "portability.md",
-       "size": 56597,
+       "size": 57114,
        "status": "pending",
        "statusNote": "proposal for owner review (Nov 20 2026). Decision record: adr/014-cloud-portability-ports-and-adapters.md. Diagrams: diagrams/A12-portabilit"
       }
@@ -2306,7 +2306,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "5 items · 1.8 MB",
-     "size": 1851885,
+     "size": 1875250,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/19-build-order",
@@ -2341,7 +2341,7 @@
        "title": "work-units.csv",
        "url": "/files/work-units.csv",
        "hint": "all units, spreadsheet",
-       "size": 512576,
+       "size": 522763,
        "status": "draft",
        "kind": "file"
       },
@@ -2349,7 +2349,7 @@
        "title": "work-units.json",
        "url": "/files/work-units.json",
        "hint": "machine-readable",
-       "size": 1301820,
+       "size": 1314998,
        "status": "draft",
        "kind": "file"
       }
@@ -2367,8 +2367,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "4 items · 87 KB",
-     "size": 89269,
+     "meta": "4 items · 89 KB",
+     "size": 90879,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/build--SKIP-LIST",
@@ -2379,7 +2379,7 @@
        "title": "Skip list: what is skipped, deferred or held back from the plan",
        "url": "/#/diagram/build--SKIP-LIST",
        "hint": "build/SKIP-LIST.md",
-       "size": 39414,
+       "size": 40847,
        "status": "draft",
        "statusNote": "living tracker, started Nov 23 2026 (owner request, features/DECISIONS-ANSWERED.md batch 23). Planning docs only."
       },
@@ -2387,7 +2387,7 @@
        "title": "Sequence: waves, batches, critical path, and what each skipped item…",
        "url": "/#/diagram/build--SEQUENCE",
        "hint": "build/SEQUENCE.md",
-       "size": 9727,
+       "size": 9904,
        "status": "draft",
        "statusNote": "living tracker, started Nov 23 2026 (owner request, features/DECISIONS-ANSWERED.md batch 23). Companion: [SKIP-LIST.md](SKIP-LIST.md) (what "
       },
@@ -2422,7 +2422,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "35 items · 4.7 MB",
-     "size": 4928172,
+     "size": 4940893,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/features--F00-platform-kit",
@@ -2433,7 +2433,7 @@
        "title": "F00 Platform kit: the Go backend foundation",
        "url": "/#/diagram/features--F00-platform-kit",
        "hint": "features/F00-platform-kit.md",
-       "size": 185726,
+       "size": 197595,
        "status": "draft",
        "statusNote": "draft for review (conventions v2). Module internal/platform/... plus cmd/{server,lambda,worker,scheduler}, tools/{gen,lint}, cmd/dq. This is"
       },
@@ -2577,7 +2577,7 @@
        "title": "F17 Notifications, inbox and realtime (hybrid push + poll, sync…",
        "url": "/#/diagram/features--F17-notifications-realtime",
        "hint": "features/F17-notifications-realtime.md",
-       "size": 157519,
+       "size": 157609,
        "status": "draft",
        "statusNote": ""
       },
@@ -2657,7 +2657,7 @@
        "title": "F27: Infrastructure, deployment, CI/CD, DR and observability",
        "url": "/#/diagram/features--F27-infra-deploy-observability",
        "hint": "features/F27-infra-deploy-observability.md",
-       "size": 226041,
+       "size": 226588,
        "status": "draft",
        "statusNote": "draft for review. Follows _CONVENTIONS-v2.md. Code paths are relative to the draqen-api/ repo (ADR-002 layout) unless stated. Prices and pla"
       },
@@ -2681,7 +2681,7 @@
        "title": "F30 Archive tiering: cold storage for old closed issues",
        "url": "/#/diagram/features--F30-archive-tiering",
        "hint": "features/F30-archive-tiering.md",
-       "size": 64130,
+       "size": 64345,
        "status": "draft",
        "statusNote": "after first release, draft (out of the first-release table; the decisions of batch 13 stand; round 3 decisions R3B-R1, A1, A2 applied Nov 22"
       },
@@ -3220,8 +3220,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "3 items · 113 KB",
-     "size": 115496,
+     "meta": "3 items · 114 KB",
+     "size": 116696,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/spikes--README",
@@ -3240,7 +3240,7 @@
        "title": "Spike patch log (Nov 19)",
        "url": "/#/diagram/spikes--PATCH-LOG",
        "hint": "spikes/PATCH-LOG.md",
-       "size": 69853,
+       "size": 71053,
        "status": "draft",
        "statusNote": ""
       },
@@ -3267,7 +3267,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "3 items · 84 KB",
-     "size": 85620,
+     "size": 85997,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/PLAN-FOR-REVIEW",
@@ -3278,7 +3278,7 @@
        "title": "Draqen: plan for independent design review",
        "url": "/#/diagram/PLAN-FOR-REVIEW",
        "hint": "section 10 (risks)",
-       "size": 55100,
+       "size": 55477,
        "status": "draft",
        "statusNote": ""
       },
@@ -3320,8 +3320,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "3 items · 214 KB",
-     "size": 219495,
+     "meta": "3 items · 218 KB",
+     "size": 223258,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/features--DECISIONS-ANSWERED",
@@ -3332,7 +3332,7 @@
        "title": "Feature-doc decisions answered by the product owner (running log)",
        "url": "/#/diagram/features--DECISIONS-ANSWERED",
        "hint": "features/DECISIONS-ANSWERED.md",
-       "size": 83473,
+       "size": 87236,
        "status": "draft",
        "statusNote": ""
       },
@@ -3420,8 +3420,8 @@
      ],
      "status": "unverified",
      "statusNote": "",
-     "meta": "4 items · 491 KB",
-     "size": 502624,
+     "meta": "4 items · 495 KB",
+     "size": 506764,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/features--DECISIONS-ANSWERED",
@@ -3432,7 +3432,7 @@
        "title": "Feature-doc decisions answered by the product owner (running log)",
        "url": "/#/diagram/features--DECISIONS-ANSWERED",
        "hint": "features/DECISIONS-ANSWERED.md",
-       "size": 83473,
+       "size": 87236,
        "status": "draft",
        "statusNote": ""
       },
@@ -3456,7 +3456,7 @@
        "title": "Draqen: plan for independent design review",
        "url": "/#/diagram/PLAN-FOR-REVIEW",
        "hint": "section 12 F (questions)",
-       "size": 55100,
+       "size": 55477,
        "status": "draft",
        "statusNote": ""
       }
@@ -3646,7 +3646,7 @@
    {
     "id": "wu-sync",
     "label": "Build order matches JSON",
-    "value": "1144 / 1144 units",
+    "value": "1149 / 1149 units",
     "tone": "success",
     "source": "19-build-order.md",
     "note": "header total vs generated JSON"
