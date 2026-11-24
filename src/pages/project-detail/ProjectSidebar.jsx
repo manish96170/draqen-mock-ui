@@ -7,7 +7,7 @@ import { Picker } from '../../ui-kit/Picker/index.jsx';
 import { AvatarStack, Avatar } from '../../ui-kit/Avatar/index.jsx';
 import { Button } from '../../ui-kit/Button/index.jsx';
 import { Chip } from '../../ui-kit/Chip/index.jsx';
-import { PROJECT_STATUSES } from '../../store/planning.js';
+import { getProjectStatuses, forPicker, categoryOf, useStructure } from '../../store/structure.js';
 import { sel } from '../../store/selectors.js';
 import { useT } from '../../i18n/index.jsx';
 
@@ -17,9 +17,19 @@ export function ProjectSidebar({ p, members, teams, edit, patch }) {
   const labels = useSelector(sel.labels.selectAll);
   const people = members.filter((m) => p.memberIds.includes(m.id));
   const off = !edit;
+  const { s: st, patch: patchStructure } = useStructure();
+  const ini = st.initiatives.find((i) => i.projectIds.includes(p.id));
+  const setIni = (id) => patchStructure({ initiatives: st.initiatives.map((i) => ({ ...i, projectIds: i.id === id ? [...new Set([...i.projectIds, p.id])] : i.projectIds.filter((x) => x !== p.id) })) });
   return (
     <div>
-      <PropertyRow label={t.term('status')} readOnly={off}><StatusPicker statuses={PROJECT_STATUSES} value={p.status} onChange={(v) => edit && patch({ status: v })} /></PropertyRow>
+      <PropertyRow label={t.term('status')} readOnly={off}><StatusPicker statuses={forPicker(getProjectStatuses())} value={p.status} onChange={(v) => edit && patch({ status: v })} /></PropertyRow>
+      <PropertyRow label="Status category" readOnly><Chip>{categoryOf(p.status)}</Chip></PropertyRow>
+      {st.settings.initiativesEnabled && (
+        <PropertyRow label="Initiative" readOnly={off}>
+          <Picker label="Initiative" options={[{ id: '', label: 'None' }, ...st.initiatives.map((i) => ({ id: i.id, label: i.name }))]} value={ini?.id || ''} onChange={(v) => edit && setIni(v)}
+            trigger={<Button variant="ghost" size="sm" disabled={off}>{ini?.name || 'None'}</Button>} />
+        </PropertyRow>
+      )}
       <PropertyRow label="Health" readOnly={off}><HealthPicker value={p.health} disabled={off} onChange={(v) => patch({ health: v })} /></PropertyRow>
       <PropertyRow label={t.term('priority')} readOnly={off}><PriorityPicker value={p.priority} onChange={(v) => edit && patch({ priority: v })} /></PropertyRow>
       <PropertyRow label="Lead" readOnly={off}><AssigneePicker members={members} value={p.leadId} noneLabel="No lead" onChange={(v) => edit && patch({ leadId: v })} /></PropertyRow>

@@ -7,6 +7,9 @@ import { Tabs, TabPanel } from '../../ui-kit/Tabs/index.jsx';
 import { SectionCard } from '../../ui-kit/SectionCard/index.jsx';
 import { SettingRow } from '../../ui-kit/SettingRow/index.jsx';
 import { Banner } from '../../ui-kit/Banner/index.jsx';
+import { Switch } from '../../ui-kit/Switch/index.jsx';
+import { useStructure } from '../../store/structure.js';
+import { epicsOn } from '../../store/hierarchy.js';
 import { SEEDS } from '../../data/seeds/index.js';
 import { useT } from '../../i18n/index.jsx';
 import { Control } from './Control.jsx';
@@ -23,9 +26,18 @@ export function TeamSettings({ team, crumbs }) {
   const dispatch = useDispatch();
   const rt = useSelector((x) => x.settings.realtime);
   const mine = rt.teams?.[team.id] || {};
+  const { s: st, setting } = useStructure();
+  const epics = epicsOn(team, st.settings);
   const ok = (tab, label) => `${team.id}/${tab}/${label}`;
   return (
     <ListPage title={`${team.name} · ${t('admin.group.teams')}`} subtitle={crumbs} toolbar={<Tabs label="Team settings" tabs={TABS.map((x) => ({ id: x, label: x }))} value={tab} onChange={setTab} />}>
+      {tab === 'General' && (
+        <SectionCard title="Epics" description="The Epic is an issue type. It belongs to this team and may link to one project. Off by default.">
+          <SettingRow label="Enable epics for this team" hint="Adds the Epic field to issues of this team (team_issue_types)" source="overridden" from="Team">
+            <Switch label={`Epics for ${team.name}`} checked={epics} onChange={(v) => setting({ epicTeams: v ? [...new Set([...st.settings.epicTeams, team.key])] : st.settings.epicTeams.filter((x) => x !== team.key) })} />
+          </SettingRow>
+        </SectionCard>
+      )}
       <TabPanel id="Members" value={tab}><MembersTab team={team} /></TabPanel>
       <TabPanel id="Workflow" value={tab}><WorkflowTab /></TabPanel>
       <TabPanel id="Reviews" value={tab}><ReviewsTab team={team} /></TabPanel>

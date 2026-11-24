@@ -18,5 +18,5 @@ export const TEMPLATES = [
   { id: 'tpl-esc', name: 'Customer escalation', typeId: 'ty-request', title: 'Escalation: ', description: '<p>Customer impact:</p>', priority: 1 },
 ];
 
-export const EMPTY_FORM = { teamId: '', typeId: '', title: '', description: '', acceptance: '', resolution: '', statusId: '', priority: 0, assigneeId: null, labelIds: [], projectId: '', cycleId: '', dueDate: '', estimate: '', customerId: '', requester: '', visibleToCustomer: true, files: [], subs: [], relates: [] };
+export const EMPTY_FORM = { epicId: '', asSubIssue: false, parentKey: '', teamId: '', typeId: '', title: '', description: '', acceptance: '', resolution: '', statusId: '', priority: 0, assigneeId: null, labelIds: [], projectId: '', cycleId: '', dueDate: '', estimate: '', customerId: '', requester: '', visibleToCustomer: true, files: [], subs: [], relates: [] };
 export const KEEP_ON_MORE = ['teamId', 'typeId', 'projectId', 'labelIds', 'assigneeId'];

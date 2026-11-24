@@ -1,9 +1,11 @@
 import { useMemo } from 'react';
-import { PROJECT_STATUSES, rollup } from '../store/planning.js';
+import { rollup } from '../store/planning.js';
+import { getProjectStatuses } from '../store/structure.js';
+
 import { PRIORITIES } from '../ui-kit/PriorityIcon/index.jsx';
 
 const lead = (m, id) => m.find((x) => x.id === id)?.name || 'No lead';
-export const GROUP_BY = { none: () => null, status: (p) => PROJECT_STATUSES.find((s) => s.id === p.status)?.name, lead: (p, m) => lead(m, p.leadId),
+export const GROUP_BY = { none: () => null, status: (p) => getProjectStatuses(true).find((s) => s.id === p.status)?.name, lead: (p, m) => lead(m, p.leadId),
   health: (p) => ({ on_track: 'On track', at_risk: 'At risk', off_track: 'Off track' })[p.health], priority: (p) => PRIORITIES[p.priority], team: (p, _m, teams) => teams.find((t) => t.id === p.teamIds[0])?.name };
 
 /** Projects as table rows (filters, search, sort, grouping with header rows, progress from issue rollups). */

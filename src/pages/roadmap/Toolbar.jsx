@@ -5,7 +5,7 @@ import { Menu } from '../../ui-kit/Menu/index.jsx';
 import { PRIORITIES } from '../../ui-kit/PriorityIcon/index.jsx';
 import { PermissionGate } from '../../ui-kit/PermissionGate/index.jsx';
 import { Stack } from '../../ui-kit/Stack/index.jsx';
-import { PROJECT_STATUSES } from '../../store/planning.js';
+import { getProjectStatuses } from '../../store/structure.js';
 
 export const GROUPS = [['none', 'No grouping'], ['team', 'Group: team'], ['lead', 'Group: lead'], ['status', 'Group: status']];
 
@@ -14,7 +14,7 @@ export function Toolbar({ plan, labels, filter, setFilter, groupBy, setGroupBy, 
     { id: 'team', label: 'Team', options: plan.teams.map((t) => ({ id: t.id, label: t.name })) },
     { id: 'lead', label: 'Lead', options: plan.members.map((m) => ({ id: m.id, label: m.name })) },
     { id: 'label', label: 'Label', options: labels.map((l) => ({ id: l.id, label: l.name })) },
-    { id: 'status', label: 'Status', options: PROJECT_STATUSES.map((s) => ({ id: s.id, label: s.name })) },
+    { id: 'status', label: 'Status', options: getProjectStatuses().map((s) => ({ id: s.id, label: s.name })) },
     { id: 'priority', label: 'Priority', options: PRIORITIES.map((p, i) => ({ id: String(i), label: p })) },
   ];
   return (

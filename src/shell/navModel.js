@@ -7,7 +7,7 @@ const DESIGN_DOCS = { id: 'design-docs', labelKey: 'nav.design_docs', items: [
   { id: 'catalog', labelKey: 'nav.catalog', icon: 'code', to: '/catalog/', href: '/catalog/', external: true },
 ] };
 
-export function buildSections({ teams, memberTeamIds, kind }) {
+export function buildSections({ teams, memberTeamIds, kind, initiatives = false }) {
   if (kind !== 'staff') {
     return [{ id: 'customer', label: '', items: [
       { id: 'my-tickets', labelKey: 'nav.my_tickets', icon: 'inbox', to: '/portal/tickets', locked: true },
@@ -31,6 +31,7 @@ export function buildSections({ teams, memberTeamIds, kind }) {
     })) },
     { id: 'workspace', labelKey: 'nav.workspace', items: [
       { id: 'projects', labelKey: 'nav.projects', icon: 'folder', to: '/projects' },
+      ...(initiatives ? [{ id: 'initiatives', labelKey: 'nav.initiatives', icon: 'flag', to: '/initiatives' }] : []),
       { id: 'views', labelKey: 'nav.views', icon: 'filter', to: '/views' },
       { id: 'customers', labelKey: 'nav.customers', icon: 'building', to: '/customers', perm: 'customers.view', feature: 'customers' },
       { id: 'dashboards', labelKey: 'nav.dashboards', icon: 'chart', to: '/dashboards', perm: 'dashboards.view', feature: 'dashboards' },

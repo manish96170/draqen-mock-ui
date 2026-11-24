@@ -20,6 +20,7 @@ import { binding } from '../keymap/shortcuts.js';
 import { useT } from '../i18n/index.jsx';
 import { pinnedItems, buildSections, applyLayout } from './navModel.js';
 import { hostSignOut } from './hostConfig.js';
+import { useInitiativesEnabled } from '../store/structure.js';
 import './shell.css';
 import './responsive.css';
 
@@ -71,10 +72,11 @@ export function Shell({ hint }) {
   });
   useNavActions(nav, customer);
 
+  const initiatives = useInitiativesEnabled();
   const km = useKeymap();
-  useCommands(buildGlobalCommands({ nav, dispatch, set: settingsActions.set, settings, run: km.run, teams, customer, t, signOut: () => { hostSignOut(); toast.push({ title: t('wsmenu.signed_out') }); } }), [settings.theme, settings.density, settings.contrast, settings.mode, teams.length, customer, t]);
+  useCommands(buildGlobalCommands({ nav, dispatch, set: settingsActions.set, settings, run: km.run, teams, customer, t, initiatives, signOut: () => { hostSignOut(); toast.push({ title: t('wsmenu.signed_out') }); } }), [settings.theme, settings.density, settings.contrast, settings.mode, teams.length, customer, t, initiatives]);
 
-  const favorites = pinnedItems(applyLayout(buildSections({ teams, memberTeamIds: teams.map((t) => t.id), kind: 'staff' }), settings.sidebar), settings.sidebar).map((i) => ({ id: i.id, label: i.label || i.id, to: i.to, run: () => nav(i.to) }));
+  const favorites = pinnedItems(applyLayout(buildSections({ teams, memberTeamIds: teams.map((t) => t.id), kind: 'staff', initiatives }), settings.sidebar), settings.sidebar).map((i) => ({ id: i.id, label: i.label || i.id, to: i.to, run: () => nav(i.to) }));
   const tabs = customer ? [
     { id: 'tickets', label: t('nav.my_tickets'), icon: 'inbox', href: '#/portal/tickets', active: path === '/portal/tickets' || path.startsWith('/portal/ticket/') },
     { id: 'new', label: t('nav.new_ticket'), icon: 'plus', href: '#/portal/new', active: path === '/portal/new' },

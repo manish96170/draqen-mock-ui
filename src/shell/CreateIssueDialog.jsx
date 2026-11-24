@@ -24,6 +24,9 @@ import { Chips } from './create/Chips.jsx';
 import { TypeFields } from './create/TypeFields.jsx';
 import { CustomerBlock } from './create/Customer.jsx';
 import { Duplicates } from './create/Duplicates.jsx';
+import { HierarchyFields } from './create/HierarchyFields.jsx';
+import { useStructure } from '../store/structure.js';
+import { byIdMap, checkParent, subIssueError, setEpicPatch } from '../store/hierarchy.js';
 import './create/create.css';
 
 /** Global create modal (C, Alt+C for templates, /new?title= prefill). Spec: ui/issue-create.md. */
@@ -41,6 +44,9 @@ export function CreateIssueDialog({ open, onClose, defaultTeamKey, prefill, open
   const [tplOpen, setTplOpen] = useState(false);
   useEffect(() => { setTplOpen(!!open && !!openTemplates); }, [open, openTemplates]);
   const body = useRef(null);
+  const allIssues = useSelector(sel.issues.selectAll);
+  const { s: structure } = useStructure();
+  const [parentErr, setParentErr] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
 
@@ -55,10 +61,15 @@ export function CreateIssueDialog({ open, onClose, defaultTeamKey, prefill, open
       body.current?.querySelector(`[data-field="${missing[0]}"] input, [data-field="${missing[0]}"] select, [data-field="${missing[0]}"] button, [data-field="${missing[0]}"] [contenteditable]`)?.focus();
       return;
     }
+    const byId = byIdMap(allIssues);
+    const parentRow = form.asSubIssue ? allIssues.find((i) => i.key === (form.parentKey || '').trim().toUpperCase()) : (form.epicId ? byId.get(form.epicId) : null);
+    const hErr = subIssueError({ asSubIssue: form.asSubIssue, parentId: parentRow?.id }) || (parentRow ? checkParent({ id: '(new)', teamId: form.teamId, typeId: form.typeId, parentId: null }, parentRow, byId, { maxDepth: structure.settings.maxSubIssueDepth }) : null);
+    if (hErr && hErr.ok !== true) { setParentErr(hErr.message || 'Parent not valid.'); return; }
+    setParentErr('');
     setBusy(true); setErr('');
     try {
       const input = { title: form.title.trim(), description: form.description, teamId: form.teamId, typeId: form.typeId, priority: form.priority, assigneeId: form.assigneeId, labelIds: form.labelIds,
-        projectId: form.projectId || null, cycleId: form.cycleId || null, dueDate: form.dueDate || null, estimate: form.estimate ? Number(form.estimate) : null, customerId: form.customerId || null,
+        projectId: form.projectId || (form.epicId && !form.asSubIssue ? setEpicPatch({ projectId: null }, byId.get(form.epicId) || {}).patch.projectId || null : null), ...(parentRow ? { parentId: parentRow.id } : {}), cycleId: form.cycleId || null, dueDate: form.dueDate || null, estimate: form.estimate ? Number(form.estimate) : null, customerId: form.customerId || null,
         acceptanceCriteria: form.acceptance, resolution: form.resolution || null, ...(form.statusId ? { statusId: form.statusId } : {}) };
       const row = await dispatch(createIssue(input));
       for (const s of form.subs.filter((x) => x.title.trim())) await dispatch(createIssue({ title: s.title.trim(), teamId: form.teamId, typeId: 'ty-task', parentId: row.id }));
@@ -90,6 +101,7 @@ export function CreateIssueDialog({ open, onClose, defaultTeamKey, prefill, open
         <Duplicates title={form.title} relates={form.relates} onRelate={(id) => patch({ relates: [...form.relates, id] })} onOpen={(i) => { onClose(); nav(`/issue/${i.key}`); }} />
         <RichTextEditor label={t('issue.description')} value={form.description} resetKey={`${open}-${form.typeId}-${form.title.length === 0}`} minHeight={96} onChange={(v) => patch({ description: v })} onSubmit={() => submit()} />
         <TypeFields form={form} patch={patch} cfg={cfg} missing={missing} showErrors={showErrors} />
+        <HierarchyFields form={form} patch={patch} team={f.team} error={parentErr} />
         <Chips form={form} patch={patch} missing={missing} showErrors={showErrors} />
         {cfg.customer && <CustomerBlock form={form} patch={patch} error={showErrors && missing.includes('customerId')} />}
         <Dropzone files={form.files} onAdd={(x) => patch({ files: [...form.files, ...x] })} onRemove={(i) => patch({ files: form.files.filter((_, j) => j !== i) })} label={t('create.attach')} hint={t('create.attach.hint')} removeLabel={t('common.remove')} />

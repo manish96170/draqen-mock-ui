@@ -25,6 +25,7 @@ import { useComments } from './useComments.js';
 import { SubIssues } from './SubIssues.jsx';
 import { AttachmentsTab, WorklogTab } from './ExtraTabs.jsx';
 import { PrLinks } from './PrLinks.jsx';
+import { Hierarchy } from './Hierarchy.jsx';
 import { usePrsForIssue } from '../../store/useReviews.js';
 
 export default function IssueDetailPage({ params }) {
@@ -70,7 +71,8 @@ export default function IssueDetailPage({ params }) {
           { id: 'prs', label: 'Pull requests', count: prCount || undefined }, { id: 'files', label: 'Attachments' }, { id: 'work', label: 'Worklog' }]} />}
         sidebarOpen={side} sidebar={<IssueProperties issue={issue} statuses={refs.statuses} members={refs.members} labels={refs.labels} projects={refs.projects} cycles={refs.cycles}
           readOnly={ro} onChange={(p) => update(id, p)} terms={{ status: t('issue.status'), priority: t('issue.priority'), label: t('issue.labels'), project: t('issue.project'), cycle: t('issue.cycle') }} />}>
-        <div style={{ display: 'grid', gap: 12, marginBottom: 24 }}>
+        <Hierarchy issue={issue} team={team} readOnly={ro} update={update} />
+        <div style={{ display: 'grid', gap: 12, marginBottom: 24, marginTop: 12 }}>
           <RichTextEditor value={issue.description} minHeight={64} label="Description" onChange={(h) => setDesc(h)} />
           {desc != null && !ro && <div><Button variant="primary" size="sm" onClick={() => update(id, { description: desc }).then(() => setDesc(null))}>{t('common.save')}</Button></div>}
         </div>

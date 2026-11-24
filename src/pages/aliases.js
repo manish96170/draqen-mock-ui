@@ -13,6 +13,6 @@ export const ALIASES = {
   'admin-glossary': '/admin/translation',
   'admin-calendars': '/admin/sla?tab=calendars',
   'admin-escalations': '/admin/sla?tab=pause',
-  'plan-usage': '/admin/billing',
+  'plan-usage': '/admin/workspace/plan',
   billing: '/admin/billing',
 };

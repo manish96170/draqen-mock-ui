@@ -1,9 +1,9 @@
 import { PAGES } from '../pages/index.js';
 
 /** Static command list (navigation + preferences). Handlers are injected by Shell; the customer shell only gets portal pages and preferences. */
-export function buildGlobalCommands({ nav, dispatch, set, settings, run, teams, customer, t, signOut }) {
+export function buildGlobalCommands({ nav, dispatch, set, settings, run, teams, customer, t, signOut, initiatives = false }) {
   const go = t('cmd.group.go'), act = t('cmd.group.actions'), pref = t('cmd.group.prefs');
-  const goto = PAGES.filter((p) => !p.path.includes(':') && p.id !== 'design-map' && p.id !== 'hub' && (!customer || p.kind === 'customer' || p.open)).map((p) => ({
+  const goto = PAGES.filter((p) => !p.path.includes(':') && p.id !== 'design-map' && p.id !== 'hub' && (!customer || p.kind === 'customer' || p.open) && (p.flag !== 'initiatives' || initiatives)).map((p) => ({
     id: `go-${p.id}`, label: p.title, group: go, perm: p.perm, feature: p.feature, run: () => nav(p.path), keywords: p.area,
   }));
   const teamGoto = customer ? [] : teams.map((x) => ({ id: `team-${x.key}`, label: t('cmd.team_issues', { name: x.name }), group: go, run: () => nav(`/team/${x.key}/issues`) }));

@@ -8,7 +8,9 @@ import { UpdateFeed } from '../../ui-kit/UpdateFeed/index.jsx';
 import { EmptyState } from '../../ui-kit/EmptyState/index.jsx';
 import { Chip } from '../../ui-kit/Chip/index.jsx';
 import { useCapabilities } from '../../ui-kit/_core/layers.jsx';
-import { usePlanning, rollup, PROJECT_STATUSES } from '../../store/planning.js';
+import { usePlanning, rollup } from '../../store/planning.js';
+import { getProjectStatuses } from '../../store/structure.js';
+
 import { useAction, useKeyScope } from '../../keymap/KeymapProvider.jsx';
 import { useT } from '../../i18n/index.jsx';
 import { ProjectSidebar } from './ProjectSidebar.jsx';
@@ -40,7 +42,7 @@ export default function ProjectDetailPage({ params }) {
   return (
     <DetailPage crumbs={<Breadcrumbs items={[{ label: t.term('project', true), href: '#/projects' }, { label: p.name }]} />} title={p.name}
       actions={<IconButton icon="panel" label="Toggle details (Mod+I)" active={side} onClick={() => setSide(!side)} />}
-      meta={<><Chip>{PROJECT_STATUSES.find((s) => s.id === p.status)?.name}</Chip>{!plan.external && <HealthChip value={p.health} />}<span>{p.startDate} → {p.targetDate}</span></>}
+      meta={<><Chip>{getProjectStatuses(true).find((s) => s.id === p.status)?.name}</Chip>{!plan.external && <HealthChip value={p.health} />}<span>{p.startDate} → {p.targetDate}</span></>}
       tabs={<Tabs label="Project sections" value={tab} onChange={setTab} tabs={tabs} />} sidebarOpen={side}
       sidebar={<ProjectSidebar p={p} members={plan.members} teams={plan.teams} edit={edit} patch={patch} />}>
       <TabPanel id="overview" value={tab}><Overview p={p} stats={stats} people={people} edit={edit} patch={patch} /></TabPanel>
@@ -49,7 +51,7 @@ export default function ProjectDetailPage({ params }) {
       <TabPanel id="docs" value={tab}><DocsTab p={p} /></TabPanel>
       <TabPanel id="deps" value={tab}><Dependencies p={p} projects={plan.projects} deps={plan.deps} edit={edit} act={plan.act} /></TabPanel>
       <TabPanel id="graph" value={tab}><GraphTab p={p} stats={stats} /></TabPanel>
-      <TabPanel id="settings" value={tab}><SettingsTab p={p} edit={edit} patch={patch} /></TabPanel>
+      <TabPanel id="settings" value={tab}><SettingsTab p={p} edit={edit} patch={patch} members={plan.members} /></TabPanel>
     </DetailPage>
   );
 }

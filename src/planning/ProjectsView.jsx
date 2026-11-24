@@ -10,7 +10,9 @@ import { Stack } from '../ui-kit/Stack/index.jsx';
 import { Skeleton } from '../ui-kit/Skeleton/index.jsx';
 import { PRIORITIES } from '../ui-kit/PriorityIcon/index.jsx';
 import { useCapabilities } from '../ui-kit/_core/layers.jsx';
-import { usePlanning, PROJECT_STATUSES } from '../store/planning.js';
+import { usePlanning } from '../store/planning.js';
+import { getProjectStatuses } from '../store/structure.js';
+
 import { sel } from '../store/selectors.js';
 import { useNavigate } from '../router/index.jsx';
 import { useT } from '../i18n/index.jsx';
@@ -32,7 +34,7 @@ export function ProjectsView({ teamId, title, actions }) {
   const patch = (id, p) => plan.act.patch('projects', id, p);
   const columns = useMemo(() => projectColumns({ members: plan.members, teams: plan.teams, labels, edit: can('planning.edit'), patch, open: (id) => nav(`/project/${id}`), t, external: plan.external }), [plan.members, plan.teams, labels, can, plan.external, t, nav]); // eslint-disable-line react-hooks/exhaustive-deps
   const fields = [
-    { id: 'status', label: t.term('status'), options: PROJECT_STATUSES.map((s) => ({ id: s.id, label: s.name })) },
+    { id: 'status', label: t.term('status'), options: getProjectStatuses().map((s) => ({ id: s.id, label: s.name })) },
     { id: 'lead', label: 'Lead', options: plan.members.map((m) => ({ id: m.id, label: m.name })) },
     { id: 'health', label: 'Health', options: [['on_track', 'On track'], ['at_risk', 'At risk'], ['off_track', 'Off track']].map(([id, label]) => ({ id, label })) },
     { id: 'priority', label: t.term('priority'), options: PRIORITIES.map((p, i) => ({ id: String(i), label: p })) },

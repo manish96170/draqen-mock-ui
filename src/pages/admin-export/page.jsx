@@ -12,6 +12,7 @@ import { PermissionGate } from '../../ui-kit/PermissionGate/index.jsx';
 import { useToast } from '../../ui-kit/Toast/index.jsx';
 import { useT } from '../../i18n/index.jsx';
 import { SEEDS } from '../../data/seeds/index.js';
+import { ImportExportTabs } from '../../store/ImportExportTabs.jsx';
 import { usePersistentState } from '../../store/usePersistentState.js';
 
 export const settings = { group: 'Data', label: 'Export', order: 30, feature: null, perm: 'admin.data' };
@@ -28,6 +29,8 @@ export default function AdminExportPage() {
   const setPerm = (id, key, v) => setTeams((r) => r.map((x) => (x.id === id ? { ...x, [key]: v } : x)));
   const run = (title) => push({ title, kind: 'success' });
   return (
+    <>
+    <ImportExportTabs active="export" />
     <SettingsPage title="Export" description={`Take your ${t.term('issue', true)} and settings out. Every export is audited.`}
       sections={[
         { id: 'full', title: 'Full workspace export', description: 'JSON plus an attachments zip, delivered as an expiring S3 link. Owners and admins only.', content: (
@@ -49,5 +52,6 @@ export default function AdminExportPage() {
             {teams.some((x) => x.workspace) && <Banner tone="warning" title="Workspace export granted">Teams with export.workspace can take all data out. This is audited.</Banner>}
           </>) },
       ]} />
+    </>
   );
 }

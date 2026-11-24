@@ -1,6 +1,7 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { settingsActions, sel } from '../store/index.js';
+import { useInitiativesEnabled } from '../store/structure.js';
 import { useRouter } from '../router/index.jsx';
 import { useT } from '../i18n/index.jsx';
 import { useCapabilities } from '../ui-kit/_core/layers.jsx';
@@ -30,10 +31,11 @@ export function Sidebar({ onCreate, forceRail }) {
   const [editing, setEditing] = useState(false);
   const [reviewBadge, setReviewBadge] = useState(0);
   const [prefs] = usePrefs();
+  const initiatives = useInitiativesEnabled();
   const layout = settings.sidebar;
   const persona = personaById(settings.persona);
   const member = useSelector((s) => (persona.memberId ? sel.members.selectById(s, persona.memberId) : null));
-  const sections = useMemo(() => filterAccess(buildSections({ teams, memberTeamIds: member?.teamIds || [], kind: persona.kind }), { can: (perm) => can(perm) && !(perm === 'review.view' && !prefs.reviewsEnabled) }), [teams, member, persona.kind, can, prefs.reviewsEnabled]);
+  const sections = useMemo(() => filterAccess(buildSections({ teams, memberTeamIds: member?.teamIds || [], kind: persona.kind, initiatives }), { can: (perm) => can(perm) && !(perm === 'review.view' && !prefs.reviewsEnabled) }), [teams, member, persona.kind, can, prefs.reviewsEnabled, initiatives]);
   const view = useMemo(() => applyLayout(sections, layout, editing), [sections, layout, editing]);
   const pins = useMemo(() => pinnedItems(applyLayout(sections, layout, false), layout), [sections, layout]);
   const label = (i) => i.label || t(i.labelKey);

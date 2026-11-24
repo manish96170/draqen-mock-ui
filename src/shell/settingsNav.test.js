@@ -14,7 +14,8 @@ describe('settings side nav', () => {
   });
   it('links every built admin and personal page', () => {
     const linked = new Set(buildSettingsNav({ ...all, teams }).flatMap((g) => g.items.map((i) => i.page?.id ?? i.page)));
-    for (const p of PAGES.filter((x) => x.Component && (x.area === 'Admin' || x.area === 'Personal'))) expect(linked.has(p.id), p.id).toBe(true);
+    const tabs = new Set(['admin-export']); // a tab of Import & export
+    for (const p of PAGES.filter((x) => x.Component && (x.area === 'Admin' || x.area === 'Personal') && !tabs.has(x.id))) expect(linked.has(p.id), p.id).toBe(true);
   });
   it('maps only to inventory pages and marks everything else planned with a spec doc', () => {
     const ids = new Set(INVENTORY.map((p) => p.id));
@@ -32,8 +33,26 @@ describe('settings side nav', () => {
     const items = buildSettingsNav({ ...all, teams }).flatMap((g) => g.items);
     const loops = items.find((i) => i.id === 'loops');
     expect(loops.path).toBe('/settings/planned/loops'); expect(loops.planned.later).toBe(true);
-    expect(items.find((i) => i.id === 'issue-templates').planned.later).toBeUndefined();
+    expect(items.find((i) => i.id === 'issue-templates').planned).toBeUndefined();
     expect(plannedEntry('loops').group).toBe('features');
+  });
+  it('keeps placeholders only for after-first-release items', () => {
+    const planned = Object.values(SETTINGS_NAV).flat().filter((i) => i.planned);
+    expect(planned.length).toBeGreaterThan(0);
+    for (const i of planned) expect(i.planned.later, i.id).toBe(true);
+    expect(planned.map((i) => i.id).sort()).toEqual(['agent-personalization', 'ai-agents', 'custom-emojis', 'google-sheets', 'loops', 'mcp-connectors', 'pulse']);
+  });
+  it('uses the Linear names from the glossary', () => {
+    const labels = Object.values(SETTINGS_NAV).flat().map((i) => i.label);
+    for (const l of ['Profile', 'Security & access', 'Code & reviews', 'Permissions', 'Workspace security', 'Issue security levels', 'Applications', 'Usage & limits', 'Billing', 'Import & export', 'Asks', 'AI & agents', 'Labels, components, releases', 'Customer requests']) expect(labels, l).toContain(l);
+  });
+  it('Profile and Security & access are two entries of one page', () => {
+    const list = Object.values(SETTINGS_NAV).flat();
+    expect(list.find((i) => i.id === 'preferences-account').page).toBe(list.find((i) => i.id === 'security-access').page);
+  });
+  it('shows Import & export once (Export is a tab, not a second entry)', () => {
+    const labels = buildSettingsNav({ ...all, teams }).flatMap((g) => g.items.map((i) => i.label));
+    expect(labels.filter((l) => /^(Import|Export)/.test(l))).toEqual(['Import & export']);
   });
   it('lists one entry per team under Your teams, linking to the team settings', () => {
     const g = buildSettingsNav({ ...all, teams }).find((x) => x.id === 'teams');
