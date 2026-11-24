@@ -124,4 +124,8 @@ Strings the kit renders itself live in `src/ui-kit/_core/labels.jsx` (`useKitLab
 
 Browser support policy: evergreen Chromium, Firefox, Safari 16.4+. Widely available features without fallbacks, newer features only with a guide-backed fallback (`../docs/design-system.md` 6.9).
 
-**Licence: to be decided by the owner.** Status: planning/prototype, private repository, not yet published.
+Status: planning/prototype, private repository, not yet published.
+
+## Licence
+
+Proprietary, all rights reserved. A separate paid licence agreement is required to use, run, deploy, host, copy, modify or distribute this software. Reading the source for evaluation is allowed under the terms in [LICENSE](LICENSE) (DRAFT, pending legal review). Third-party components: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
