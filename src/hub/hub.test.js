@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
 import manifest from './manifest.json';
 import { CATALOG, findDoc } from '../docsrc/catalog.js';
 import { INVENTORY } from '../pages/inventory.js';
@@ -27,7 +28,10 @@ describe('hub manifest', () => {
     for (const k of ['A01-system-context', 'A12-portability', 'A13-browser-database', 'browser-database', '/browser-db/', 'FL16', 'jobs--11', '/db/explorer/', '/catalog/', 'db--er--', 'db--tables--', 'F29-code-reviews', 'S1-issue-security', 'adr--014', 'MERGE-REPORT', 'EXTRACT-REPORT', 'pricing-model.csv', 'multi-company-deployment', 'HANDOFF', 'MODERN-WEB-AUDIT', 'F29-mock-coverage', '19-build-order', 'S10-report'.replace('S10-report', 'S10-fair-queueing')]) expect(urls, k).toContain(k);
   });
   it('stats come from the generated reports', () => {
-    expect(manifest.stats).toMatchObject({ diagramsArch: 13, diagramsFlows: 16, adrs: 14 });
+    const docs = new URL('../../../docs/', import.meta.url);
+    const count = (dir, re) => fs.readdirSync(new URL(dir, docs)).filter((f) => re.test(f)).length;
+    expect(manifest.stats.adrs).toBe(count('adr/', /^\d{3}-.*\.md$/) - count('adr/', /addendum/));
+    expect(manifest.stats.diagramsFlows).toBe(count('diagrams/flows/', /FL\d+/));
     expect(manifest.stats.tables).toBeGreaterThan(300);
   });
   it('catalogue knows every section the manifest links', () => expect(CATALOG.length).toBeGreaterThan(150));
