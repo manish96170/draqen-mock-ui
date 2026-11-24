@@ -5,7 +5,7 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | Component | Exports | Story | Notes |
 |---|---|---|---|
 | AccountStatusRow | AccountStatusRow | `AccountStatusRow/AccountStatusRow.stories.jsx` | One provider account of one person: "uses your own provider token" status with Connect / Reconnect / Disconnect. |
-| ActionChordMenu | ActionChordMenu | `ActionChordMenu/ActionChordMenu.stories.jsx` | Leader-chord action menu: small list of actions with the letter that triggers each (opened by Mod+; in editors). |
+| ActionChordMenu | ActionChordMenu | `ActionChordMenu/ActionChordMenu.stories.jsx` | Leader-chord action menu: small list of actions with the letter that triggers each (opened by Mod+Shift+Space in editors). |
 | AgentBadge | AGENTS, AgentBadge | `AgentBadge/AgentBadge.stories.jsx` | Known agents (F29 RULE-42); any other value renders as a generic agent. |
 | ArticleSuggestions | rankArticles, ArticleSuggestions | `ArticleSuggestions/ArticleSuggestions.stories.jsx` | Rank articles by shared words with the query (title x3, tags x2, body x1). |
 | ArtifactTile | ArtifactTile | `ArtifactTile/ArtifactTile.stories.jsx` | Link to one reviewable artifact. Opens in a new tab (`target=_blank rel=noopener`). `variant="button"` renders the primary "Open" button. |
@@ -92,7 +92,7 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | Radio | RadioGroup | `Radio/Radio.stories.jsx` | Radio group (native radios give arrow-key roving for free). |
 | Rating | Rating | `Rating/Rating.stories.jsx` | Star rating, read-only display (`value` may be fractional) or interactive when `onChange` is given. |
 | RefreshIndicator | RefreshIndicator | `RefreshIndicator/RefreshIndicator.stories.jsx` | Auto-refresh control with "last updated" text. Calls onRefresh every `interval` seconds (0 = off). |
-| ReplyComposer | ReplyComposer | `ReplyComposer/ReplyComposer.stories.jsx` | Agent composer: external reply / internal note, leader chord Mod+; (action menu: I internal, T translate, R canned, M macros, A attach, S send and set status), canned responses (`/`), macros, merge fields, translate-my-reply preview, |
+| ReplyComposer | ReplyComposer | `ReplyComposer/ReplyComposer.stories.jsx` | Agent composer: external reply / internal note, leader chord Mod+Shift+Space (action menu: I internal, T translate, R canned, M macros, A attach, S send and set status), canned responses (`/`), macros, merge fields, translate-my-reply preview, |
 | ResultList | ResultList | `ResultList/ResultList.stories.jsx` | Test-run / explainer results. `ok`: true passed, false failed, null skipped (shape + text, not colour alone). |
 | ReviewChecklist | ReviewChecklist | `ReviewChecklist/ReviewChecklist.stories.jsx` | "Reviewed" checkbox with an optional note (controlled). |
 | ReviewDisplayMenu | GROUP_OPTIONS, SORT_OPTIONS, ReviewDisplayMenu | `ReviewDisplayMenu/ReviewDisplayMenu.stories.jsx` | Display options of the Reviews list: grouping, sub-grouping, ordering, show draft / closed / snoozed, extra fields, |

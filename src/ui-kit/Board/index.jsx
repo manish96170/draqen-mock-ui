@@ -6,7 +6,7 @@ import { useAnnounce } from '../_core/announce.js';
 
 /**
  * Kanban columns with HTML5 drag-and-drop. `onMove(itemId, toColumnId)`.
- * Keyboard: focus a card, press Alt+Left/Right to move it between columns.
+ * Keyboard: focus a card, press [ or ] to move it to the previous or next column (08: Alt+Left/Right are browser back/forward).
  * @param {{columns:{id:string,title:any,count?:number,items:{id:string}[]}[], renderCard:(item:any)=>any, onMove:(id:string,to:string)=>void, perColumn?:number}} props
  */
 export function Board({ columns, renderCard, onMove, perColumn = 60, label = 'Board', moreLabel }) {
@@ -22,8 +22,8 @@ export function Board({ columns, renderCard, onMove, perColumn = 60, label = 'Bo
     if (refocus) requestAnimationFrame(() => { const w = root.current?.querySelector(`[data-card-id="${CSS.escape(String(item.id))}"]`); (w?.querySelector('[tabindex="0"], button, a[href]') || w)?.focus({ preventScroll: true }); });
   };
   const keyMove = (e, col, item) => {
-    if (!e.altKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
-    const i = columns.findIndex((c) => c.id === col.id) + (e.key === 'ArrowRight' ? 1 : -1);
+    if (e.altKey || e.ctrlKey || e.metaKey || (e.key !== '[' && e.key !== ']')) return;
+    const i = columns.findIndex((c) => c.id === col.id) + (e.key === ']' ? 1 : -1);
     if (columns[i]) { e.preventDefault(); moved(item, columns[i], true); }
   };
   return (

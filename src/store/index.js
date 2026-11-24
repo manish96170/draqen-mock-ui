@@ -29,7 +29,9 @@ export function makeStore() {
   setSession({ personaId: s.persona, latency: s.latency, offline: s.offline });
   return store;
 }
-export const store = makeStore();
+let instance;
+/** Created on first use (after kv hydration): the settings slice reads its initial state from the kv store. */
+export const getStore = () => (instance ||= makeStore());
 export const settingsActions = settingsSlice.actions;
 export const uiActions = uiSlice.actions;
 export { entities };

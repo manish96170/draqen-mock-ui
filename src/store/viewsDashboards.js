@@ -8,7 +8,7 @@ const subs = new Set();
 const commit = (next) => { state = next; savePersisted('views-dashboards', state); subs.forEach((f) => f()); };
 onPersistentReset(() => { state = seed(); subs.forEach((f) => f()); });
 
-/** Saved views + dashboards (mock persistence in localStorage; seed in src/data/seeds/views-dashboards.js). */
+/** Views + dashboards (mock persistence via the kv store; seed in src/data/seeds/views-dashboards.js). */
 export function useVD() {
   const s = useSyncExternalStore((f) => { subs.add(f); return () => subs.delete(f); }, () => state);
   const upsert = (coll) => (row) => commit({ ...state, [coll]: state[coll].some((x) => x.id === row.id) ? state[coll].map((x) => (x.id === row.id ? { ...x, ...row } : x)) : [...state[coll], row] });

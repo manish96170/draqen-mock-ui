@@ -96,7 +96,7 @@ Reference implementations: `src/pages/team-issues/` (list/board, grouping, inlin
 - `src/ui-kit` is store-free (no imports of app code). Permissions/entitlements arrive through `CapabilityContext`.
 - Max 150 non-blank lines per file; page components over 60 lines are flagged.
 - Every ui-kit folder has a story. Roles/keyboard per `design-system.md` section 5 (Picker: combobox/listbox + arrows/Enter/Esc; Menu: menu roles;
-  Dialog: focus trap + Esc; Tabs: roving; VirtualList: arrows/Home/End/Page keys; Board: Alt+Left/Right moves a card).
+  Dialog: focus trap + Esc; Tabs: roving; VirtualList: arrows/Home/End/Page keys; Board: [ and ] move a card).
 - Colour is never the only carrier of meaning (status/priority icons differ by shape).
 - Performance: lists are virtualised (fixed row height) and queries run in a Web Worker (10k issues scroll at 60 fps in dev, headless Chrome).
 
@@ -117,7 +117,7 @@ See `REVIEW.md` for the route-by-route status, the QA findings, the screenshot g
 - **Settings shell**: `/settings` (alias of `/preferences`) and every Admin and Personal page share one side nav (Personal, Issues, Projects, Features, Integrations, Administration, Your teams; `src/shell/settingsNav.js`). Planned pages without a mock page open `/settings/planned/:item` ("Planned, not in mock", spec document named). `/admin/team/:team` opens the team settings. The menus load their popover code on first click (`src/shell/LazyMenu.jsx`).
 
 ## Persistence
-Pages that keep mock data outside Redux use `usePersistentState(key, seed)` (`src/store/usePersistentState.js`): localStorage, versioned key, shared between components, cleared by "Reset data". Module stores use `loadPersisted/savePersisted/onPersistentReset`.
+Pages that keep mock data outside Redux use `usePersistentState(key, seed)` (`src/store/usePersistentState.js`): IndexedDB-backed key-value store (`src/store/kv.js`, no localStorage), versioned key, shared between components, cleared by "Reset data". Module stores use `loadPersisted/savePersisted/onPersistentReset`.
 
 ## Kit labels (i18n)
 Strings the kit renders itself live in `src/ui-kit/_core/labels.jsx` (`useKitLabels()`); `UiKitRoot labels` receives the translated map from `src/i18n/catalogs/kit.js`.

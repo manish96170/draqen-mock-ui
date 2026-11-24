@@ -15,10 +15,10 @@ export const VIEWPORTS = { desktop: { width: 1440, height: 900 }, tablet: { widt
 const SETTINGS_KEY = 'draqen-mock-settings-v1';
 const IGNORE = [/Download the React DevTools/, /favicon/, /\[vite\]/];
 
-export async function openApp(browser, base, { persona = 'admin', plan = 'Enterprise', theme = 'light', contrast = '', viewport = 'desktop', lang = 'en', scale = 300 } = {}) {
+export async function openApp(browser, base, { persona = 'admin', plan = 'Enterprise', theme = 'light', contrast = '', viewport = 'desktop', lang = 'en', scale = 300, structure = null } = {}) {
   const ctx = await browser.newContext({ viewport: VIEWPORTS[viewport], reducedMotion: 'reduce' });
-  await ctx.addInitScript(([k, v]) => { if (!sessionStorage.getItem('dq-init')) { localStorage.setItem(k, JSON.stringify(v)); sessionStorage.setItem('dq-init', '1'); } },
-    [SETTINGS_KEY, { persona, plan, theme, contrast, lang, scale, latency: 0 }]);
+  await ctx.addInitScript(([k, v, st]) => { if (!sessionStorage.getItem('dq-init')) { window.__DQ_SEED = { [k]: JSON.stringify(v), ...(st ? { 'draqen-mock-state:v1:structure': JSON.stringify(st) } : {}) }; sessionStorage.setItem('dq-init', '1'); } },
+    [SETTINGS_KEY, { persona, plan, theme, contrast, lang, scale, latency: 0 }, structure]);
   const page = await ctx.newPage();
   const log = { errors: [], warnings: [], exceptions: [], failed: [] };
   page.on('console', (m) => {

@@ -75,12 +75,12 @@ await page.waitForSelector('.dq-vl'); await page.locator('.dq-vl').first().focus
 await page.keyboard.press('n'); await page.waitForTimeout(400);
 check('N claims next ticket in the queue', /#\/support\/ticket\//.test(await page.evaluate(() => location.hash)), await page.evaluate(() => location.hash));
 await page.waitForSelector('textarea', { timeout: 4000 }).catch(() => {});
-await page.locator('textarea').first().focus(); await page.keyboard.press('Control+;'); await page.waitForTimeout(150);
-check('Mod+; opens the composer action menu', await page.locator('.dq-chordmenu').count());
+await page.locator('textarea').first().focus(); await page.keyboard.press('Control+Shift+Space'); await page.waitForTimeout(150);
+check('Mod+Shift+Space opens the composer action menu', await page.locator('.dq-chordmenu').count());
 check('Chord menu takes focus', await inLayer('.dq-chordmenu'), await active());
 await page.keyboard.press('i'); await page.waitForTimeout(200);
-check('Mod+; then I toggles internal note', (await page.locator('.dq-reply.is-internal').count()) === 1);
-await page.keyboard.press('Control+;'); await page.keyboard.press('Escape'); await page.waitForTimeout(150);
+check('Mod+Shift+Space then I toggles internal note', (await page.locator('.dq-reply.is-internal').count()) === 1);
+await page.keyboard.press('Control+Shift+Space'); await page.keyboard.press('Escape'); await page.waitForTimeout(150);
 check('Esc closes the chord menu and returns to the editor', (await page.locator('.dq-chordmenu').count()) === 0 && (await page.evaluate(() => document.activeElement?.tagName)) === 'TEXTAREA');
 await visit(page, '/admin/rules'); await page.waitForTimeout(400);
 await page.getByRole('button', { name: /new rule/i }).first().click().catch(() => {}); await page.waitForTimeout(300);

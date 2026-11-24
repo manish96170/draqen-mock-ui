@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Provider, useDispatch, useSelector } from 'react-redux';
-import { store } from '../store/index.js';
+import { getStore } from '../store/index.js';
 import { bootstrapData } from '../store/thunks.js';
 import { RouterProvider } from '../router/index.jsx';
 import { I18nProvider, translate } from '../i18n/index.jsx';
@@ -53,5 +53,5 @@ function Inner() {
 
 /** Whole application tree (store + router + providers + shell). */
 export function AppRoot() {
-  return <Provider store={store}><RouterProvider><Inner /></RouterProvider></Provider>;
+  return <Provider store={getStore()}><RouterProvider><Inner /></RouterProvider></Provider>;
 }

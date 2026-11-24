@@ -1,4 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
+import { kv } from './kv.js';
 import { RT_DEFAULTS } from '../realtime/policy.js';
 import { PERSONAS } from '../personas/personas.js';
 import { PLANS } from '../personas/plans.js';
@@ -9,7 +10,7 @@ const DEFAULTS = {
   accent: '', termOverrides: {}, prefs: {}, offline: false, workspaceState: 'active', realtime: RT_DEFAULTS, sidebar: { order: [], hidden: [], pinned: ['team-ENG-issues'], collapsed: [], width: 244, rail: false },
 };
 
-export const saveSettings = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* ignore */ } };
+export const saveSettings = (s) => { try { kv.setItem(KEY, JSON.stringify(s)); } catch { /* ignore */ } };
 
 /** `/?persona=support_agent&plan=Pro#/` pre-selects persona and plan (used by the Review hub shortcuts); unknown values are ignored. The params are saved and removed from the URL. */
 const fromUrl = () => {
@@ -22,7 +23,7 @@ const fromUrl = () => {
 const load = () => {
   try {
     const over = fromUrl();
-    const s = { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) || '{}'), ...over };
+    const s = { ...DEFAULTS, ...JSON.parse(kv.getItem(KEY) || '{}'), ...over };
     if (Object.keys(over).length) saveSettings(s);
     return s;
   } catch { return DEFAULTS; }

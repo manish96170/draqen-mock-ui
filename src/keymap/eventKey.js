@@ -1,14 +1,14 @@
 /** Normalise a KeyboardEvent to 'mod+shift+k' style. */
 export function eventKey(e) {
   let k = e.key.length === 1 ? e.key.toLowerCase() : e.key.toLowerCase();
-  if (k === ' ') k = 'space';
+  if (k === ' ' || e.code === 'Space') k = 'space'; // leader chord Mod+Shift+Space matches on code, not on the key value
   if (e.altKey && /^Key[A-Z]$/.test(e.code || '')) k = e.code.slice(3).toLowerCase(); // macOS Option+letter yields a symbol in e.key
   if (k === 'esc') k = 'escape';
   if (['control', 'shift', 'alt', 'meta'].includes(k)) return null;
   const mods = [];
   if (e.metaKey || e.ctrlKey) mods.push('mod');
   if (e.altKey) mods.push('alt');
-  if (e.shiftKey && !(e.key.length === 1 && !/[a-z]/i.test(e.key))) mods.push('shift');
+  if (e.shiftKey && (k === 'space' || !(e.key.length === 1 && !/[a-z]/i.test(e.key)))) mods.push('shift');
   return [...mods, k].join('+');
 }
 

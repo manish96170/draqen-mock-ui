@@ -12,7 +12,7 @@ import './styles.css';
 const merge = (text, ctx) => text.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (m, k) => ctx[k] ?? m);
 
 /**
- * Agent composer: external reply / internal note, leader chord Mod+; (action menu: I internal, T translate, R canned, M macros, A attach, S send and set status), canned responses (`/`), macros, merge fields, translate-my-reply preview,
+ * Agent composer: external reply / internal note, leader chord Mod+Shift+Space (action menu: I internal, T translate, R canned, M macros, A attach, S send and set status), canned responses (`/`), macros, merge fields, translate-my-reply preview,
  * send & set status. `onSend({body, internal, status})`. Store-free: libraries arrive as props.
  * @param {{canned:any[], macros:any[], mergeContext?:Record<string,string>, fromLine?:string, canInternal?:boolean, sendOptions?:{id:string,label:string,status:string,shortcut?:string}[], translate?:(t:string)=>string, translateLang?:string, onSend:(m:any)=>void, onMacro?:(m:any)=>void, onTyping?:(typing:boolean)=>void, onAttach?:(files:File[])=>void, labels?:Record<string,string>, ref?:any}} props (ref exposes `run(action)` for command-menu entries)
  */
@@ -47,7 +47,7 @@ export function ReplyComposer({ canned, macros, mergeContext = {}, fromLine, can
   const onKeyDown = (e) => {
     const mod = e.metaKey || e.ctrlKey;
     if (slash != null && keyRef.current?.(e)) { e.preventDefault(); return; }
-    if (mod && (e.code === 'Semicolon' || e.key === ';')) { e.preventDefault(); setChord((c) => (c ? null : 'main')); }
+    if (mod && e.shiftKey && e.code === 'Space') { e.preventDefault(); setChord((c) => (c ? null : 'main')); }
     else if (mod && e.key === 'Enter') { e.preventDefault(); const o = sendOptions.find((x) => e.shiftKey && x.id === 'resolve'); send(o?.status); }
   };
   const chordItems = {

@@ -69,7 +69,7 @@ for (const persona of ['customer_user', 'developer']) {
   const p2 = await ctx2.newPage();
   await p2.goto(`${base}/?persona=support_agent&plan=Pro#/`);
   await p2.waitForSelector('#dq-main', { timeout: 20000 });
-  const s = await p2.evaluate(() => JSON.parse(localStorage.getItem('draqen-mock-settings-v1')));
+  const s = await p2.evaluate(() => JSON.parse(window.__dqKv.getItem('draqen-mock-settings-v1')));
   const search = await p2.evaluate(() => location.search);
   check(s.persona === 'support_agent' && s.plan === 'Pro' && !search.includes('persona'), `persona and plan URL shortcuts apply (${s.persona}, ${s.plan}, ${search})`);
   await ctx2.close();

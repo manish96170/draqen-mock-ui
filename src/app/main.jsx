@@ -1,8 +1,8 @@
 import { defineDraqenApp } from '../element/DraqenApp.jsx';
 import './host.css';
+import { kvReady } from '../store/kv.js';
 
 /** Mock "host dashboard" page that embeds <draqen-app>, to review embedded vs fullscreen vs Shadow DOM. */
-defineDraqenApp();
 const shadow = new URLSearchParams(location.search).get('shadow') === '1';
 const host = document.getElementById('host');
 host.innerHTML = `
@@ -12,3 +12,5 @@ host.innerHTML = `
     <draqen-app ${shadow ? 'shadow' : ''}></draqen-app>
   </div>`;
 document.addEventListener('draqen:mode', (e) => { document.getElementById('host-evt').dataset.mode = e.detail.mode; });
+// The element renders the app (and creates the store) only after the kv store has loaded from IndexedDB.
+kvReady.then(defineDraqenApp);

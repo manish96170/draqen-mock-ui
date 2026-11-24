@@ -38,7 +38,7 @@ export default function SupportWorkspacePage({ params }) {
   const reply = useReply({ tk: tk || {}, self, memberId: me.memberId, col, t });
   useKeyScope('queue');
   const g = t('sup.cmd.group');
-  useCommands([['toggleInternal', 'Mod+; I'], ['translate', 'Mod+; T'], ['canned', 'Mod+; R'], ['macros', 'Mod+; M'], ['attach', 'Mod+; A'], ['sendStatus', 'Mod+; S']].map(([a, shortcut]) => ({
+  useCommands([['toggleInternal', 'Mod+Shift+Space I'], ['translate', 'Mod+Shift+Space T'], ['canned', 'Mod+Shift+Space R'], ['macros', 'Mod+Shift+Space M'], ['attach', 'Mod+Shift+Space A'], ['sendStatus', 'Mod+Shift+Space S']].map(([a, shortcut]) => ({
     id: `composer-${a}`, label: `${t(`sup.ws.cmd.${a}`)}`, group: g, shortcut, perm: 'comment.create', run: () => composer.current?.run(a) })), [t]);
   useAction('queue.claim', () => tk && supportActions.claim(tk.id, me.memberId));
   if (!tk) return <EmptyState icon="inbox" title={t('sup.ws.notfound')} description={t('sup.ws.notfound.desc')} action={<Button onClick={() => nav('/support/queue')}>{t('nav.queue')}</Button>} />;

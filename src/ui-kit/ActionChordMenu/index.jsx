@@ -3,7 +3,7 @@ import { cx } from '../_core/cx.js';
 import './styles.css';
 
 /**
- * Leader-chord action menu: small list of actions with the letter that triggers each (opened by Mod+; in editors).
+ * Leader-chord action menu: small list of actions with the letter that triggers each (opened by Mod+Shift+Space in editors).
  * A letter, Enter on the active row or a click runs the item; Esc, blur or `timeout` ms of inactivity closes it.
  * @param {{items:{key:string,label:string,hint?:string,disabled?:boolean,onSelect:()=>void}[], label:string, onClose:()=>void, timeout?:number, className?:string}} props
  */

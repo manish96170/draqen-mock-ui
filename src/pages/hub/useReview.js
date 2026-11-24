@@ -3,7 +3,7 @@ import { usePersistentState } from '../../store/usePersistentState.js';
 
 const EMPTY = { done: false, note: '' };
 
-/** Per-artifact review state (`{ [cardId]: { done, note } }`) kept in localStorage via the shared persistence helper. */
+/** Per-artifact review state (`{ [cardId]: { done, note } }`) kept in the kv store via the shared persistence helper. */
 export function useReview(cards) {
   const [state, setState] = usePersistentState('hub.review', {});
   const get = useCallback((id) => state[id] || EMPTY, [state]);

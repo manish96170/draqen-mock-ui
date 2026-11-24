@@ -15,6 +15,8 @@ const headers = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'stric
 export default defineConfig({
   plugins: [react(), catalogIndex(), docsServer()],
   worker: { format: 'es' },
+  // The ~130 lazy page chunks each carried a JS dependency list in the first-load `pages` chunk (about 9 KB gzip). Keep only the CSS of a lazy chunk in that list; the browser fetches the JS imports natively.
+  build: { modulePreload: { resolveDependencies: (_file, deps, { hostType }) => (hostType === 'js' ? deps.filter((d) => d.endsWith('.css')) : deps) } },
   // ../docs, ../*.md and this app's own *.md are read in place (single source of truth) by src/docsrc/sources.js
   server: { headers, fs: { allow: [searchForWorkspaceRoot(process.cwd()), resolve('..')] } },
   preview: { headers },

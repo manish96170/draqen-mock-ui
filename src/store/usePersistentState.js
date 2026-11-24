@@ -1,8 +1,9 @@
 import { useCallback, useSyncExternalStore } from 'react';
+import { kv } from './kv.js';
 
 /**
  * One persistence helper for every page/store that keeps mock data outside Redux.
- * localStorage under `draqen-mock-state:v<VERSION>:<key>`; bump VERSION to invalidate old shapes.
+ * IndexedDB-backed key-value store (store/kv.js) under `draqen-mock-state:v<VERSION>:<key>`; bump VERSION to invalidate old shapes.
  * "Reset data" (Review toolbar) calls resetPersistentState(): all keys are removed, hooks fall back to their seed
  * and module stores registered with onPersistentReset() reseed themselves.
  */
@@ -18,7 +19,7 @@ const subscribe = (f) => { subs.add(f); return () => subs.delete(f); };
 export function loadPersisted(key, initial) {
   if (!cache.has(key)) {
     let v;
-    try { const raw = localStorage.getItem(full(key)); if (raw != null) v = JSON.parse(raw); } catch { /* corrupt or unavailable: use the seed */ }
+    try { const raw = kv.getItem(full(key)); if (raw != null) v = JSON.parse(raw); } catch { /* corrupt or unavailable: use the seed */ }
     cache.set(key, v === undefined ? (typeof initial === 'function' ? initial() : initial) : v);
   }
   return cache.get(key);
@@ -26,15 +27,15 @@ export function loadPersisted(key, initial) {
 
 export function savePersisted(key, value) {
   cache.set(key, value);
-  try { localStorage.setItem(full(key), JSON.stringify(value)); } catch { /* quota or private mode: keep in memory only */ }
+  try { kv.setItem(full(key), JSON.stringify(value)); } catch { /* quota or private mode: keep in memory only */ }
   emit();
 }
 
 /** Remove every persisted value (all versions) and tell module stores to reseed. */
 export function resetPersistentState() {
   try {
-    const keys = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i));
-    keys.filter((k) => k?.startsWith(PREFIX)).forEach((k) => localStorage.removeItem(k));
+    const keys = Array.from({ length: kv.length }, (_, i) => kv.key(i));
+    keys.filter((k) => k?.startsWith(PREFIX)).forEach((k) => kv.removeItem(k));
   } catch { /* ignore */ }
   cache.clear();
   resetters.forEach((f) => f());

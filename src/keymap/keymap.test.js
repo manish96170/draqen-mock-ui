@@ -44,8 +44,8 @@ describe('keymap', () => {
     expect(k('queue.claimNext')).toBe('n');
     expect(k('rule.test')).toBe('t');
     expect(k('rule.publish')).toBe('mod+shift+enter');
-    expect(k('composer.chord')).toBe('mod+;');
-    for (const [a, l] of [['toggleInternal', 'i'], ['translate', 't'], ['canned', 'r'], ['macros', 'm'], ['attach', 'a'], ['sendStatus', 's']]) expect(k(`composer.${a}`)).toBe(`mod+; ${l}`);
+    expect(k('composer.chord')).toBe('mod+shift+space');
+    for (const [a, l] of [['toggleInternal', 'i'], ['translate', 't'], ['canned', 'r'], ['macros', 'm'], ['attach', 'a'], ['sendStatus', 's']]) expect(k(`composer.${a}`)).toBe(`mod+shift+space ${l}`);
   });
   it('has a help group for every binding', () => {
     for (const s of SHORTCUTS) expect(GROUPS, s.keys).toContain(s.group);

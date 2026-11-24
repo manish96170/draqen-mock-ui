@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
+import { kv } from '../../store/kv.js';
 import { useSelector } from 'react-redux';
 import { sel } from '../../store/selectors.js';
 import { personaById } from '../../personas/index.js';
 import { parseQuery, matchIssue, CAP, VIEWS, PRIO } from './model.js';
 
 const KEY = 'draqen-mock-recent-searches';
-const loadRecents = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+const loadRecents = () => { try { return JSON.parse(kv.getItem(KEY)) || []; } catch { return []; } };
 const has = (s, q) => `${s || ''}`.toLowerCase().includes(q);
 
 /** Runs a multi-entity search over the seed; chips are structured filters, `raw` is the text with operators. */
@@ -17,7 +18,7 @@ export function useSearch(raw, { chips, sort, deep }) {
   const lists = { projects: useSelector(sel.projects.selectAll), docs: useSelector(sel.docs.selectAll), customers: useSelector(sel.customers.selectAll), members: useSelector(sel.members.selectAll) };
   const statuses = useSelector(sel.statuses.selectEntities);
   const [recents, setRecents] = useState(loadRecents);
-  const remember = (q) => { if (q.trim()) setRecents((r) => { const n = [q, ...r.filter((x) => x !== q)].slice(0, 8); localStorage.setItem(KEY, JSON.stringify(n)); return n; }); };
+  const remember = (q) => { if (q.trim()) setRecents((r) => { const n = [q, ...r.filter((x) => x !== q)].slice(0, 8); kv.setItem(KEY, JSON.stringify(n)); return n; }); };
   useEffect(() => { const h = setTimeout(() => remember(raw), 800); return () => clearTimeout(h); }, [raw]);
   const q = useMemo(() => parseQuery(raw), [raw]);
   const talk = useMemo(() => { const m = new Map(); for (const c of comments) if (!c.internal || persona.perms.includes('comment.internal')) m.set(c.issueId, [...(m.get(c.issueId) || []), c.body.replace(/<[^>]+>/g, ' ')]); return m; }, [comments, persona]);
