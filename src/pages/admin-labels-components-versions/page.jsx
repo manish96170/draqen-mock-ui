@@ -10,7 +10,7 @@ import { IconButton } from '../../ui-kit/IconButton/index.jsx';
 import { useT } from '../../i18n/index.jsx';
 import { usePersistentState } from '../../store/usePersistentState.js';
 
-export const settings = { group: 'workspace', label: 'Labels, components, versions', order: 40, perm: 'admin.settings' };
+export const settings = { group: 'workspace', label: 'Labels, components, releases', order: 40, perm: 'admin.settings' };
 
 const SEED = {
   label: [['Bug', '#e5484d', 212], ['Feature', '#3e63dd', 180], ['Tech debt', '#f76b15', 64], ['Customer', '#12a594', 41]],

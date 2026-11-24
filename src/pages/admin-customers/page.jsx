@@ -6,7 +6,7 @@ import { useT } from '../../i18n/index.jsx';
 import { Orgs } from './Orgs.jsx';
 import { Sharing } from './Sharing.jsx';
 
-export const settings = { group: 'access', label: 'Customers and organisations', order: 40, feature: 'customers', perm: 'admin.access' };
+export const settings = { group: 'access', label: 'Customer requests (settings)', order: 40, feature: 'customers', perm: 'admin.access' };
 
 export default function AdminCustomersPage() {
   const t = useT();

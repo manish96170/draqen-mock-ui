@@ -32,17 +32,18 @@ export function workspaceMenuItems({ t, host, can, go, onSwitch, onSignOut }) {
   return [
     { id: 'settings', label: t('wsmenu.settings'), icon: 'settings', shortcut: 'G S', onSelect: () => go('/settings') },
     ...(can('admin.access') ? [{ id: 'members', label: t('wsmenu.members'), icon: 'users', onSelect: () => go('/admin/members') }] : []),
-    ...(host.downloadApp ? [{ id: 'download', label: t('wsmenu.download'), icon: 'import', onSelect: () => open('https://downloads.example.org/draqen') }] : []),
     ...(host.workspaces > 1 ? [{ id: 'switch', label: t('wsmenu.switch'), icon: 'building', shortcut: 'O W', onSelect: onSwitch }] : []),
     { id: 'sep', separator: true },
     { id: 'logout', label: t('wsmenu.logout'), onSelect: onSignOut },
   ];
 }
 
-/** Help menu: shortcuts always, the rest only when the host set the links. */
+/** Help menu: shortcuts always; Download apps and the links only when the host set them (one Download apps entry, no workspace-menu twin). */
 export function helpMenuItems({ t, host, onShortcuts }) {
   const links = helpLinks(host).map((l) => ({ id: l.id, label: t(l.labelKey), icon: 'link', onSelect: () => open(l.url) }));
-  return [{ id: 'shortcuts', label: t('help.shortcuts'), icon: 'terminal', shortcut: 'Mod+/', onSelect: onShortcuts }, ...(links.length ? [{ id: 'sep', separator: true }, ...links] : [])];
+  const download = host.downloadApp ? [{ id: 'download', label: t('help.download'), icon: 'import', onSelect: () => open('https://downloads.example.org/draqen') }] : [];
+  const rest = [...download, ...links];
+  return [{ id: 'shortcuts', label: t('help.shortcuts'), icon: 'terminal', shortcut: 'Mod+/', onSelect: onShortcuts }, ...(rest.length ? [{ id: 'sep', separator: true }, ...rest] : [])];
 }
 
 /** User menu: profile, preferences, theme, language, sign out via the host. */

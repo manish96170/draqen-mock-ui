@@ -11,7 +11,7 @@ import { RoleToolbar } from './Toolbar.jsx';
 import { OverrideList } from './OverrideList.jsx';
 import { OverridePanel } from './OverridePanel.jsx';
 
-export const settings = { group: 'access', label: 'Roles and permissions', order: 30, perm: 'admin.access' };
+export const settings = { group: 'access', label: 'Permissions', order: 30, perm: 'admin.access' };
 
 export default function AdminRolesPage() {
   const t = useT();

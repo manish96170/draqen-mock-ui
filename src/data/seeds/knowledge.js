@@ -5,7 +5,7 @@ const p = (...x) => x.map((s) => `<p>${s}</p>`).join('');
 
 const categories = [
   { id: 'kc-1', title: 'Getting started', parentId: null, audience: 'public' },
-  { id: 'kc-2', title: 'Account and security', parentId: null, audience: 'customers' },
+  { id: 'kc-2', title: 'Security & access', parentId: null, audience: 'customers' },
   { id: 'kc-3', title: 'Single sign-on', parentId: 'kc-2', audience: 'customers' },
   { id: 'kc-4', title: 'Integrations', parentId: null, audience: 'public' },
   { id: 'kc-5', title: 'Agent runbooks', parentId: null, audience: 'internal' },

@@ -8,7 +8,7 @@ import { TermEditor, TermPreview } from './Terminology.jsx';
 import { RealtimeSection } from '../../realtime/RealtimeSettings.jsx';
 import { RegionalSection, LanguagesSection, GeneralSection } from './Sections.jsx';
 
-export const settings = { group: 'workspace', label: 'General and terminology', order: 10, perm: 'admin.settings' };
+export const settings = { group: 'workspace', label: 'Workspace', order: 10, perm: 'admin.settings' };
 
 export default function AdminWorkspaceGeneralPage() {
   const t = useT();

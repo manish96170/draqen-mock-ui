@@ -7,7 +7,7 @@ import { useT } from '../../i18n/index.jsx';
 
 export const STATE = { planned: ['neutral', 'clock'], in_progress: ['accent', 'cycle'], released: ['success', 'check'], archived: ['neutral', 'folder'] };
 
-/** Releases (versions) per team/project with state, date and progress by issues. */
+/** Releases per team/project with state, date and progress by issues. */
 export function ReleaseList({ rows, onOpen }) {
   const t = useT();
   const columns = [

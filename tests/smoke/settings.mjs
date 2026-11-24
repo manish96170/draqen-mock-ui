@@ -20,7 +20,7 @@ const hash = (page) => page.evaluate(() => location.hash);
   await page.locator('.dq-sb__wsbtn').click();
   let list = await items(page);
   check(list.some((x) => x.startsWith('Settings')) && list.some((x) => x.startsWith('Invite and manage members')) && list.includes('Log out'), `workspace menu: ${list.join(' | ')}`);
-  check(!list.some((x) => /Download desktop app|Switch workspace/.test(x)), 'download app and switch workspace are hidden by default');
+  check(!list.some((x) => /Download apps|Switch workspace/.test(x)), 'download apps and switch workspace are hidden by default');
   await page.getByRole('menuitem', { name: /^Settings/ }).click();
   await page.waitForFunction(() => location.hash.startsWith('#/preferences'));
   const groups = await page.locator('.dq-setnav__label').allTextContents();
@@ -57,15 +57,15 @@ const hash = (page) => page.evaluate(() => location.hash);
 }
 {
   const { ctx, page } = await openApp(browser, base, {});
-  await page.evaluate(() => localStorage.setItem('draqen-mock-state:v1:host', JSON.stringify({ helpLinks: true, downloadApp: true, workspaces: 3 })));
+  await page.evaluate(async () => { window.__dqKv.setItem('draqen-mock-state:v1:host', JSON.stringify({ helpLinks: true, downloadApp: true, workspaces: 3 })); await window.__dqKv.flush(); });
   await page.reload(); await page.waitForSelector('#dq-main');
   await page.getByRole('button', { name: 'Help' }).click();
   const help = await items(page);
-  check(['Keyboard shortcuts', 'Docs', 'Contact us', 'Community', 'Status', "What's new"].every((x) => help.some((h) => h.startsWith(x))), `help menu with host links: ${help.join(' | ')}`);
+  check(['Keyboard shortcuts', 'Download apps', 'Docs', 'Contact us', 'Community', 'Status', "What's new"].every((x) => help.some((h) => h.startsWith(x))), `help menu with host links: ${help.join(' | ')}`);
   await page.keyboard.press('Escape');
   await page.locator('.dq-sb__wsbtn').click();
   const ws = await items(page);
-  check(ws.some((x) => x.startsWith('Download desktop app')) && ws.some((x) => x.startsWith('Switch workspace')), 'host flags show download app and switch workspace');
+  check(!ws.some((x) => x.startsWith('Download')) && ws.some((x) => x.startsWith('Switch workspace')), 'host flags show switch workspace; Download apps lives in the Help menu only');
   await page.keyboard.press('Escape');
   await page.keyboard.press('o'); await page.keyboard.press('w');
   await page.waitForSelector('[role=dialog] >> text=Switch workspace');

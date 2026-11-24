@@ -11,7 +11,7 @@ export const PERM_GROUPS = [
   ['Time tracking', ['worklog.create', 'worklog.edit_any']],
   ['Workflow and transitions', ['workflow.manage', 'workflow.transition.uat.in_progress']],
   ['Fields', ['field.resolution_notes.edit', 'field.manage']],
-  ['Labels, components, versions', ['label.manage', 'version.manage']],
+  ['Labels, components, releases', ['label.manage', 'version.manage']],
   ['Projects and planning', ['project.create', 'cycle.manage', 'roadmap.edit']],
   ['Views, dashboards, docs and KB', ['view.share', 'dashboard.edit', 'kb.publish']],
   ['Customers and service desk', ['customer.manage', 'support.queue', 'sla.view']],

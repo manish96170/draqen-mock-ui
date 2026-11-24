@@ -10,8 +10,8 @@ describe('workspace menu', () => {
   it('shows settings, members and log out by default; download app and switch workspace are hidden', () => {
     expect(ids(workspaceMenuItems({ ...base, host: HOST_DEFAULT }))).toEqual(['settings', 'members', 'logout']);
   });
-  it('shows download app and switch workspace only when the host enables them (2+ workspaces)', () => {
-    expect(ids(workspaceMenuItems({ ...base, host: { ...HOST_DEFAULT, downloadApp: true, workspaces: 1 } }))).toEqual(['settings', 'members', 'download', 'logout']);
+  it('shows switch workspace only when the host has 2+ workspaces; Download apps is never in this menu', () => {
+    expect(ids(workspaceMenuItems({ ...base, host: { ...HOST_DEFAULT, downloadApp: true, workspaces: 1 } }))).toEqual(['settings', 'members', 'logout']);
     expect(ids(workspaceMenuItems({ ...base, host: { ...HOST_DEFAULT, workspaces: 3 } }))).toEqual(['settings', 'members', 'switch', 'logout']);
   });
   it('hides the members entry without admin.access and navigates to settings', () => {
@@ -37,6 +37,9 @@ describe('help menu', () => {
   it('has no vendor links by default: only keyboard shortcuts', () => {
     expect(helpLinks(HOST_DEFAULT)).toEqual([]);
     expect(ids(helpMenuItems({ t, host: HOST_DEFAULT, onShortcuts: () => {} }))).toEqual(['shortcuts']);
+  });
+  it('has one Download apps entry, only when the host enables it', () => {
+    expect(ids(helpMenuItems({ t, host: { ...HOST_DEFAULT, downloadApp: true }, onShortcuts: () => {} }))).toEqual(['shortcuts', 'download']);
   });
   it('lists the five host links after the shortcuts entry when the host set them', () => {
     expect(ids(helpMenuItems({ t, host: { ...HOST_DEFAULT, helpLinks: true }, onShortcuts: () => {} }))).toEqual(['shortcuts', 'docs', 'contact', 'community', 'status', 'changelog']);

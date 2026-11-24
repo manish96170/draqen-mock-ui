@@ -17,7 +17,7 @@ export function Levels({ levels, setLevels, selected, onSelect }) {
     <Stack dir="col" align="stretch" gap="5">
       <Stack justify="end"><Button variant="primary" icon="plus" onClick={() => setOpen(true)}>New level</Button></Stack>
       <Stack dir="col" align="stretch" height="280px">
-        <DataTable label="Security levels" rows={levels} rowHeight={40} onRowOpen={(l) => onSelect(l.id)} columns={[
+        <DataTable label="Issue security levels" rows={levels} rowHeight={40} onRowOpen={(l) => onSelect(l.id)} columns={[
           { id: 'name', header: 'Level', width: 220, render: (l) => <Button variant={l.id === selected ? 'secondary' : 'ghost'} size="sm" onClick={() => onSelect(l.id)}><SecurityLevelChip name={l.name} color={l.color} /></Button> },
           { id: 'key', header: 'Key', width: 140 }, { id: 'owner', header: 'Owner', width: 160 },
           { id: 'issues', header: 'Issues', width: 80 },

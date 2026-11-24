@@ -56,7 +56,7 @@ export default function ViewsPage() {
       toolbar={<><Tabs label="View scope" value={tab} onChange={setTab} tabs={[{ id: 'favorites', label: t('nav.favorites'), count: count((v) => v.favorite) }, { id: 'personal', label: t('nav.personal'), count: count((v) => v.scope === 'personal') },
         { id: 'team', label: t('nav.teams'), count: count((v) => v.scope === 'team') }, { id: 'workspace', label: t('nav.workspace'), count: count((v) => v.scope === 'workspace') }, { id: 'recent', label: 'All' }]} />
         <span style={{ flex: 1 }} /><Input aria-label={t('common.search')} placeholder={t('common.search')} value={q} onChange={(e) => setQ(e.target.value)} style={{ width: 200 }} /></>}>
-      <DataTable label="Saved views" columns={cols} rows={rows} onRowOpen={(v) => nav(`/view/${v.id}`)}
+      <DataTable label="Views" columns={cols} rows={rows} onRowOpen={(v) => nav(`/view/${v.id}`)}
         empty={<EmptyState icon="filter" title="No views here" description="Create a view from any filter with Alt+V." action={<Button onClick={create}>New view</Button>} />} />
     </ListPage>
   );

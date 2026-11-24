@@ -9,7 +9,7 @@ import { Preview } from './Preview.jsx';
 import { Defaults } from './Defaults.jsx';
 import { usePersistentState } from '../../store/usePersistentState.js';
 
-export const settings = { group: 'security', label: 'Security levels', order: 20, feature: 'audit', perm: 'admin.access' };
+export const settings = { group: 'security', label: 'Issue security levels', order: 20, feature: 'audit', perm: 'admin.access' };
 const TABS = [{ id: 'levels', label: 'Levels' }, { id: 'members', label: 'Members' }, { id: 'defaults', label: 'Defaults' }, { id: 'preview', label: 'Who can see it' }];
 
 export default function AdminSecurityLevelsPage() {

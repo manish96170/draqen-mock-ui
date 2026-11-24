@@ -9,7 +9,7 @@ import { ProgressBar } from '../../ui-kit/ProgressBar/index.jsx';
 import { DataTable } from '../../ui-kit/DataTable/index.jsx';
 
 const TYPES = ['text', 'number', 'select', 'date', 'url'].map((x) => ({ id: x, label: x }));
-const USAGE = [['Issues with a value', 120], ['Rules and gates', 3], ['Saved views', 5], ['Dashboards', 2], ['Webhooks', 1], ['Templates', 4]].map(([id, n]) => ({ id, n }));
+const USAGE = [['Issues with a value', 120], ['Rules and gates', 3], ['Views', 5], ['Dashboards', 2], ['Webhooks', 1], ['Templates', 4]].map(([id, n]) => ({ id, n }));
 
 function Body({ kind, field }) {
   const [to, setTo] = useState('number');
