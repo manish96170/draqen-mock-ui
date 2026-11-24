@@ -26,12 +26,13 @@
     "smoke:keys": "node tests/smoke/keyboard.mjs",
     "smoke:reviews": "node tests/smoke/reviews.mjs",
     "smoke:a11y:reviews": "node tests/smoke/a11y-reviews.mjs",
-    "smoke:all": "npm run smoke && npm run smoke:a11y && npm run smoke:keys && npm run smoke:persist && npm run smoke:reviews && npm run smoke:a11y:reviews && npm run smoke:docs && npm run smoke:hub && npm run smoke:settings",
+    "smoke:all": "npm run smoke && npm run smoke:a11y && npm run smoke:keys && npm run smoke:persist && npm run smoke:reviews && npm run smoke:a11y:reviews && npm run smoke:docs && npm run smoke:hub && npm run smoke:settings && npm run smoke:structure",
     "smoke:persist": "node tests/smoke/persist.mjs",
     "smoke:settings": "node tests/smoke/settings.mjs",
     "smoke:docs": "node tests/smoke/docs.mjs",
     "smoke:hub": "node tests/smoke/hub.mjs",
-    "smoke:hub:links": "node tests/smoke/hub-links.mjs"
+    "smoke:hub:links": "node tests/smoke/hub-links.mjs",
+    "smoke:structure": "node tests/smoke/structure.mjs"
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.20",
@@ -45,6 +46,7 @@
     "@tiptap/react": "^3.34.0",
     "@tiptap/starter-kit": "^3.34.0",
     "@tiptap/suggestion": "^3.34.0",
+    "elkjs": "file:vendor/elkjs-stub",
     "idb": "^8.0.4",
     "marked": "^18.2.1",
     "mermaid": "^12.3.0",
@@ -66,5 +68,8 @@
     "rollup-plugin-visualizer": "^7.1.3",
     "vite": "^8.3.8",
     "vitest": "^5.1.0"
+  },
+  "overrides": {
+    "elkjs": "$elkjs"
   }
 }

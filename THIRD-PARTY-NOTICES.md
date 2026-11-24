@@ -1,6 +1,6 @@
 # Third-party notices: draqen-mock-ui
 
-Resolved from package-lock.json (830 packages including transitive). Note: mermaid bundles elkjs, which is dual-licensed EPL-2.0 OR GPL-3.0-or-later (see DEPENDENCY-LICENCE-AUDIT.md in draqen-docs).
+Resolved from package-lock.json (830 packages including transitive). Note: mermaid depends on elkjs, which is dual-licensed EPL-2.0 OR GPL-3.0-or-later (see DEPENDENCY-LICENCE-AUDIT.md in draqen-docs); this repo replaces it with an MIT stub (`vendor/elkjs-stub`, npm `overrides`) and sets mermaid `layout: dagre`, so no ELK code is installed or shipped.
 
 This file lists third-party components and their licences. Each component stays under its own licence; the Draqen Commercial Licence (see LICENSE) does not apply to them. Full licence texts are in each package's own LICENSE file (npm: `node_modules/<name>/`; Go: module cache). Copyright lines below were read from those files.
 
@@ -145,7 +145,7 @@ This file lists third-party components and their licences. Each component stays 
 | dayjs | 1.11.23 | MIT | Copyright (c) 2018-present, iamkun |
 | delaunator | 5.1.0 | ISC | Copyright (c) 2026, Mapbox |
 | dompurify | 3.4.18 | (MPL-2.0 OR Apache-2.0) | |
-| elkjs | 0.12.1 | EPL-2.0 OR GPL-3.0-or-later |  |
+| elkjs (stub) | 0.0.0-draqen-stub | MIT (local stub, replaces elkjs 0.12.1) | Own code, `vendor/elkjs-stub` |
 | es-toolkit | 1.53.2 | MIT | Copyright (c) 2024 Viva Republica, Inc. |
 | fast-equals | 5.4.5 | MIT | Copyright (c) 2025 Tony Quetano |
 | hachure-fill | 0.5.2 | MIT | Copyright (c) 2023 Preet Shihn |

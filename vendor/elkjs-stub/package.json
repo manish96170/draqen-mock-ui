@@ -1,0 +1,8 @@
+{
+  "name": "elkjs",
+  "version": "0.0.0-draqen-stub",
+  "description": "Draqen stub: replaces the copyleft elkjs (EPL-2.0 OR GPL-3.0) pulled in by mermaid. ELK layouts are not supported in the mock.",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/elk.bundled.js"
+}

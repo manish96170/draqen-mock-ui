@@ -8,7 +8,7 @@ function render(id, source, dark) {
   const run = async () => {
     const mermaid = await load();
     if (lastTheme !== dark) {
-      mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: dark ? 'dark' : 'default', themeVariables: dark ? { edgeLabelBackground: '#1b1d21', textColor: '#e6e7ea' } : {}, flowchart: { useMaxWidth: false }, sequence: { useMaxWidth: false }, er: { useMaxWidth: false } });
+      mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', layout: 'dagre', state: { layout: 'dagre' }, class: { layout: 'dagre' }, theme: dark ? 'dark' : 'default', themeVariables: dark ? { edgeLabelBackground: '#1b1d21', textColor: '#e6e7ea' } : {}, flowchart: { useMaxWidth: false }, sequence: { useMaxWidth: false }, er: { useMaxWidth: false } });
       lastTheme = dark;
     }
     return mermaid.render(id, source);
