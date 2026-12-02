@@ -6,6 +6,7 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 |---|---|---|---|
 | AccountStatusRow | AccountStatusRow | `AccountStatusRow/AccountStatusRow.stories.jsx` | One provider account of one person: "uses your own provider token" status with Connect / Reconnect / Disconnect. |
 | ActionChordMenu | ActionChordMenu | `ActionChordMenu/ActionChordMenu.stories.jsx` | Leader-chord action menu: small list of actions with the letter that triggers each (opened by Mod+Shift+Space in editors). |
+| ActionMenu | ActionMenu, filterItems | `ActionMenu/ActionMenu.stories.jsx` | Cascading action menu (kit): filter box, submenus, checkmarks, multi-select, number keys, aria-live announcements. Positioned at a point ({x,y}) or beside a rect ({rect}). |
 | AgentBadge | AGENTS, AgentBadge | `AgentBadge/AgentBadge.stories.jsx` | Known agents (F29 RULE-42); any other value renders as a generic agent. |
 | ArticleSuggestions | rankArticles, ArticleSuggestions | `ArticleSuggestions/ArticleSuggestions.stories.jsx` | Rank articles by shared words with the query (title x3, tags x2, body x1). |
 | ArtifactTile | ArtifactTile | `ArtifactTile/ArtifactTile.stories.jsx` | Link to one reviewable artifact. Opens in a new tab (`target=_blank rel=noopener`). `variant="button"` renders the primary "Open" button. |
@@ -147,4 +148,4 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | VirtualList | VirtualList | `VirtualList/VirtualList.stories.jsx` | Row role per container role. Use 'list' when rows hold interactive controls (listbox options must be presentational). |
 | WidgetGrid | WidgetGrid, compact | `WidgetGrid/WidgetGrid.stories.jsx` | 12-column widget grid. items: [{id,x,y,w,h,node}]. In edit mode widgets drag (handle) and resize (corner) with snap; |
 
-**142 components.**
+**143 components.**

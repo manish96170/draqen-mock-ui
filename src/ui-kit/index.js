@@ -5,6 +5,7 @@ export { cx } from './_core/cx.js';
 export { SafeHtml } from './_core/SafeHtml.jsx';
 export { AccountStatusRow } from './AccountStatusRow/index.jsx';
 export { ActionChordMenu } from './ActionChordMenu/index.jsx';
+export { ActionMenu, filterItems } from './ActionMenu/index.jsx';
 export { AGENTS, AgentBadge } from './AgentBadge/index.jsx';
 export { rankArticles, ArticleSuggestions } from './ArticleSuggestions/index.jsx';
 export { ArtifactTile } from './ArtifactTile/index.jsx';
