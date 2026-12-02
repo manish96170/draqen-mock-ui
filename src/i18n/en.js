@@ -5,7 +5,7 @@ import support from './en.support.js';
 export default {
   ...extra,
   ...support,
-  'nav.inbox': 'Inbox', 'nav.my_issues': 'My {term.issue.other|lower}', 'nav.teams': '{term.team.other}', 'nav.issues': '{term.issue.other}', 'nav.cycles': '{term.cycle.other}',
+  'nav.inbox': 'Inbox', 'nav.drafts': 'Drafts', 'nav.my_issues': 'My {term.issue.other|lower}', 'nav.teams': '{term.team.other}', 'nav.issues': '{term.issue.other}', 'nav.cycles': '{term.cycle.other}',
   'nav.projects': '{term.project.other}', 'nav.views': 'Views', 'nav.customers': '{term.customer.other}', 'nav.dashboards': 'Dashboards', 'nav.roadmap': 'Roadmap', 'nav.initiatives': 'Initiatives', 'nav.reviews': 'Reviews',
   'nav.settings': 'Settings', 'nav.favorites': 'Favorites', 'nav.workspace': '{term.workspace.one}', 'nav.personal': 'Personal', 'nav.help': 'Help',
   'nav.my_tickets': 'My tickets', 'nav.new_ticket': 'New ticket', 'nav.kb': 'Knowledge base', 'nav.customize': 'Customise sidebar', 'nav.reset': 'Reset to default',

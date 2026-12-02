@@ -6,7 +6,6 @@ import { Tabs, TabPanel } from '../../ui-kit/Tabs/index.jsx';
 import { Input } from '../../ui-kit/Input/index.jsx';
 import { Button } from '../../ui-kit/Button/index.jsx';
 import { Chip } from '../../ui-kit/Chip/index.jsx';
-import { Menu } from '../../ui-kit/Menu/index.jsx';
 import { IconButton } from '../../ui-kit/IconButton/index.jsx';
 import { CommentThread } from '../../ui-kit/CommentThread/index.jsx';
 import { IssueProperties } from '../../ui-kit/IssueProperties/index.jsx';
@@ -20,6 +19,9 @@ import { useIssueActions } from '../../store/useIssueActions.js';
 import { personaById } from '../../personas/index.js';
 import { useAction, useKeyScope } from '../../keymap/KeymapProvider.jsx';
 import { useNavigate } from '../../router/index.jsx';
+import { useIssueMenu } from '../../actions/IssueActionsProvider.jsx';
+import { useIssueKeys } from '../../actions/useIssueKeys.js';
+import { useIssueCommands } from '../../actions/useIssueCommands.js';
 import { useT } from '../../i18n/index.jsx';
 import { useComments } from './useComments.js';
 import { SubIssues } from './SubIssues.jsx';
@@ -38,20 +40,22 @@ export default function IssueDetailPage({ params }) {
   const refs = useRefs(issue?.teamId);
   const persona = personaById(useSelector((s) => s.settings.persona));
   const { comments, add } = useComments(id);
-  const { update, remove, gate } = useIssueActions();
+  const { update, gate } = useIssueActions();
   const prCount = usePrsForIssue(issue?.key).length;
   const [tab, setTab] = useState('activity');
   const [side, setSide] = useState(true);
   const [desc, setDesc] = useState(null);
   const names = useMemo(() => Object.fromEntries(refs.allMembers.map((m) => [m.id, m.name])), [refs.allMembers]);
   useKeyScope('issue');
+  const { openMenu } = useIssueMenu();
+  useIssueKeys({ getRow: () => id, surface: 'detail', extra: { afterDelete: () => nav('/my-issues') } });
+  useIssueCommands(id ? [id] : []);
   const click = (sel) => root.current?.querySelector(sel)?.click();
   useAction('issue.status', () => click('[aria-label^="Status:"]'));
   useAction('issue.priority', () => click('[aria-label^="Priority:"]'));
   useAction('issue.assign', () => click('[aria-label^="Assignee:"]'));
   useAction('issue.assignMe', () => update(id, { assigneeId: persona.memberId }));
   useAction('issue.toggleDetails', () => setSide((v) => !v));
-  useAction('issue.delete', () => remove(id).then((ok) => ok && nav('/my-issues')));
   if (!issue) return <EmptyState icon="warning" title={`${params.key} not found`} description="It may have been deleted." />;
   const team = refs.teams.find((x) => x.id === issue.teamId);
   const ro = !can('issue.update');
@@ -62,10 +66,7 @@ export default function IssueDetailPage({ params }) {
         title={<Input variant="title" aria-label="Title" defaultValue={issue.title} key={issue.id} readOnly={ro}
           onBlur={(e) => e.target.value.trim() && e.target.value !== issue.title && update(id, { title: e.target.value.trim() })} />}
         actions={<><IconButton icon="panel" label="Toggle details (Mod+I)" active={side} onClick={() => setSide(!side)} />
-          <Menu label="Issue actions" trigger={<IconButton icon="more" label="More actions" />} items={[
-            { id: 'me', label: 'Assign to me', icon: 'user', shortcut: 'I', disabled: ro, onSelect: () => update(id, { assigneeId: persona.memberId }) },
-            { id: 'copy', label: 'Copy link', icon: 'link', onSelect: () => navigator.clipboard?.writeText(location.href) },
-            { separator: true }, { id: 'del', label: 'Delete', icon: 'trash', danger: true, disabled: !can('issue.delete'), onSelect: () => remove(id).then((ok) => ok && nav('/my-issues')) }]} /></>}
+          <IconButton icon="more" label="Issue options" aria-haspopup="menu" onClick={(e) => openMenu({ ids: [id], surface: 'detail', anchor: { rect: e.currentTarget.getBoundingClientRect() } })} /></>}
         meta={<>{issue.resolution && <Chip tone="success" icon="check">Resolved</Chip>}<span>Created {issue.createdAt.slice(0, 10)}</span></>}
         tabs={<Tabs label="Issue sections" value={tab} onChange={setTab} tabs={[{ id: 'activity', label: t('issue.activity'), count: comments.length }, { id: 'subs', label: t('issue.subissues'), count: counts.subs },
           { id: 'prs', label: 'Pull requests', count: prCount || undefined }, { id: 'files', label: 'Attachments' }, { id: 'work', label: 'Worklog' }]} />}

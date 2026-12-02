@@ -16,6 +16,8 @@ import { Icon } from '../ui-kit/Icon/index.jsx';
 import { useToast } from '../ui-kit/Toast/index.jsx';
 import { sel } from '../store/index.js';
 import { createIssue, deleteIssue } from '../store/thunks.js';
+import { applyCreateRelation } from '../store/menuThunks.js';
+import { RelationChip } from './create/RelationChip.jsx';
 import { useT } from '../i18n/index.jsx';
 import { useNavigate } from '../router/index.jsx';
 import { TEMPLATES } from './create/config.js';
@@ -72,6 +74,7 @@ export function CreateIssueDialog({ open, onClose, defaultTeamKey, prefill, open
         projectId: form.projectId || (form.epicId && !form.asSubIssue ? setEpicPatch({ projectId: null }, byId.get(form.epicId) || {}).patch.projectId || null : null), ...(parentRow ? { parentId: parentRow.id } : {}), cycleId: form.cycleId || null, dueDate: form.dueDate || null, estimate: form.estimate ? Number(form.estimate) : null, customerId: form.customerId || null,
         acceptanceCriteria: form.acceptance, resolution: form.resolution || null, ...(form.statusId ? { statusId: form.statusId } : {}) };
       const row = await dispatch(createIssue(input));
+      if (prefill?.relation) await dispatch(applyCreateRelation(row, prefill.relation));
       for (const s of form.subs.filter((x) => x.title.trim())) await dispatch(createIssue({ title: s.title.trim(), teamId: form.teamId, typeId: 'ty-task', parentId: row.id }));
       toast.push({ title: `${row.key} ${t('toast.created').toLowerCase()}`, kind: 'success', undo: () => dispatch(deleteIssue(row.id, { undo: true })) });
       f.finish(keepOpen); setShowErrors(false);
@@ -89,6 +92,7 @@ export function CreateIssueDialog({ open, onClose, defaultTeamKey, prefill, open
       <div ref={body} className="dq-create__body" onKeyDown={onKey}>
         {f.draft && <Banner tone="info" title={t('create.draft')} action={<Stack gap="2"><Button size="sm" onClick={f.resume}>{t('create.resume')}</Button><Button size="sm" variant="ghost" onClick={f.discardDraft}>{t('create.discard')}</Button></Stack>}>{t('create.draft.desc')}</Banner>}
         {err && <Banner tone="danger">{err}</Banner>}
+        {prefill?.relation && <RelationChip relation={prefill.relation} />}
         <Stack gap="2" wrap>
           <Select aria-label={t('issue.team')} value={form.teamId} onChange={(v) => patch({ teamId: v })} options={teams.map((x) => ({ id: x.id, label: x.name }))} />
           <Select aria-label={t('create.type')} autoFocus value={form.typeId} onChange={(v) => patch({ typeId: v })} options={types.map((x) => ({ id: x.id, label: x.name }))} />

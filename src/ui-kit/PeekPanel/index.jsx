@@ -4,7 +4,7 @@ import './styles.css';
 import { useKitLabels } from '../_core/labels.jsx';
 
 /** Non-modal inline side panel (peek). Esc closes; focus stays with the list unless the user tabs in. */
-export function PeekPanel({ title, onClose, onOpenFull, children, width = 460, closeLabel, openLabel }) {
+export function PeekPanel({ title, onClose, onOpenFull, children, width = 460, closeLabel, openLabel, actions }) {
   const L = useKitLabels();
   closeLabel ??= L.close;
   openLabel ??= L.open_full;
@@ -17,6 +17,7 @@ export function PeekPanel({ title, onClose, onOpenFull, children, width = 460, c
     <aside className="dq-peek" style={{ width }} aria-label={title}>
       <header className="dq-peek__head">
         <span className="dq-peek__title">{title}</span>
+        {actions}
         {onOpenFull && <IconButton icon="expand" label={openLabel} size="sm" onClick={onOpenFull} />}
         <IconButton icon="x" label={closeLabel} size="sm" onClick={onClose} />
       </header>

@@ -20,6 +20,7 @@ export function buildSections({ teams, memberTeamIds, kind, initiatives = false 
     { id: 'personal', labelKey: 'nav.personal', items: [
       { id: 'inbox', labelKey: 'nav.inbox', icon: 'inbox', to: '/inbox', locked: true },
       { id: 'my', labelKey: 'nav.my_issues', icon: 'user', to: '/my-issues' },
+      { id: 'drafts', labelKey: 'nav.drafts', icon: 'paperclip', to: '/drafts', perm: 'issue.create' },
     ] },
     { id: 'teams', labelKey: 'nav.teams', items: mine.map((t) => ({
       id: `team-${t.key}`, label: t.name, icon: 'users', to: `/team/${t.key}/issues`, color: t.color,

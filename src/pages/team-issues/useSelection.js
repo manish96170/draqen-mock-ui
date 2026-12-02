@@ -17,5 +17,6 @@ export function useSelection(orderedIds) {
   }, [anchor, orderedIds]);
   const selectAll = useCallback(() => setIds(new Set(orderedIds)), [orderedIds]);
   const clear = useCallback(() => setIds(new Set()), []);
-  return useMemo(() => ({ ids, has: (id) => ids.has(id), toggle, selectAll, clear, size: ids.size }), [ids, toggle, selectAll, clear]);
+  const addMany = useCallback((list) => setIds((cur) => new Set([...cur, ...list])), []);
+  return useMemo(() => ({ ids, has: (id) => ids.has(id), toggle, selectAll, clear, addMany, size: ids.size }), [ids, toggle, selectAll, clear, addMany]);
 }

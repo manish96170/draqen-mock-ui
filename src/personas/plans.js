@@ -3,7 +3,7 @@ export const PLANS = ['Free', 'Pro', 'Plus', 'Enterprise'];
 const ADD = {
   Free: ['issues', 'boards'],
   Pro: ['cycles', 'roadmap', 'dashboards', 'webhooks', 'knowledge_base', 'collab_editing', 'reviews'],
-  Plus: ['kb_public_site', 'kb_translations', 'customers', 'sla', 'automation', 'custom_workflows', 'import', 'reviews_full'],
+  Plus: ['kb_public_site', 'kb_translations', 'customers', 'sla', 'automation', 'custom_workflows', 'import', 'reviews_full', 'view_insights'],
   Enterprise: ['sso', 'audit', 'retention', 'blueprints', 'instance_console'],
 };
 export const featuresOf = (plan) => PLANS.slice(0, PLANS.indexOf(plan) + 1).flatMap((p) => ADD[p]);

@@ -52,6 +52,8 @@ export default function DevPanel({ onClose }) {
       <Switch checked={structure.s.settings.initiativesEnabled} onChange={(v) => structure.setting({ initiativesEnabled: v })} label="Workspace: initiatives (planning.initiatives_enabled)" />
       <Switch checked={host.helpLinks} onChange={(v) => setHost({ ...host, helpLinks: v })} label="Host: help links (docs, contact, status)" />
       <Switch checked={host.downloadApp} onChange={(v) => setHost({ ...host, downloadApp: v })} label="Host: download app link" />
+      <Switch checked={host.issueInsights !== false} onChange={(v) => setHost({ ...host, issueInsights: v })} label="Flag: view insights panel (features.issueInsights)" />
+      <Switch checked={!!host.desktopLinkTemplate} onChange={(v) => setHost({ ...host, desktopLinkTemplate: v ? 'draqen-desktop://issue/{key}' : '' })} label="Host: desktop app deep link (Open in)" />
       <Switch checked={host.workspaces > 1} onChange={(v) => setHost({ ...host, workspaces: v ? 3 : 1 })} label="Host: several workspaces" />
       <Suspense fallback={null}><RealtimeDev /></Suspense>
       <Button size="sm" onClick={() => dispatch(simulateRemoteEdit())}>Remote edit of a queued issue</Button>

@@ -4,9 +4,9 @@ import './styles.css';
 
 /**
  * Tablist with roving tabindex. Pair with <TabPanel>.
- * @param {{tabs:{id:string,label:string,count?:number}[], value:string, onChange:(id:string)=>void, label?:string}} props
+ * @param {{tabs:{id:string,label:string,count?:number,icon?:any}[], value:string, onChange:(id:string)=>void, label?:string, wrapTab?:(tab:any, node:any)=>any}} props
  */
-export function Tabs({ tabs, value, onChange, label }) {
+export function Tabs({ tabs, value, onChange, label, wrapTab }) {
   const base = useId();
   const move = (e, i) => {
     const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
@@ -18,12 +18,15 @@ export function Tabs({ tabs, value, onChange, label }) {
   };
   return (
     <div role="tablist" aria-label={label} className="dq-tabs">
-      {tabs.map((t, i) => (
-        <button key={t.id} role="tab" id={`${base}-${t.id}`} aria-selected={t.id === value}
-          tabIndex={t.id === value ? 0 : -1} className={cx('dq-tab', t.id === value && 'is-on')} onClick={() => onChange(t.id)} onKeyDown={(e) => move(e, i)}>
-          {t.label}{t.count != null && <span className="dq-tab__count">{t.count}</span>}
-        </button>
-      ))}
+      {tabs.map((t, i) => {
+        const node = (
+          <button key={t.id} role="tab" id={`${base}-${t.id}`} aria-selected={t.id === value}
+            tabIndex={t.id === value ? 0 : -1} className={cx('dq-tab', t.id === value && 'is-on')} onClick={() => onChange(t.id)} onKeyDown={(e) => move(e, i)}>
+            {t.icon}{t.label}{t.count != null && <span className="dq-tab__count">{t.count}</span>}
+          </button>
+        );
+        return wrapTab ? wrapTab(t, node) : node;
+      })}
     </div>
   );
 }

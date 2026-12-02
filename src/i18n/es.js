@@ -1,5 +1,5 @@
 export default {
-  'nav.inbox': 'Bandeja de entrada', 'nav.my_issues': 'Mis {term.issue.other|lower}', 'nav.views': 'Vistas', 'nav.dashboards': 'Paneles', 'nav.roadmap': 'Hoja de ruta', 'nav.reviews': 'Revisiones',
+  'nav.inbox': 'Bandeja de entrada', 'nav.drafts': 'Borradores', 'nav.my_issues': 'Mis {term.issue.other|lower}', 'nav.views': 'Vistas', 'nav.dashboards': 'Paneles', 'nav.roadmap': 'Hoja de ruta', 'nav.reviews': 'Revisiones',
   'nav.settings': 'Ajustes', 'nav.favorites': 'Favoritos', 'nav.personal': 'Personal', 'nav.help': 'Atajos', 'nav.my_tickets': 'Mis tickets', 'nav.new_ticket': 'Nuevo ticket',
   'nav.kb': 'Base de conocimiento', 'nav.customize': 'Personalizar barra lateral', 'nav.reset': 'Restablecer',
   'create.new_issue': 'Crear {term.issue.one|lower}', 'create.title.placeholder': 'Título', 'create.submit': 'Crear {term.issue.one|lower}',

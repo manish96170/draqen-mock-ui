@@ -4,11 +4,14 @@ import { Chip } from '../Chip/index.jsx';
 import { cx } from '../_core/cx.js';
 import './styles.css';
 
+/** Which cells a row shows (display properties, spec issue-list-surfaces 3.1 and 5). */
+const DEFAULT_SHOW = { labels: true, project: true, cycle: true, due: true, assignee: true, updated: true, created: false };
+
 /**
  * One fixed-height issue row. Pickers arrive as slots so the row stays store-free.
  * @param {{swipe?:{start?:{label:string,onAction:(id:string)=>void},end?:{label:string,onAction:(id:string)=>void}}, issue:{id:string,key:string,title:string,dueDate?:string,labels?:{id:string,name:string,color:string}[],subDone?:number,subCount?:number}, selected?:boolean, active?:boolean, onSelect?:(id:string,v:boolean,e:any)=>void, onOpen?:(id:string)=>void, priority:any, status:any, assignee:any, updated?:string}} props
  */
-export const IssueRow = memo(function IssueRow({ issue, selected, active, onSelect, onOpen, priority, status, assignee, updated, selectLabel = 'Select', swipe, ...rest }) {
+export const IssueRow = memo(function IssueRow({ issue, selected, active, onSelect, onOpen, priority, status, assignee, updated, selectLabel = 'Select', swipe, project, cycle, created, onChip, show = DEFAULT_SHOW, more, ...rest }) {
   const start = useRef(null);
   const [dx, setDx] = useState(0);
   const touch = swipe ? {
@@ -27,21 +30,26 @@ export const IssueRow = memo(function IssueRow({ issue, selected, active, onSele
       <span className="dq-irow__cell">{status}</span>
       <button type="button" tabIndex={-1} className="dq-irow__title" onClick={() => onOpen?.(issue.id)}>{issue.title}</button>
       {issue.subCount > 0 && <span className="dq-irow__sub dq-tabular" title="Sub-issues">{issue.subDone}/{issue.subCount}</span>}
-      <span className="dq-irow__labels">{(issue.labels || []).slice(0, 2).map((l) => <Chip key={l.id} dot={l.color}>{l.name}</Chip>)}</span>
-      <span className="dq-irow__due dq-tabular">{issue.dueDate ? issue.dueDate.slice(5) : ''}</span>
-      <span className="dq-irow__cell">{assignee}</span>
-      <span className="dq-irow__upd dq-tabular">{updated}</span>
+      {show.labels && <span className="dq-irow__labels">{(issue.labels || []).slice(0, 2).map((l) => <Chip key={l.id} dot={l.color}>{l.name}</Chip>)}</span>}
+      {show.project && project && <button type="button" tabIndex={-1} className="dq-irow__chip" title={project} aria-label={`Project: ${project}`} onClick={() => onChip?.('project', issue.id)}>{project.length > 12 ? `${project.slice(0, 11)}...` : project}</button>}
+      {show.cycle && cycle && <button type="button" tabIndex={-1} className="dq-irow__chip dq-irow__chip--cycle" title={`Cycle ${cycle}`} aria-label={`Cycle: ${cycle}`} onClick={() => onChip?.('cycle', issue.id)}>{cycle}</button>}
+      {show.due && <span className="dq-irow__due dq-tabular">{issue.dueDate ? issue.dueDate.slice(5) : ''}</span>}
+      {show.created && <span className="dq-irow__upd dq-tabular" title={issue.createdAt?.slice(0, 10)}>{created}</span>}
+      {show.assignee && <span className="dq-irow__cell">{assignee}</span>}
+      {show.updated && <span className="dq-irow__upd dq-tabular">{updated}</span>}
+      {more && <span className="dq-irow__more">{more}</span>}
     </div>
   );
 });
 
 /** Group header row (same height as an issue row). */
-export function GroupHeaderRow({ icon, title, count, collapsed, onToggle }) {
+export function GroupHeaderRow({ icon, title, count, collapsed, onToggle, actions, onContextMenu }) {
   return (
-    <div className="dq-irow dq-irow--group" role="presentation">
+    <div className="dq-irow dq-irow--group" role="presentation" onContextMenu={onContextMenu}>
       <button type="button" tabIndex={-1} className="dq-irow__gbtn" aria-expanded={!collapsed} onClick={onToggle}>
         <span className="dq-irow__chev" data-collapsed={collapsed}>▾</span>{icon}<b>{title}</b><span className="dq-irow__gcount">{count}</span>
       </button>
+      {actions && <span className="dq-irow__gactions">{actions}</span>}
     </div>
   );
 }

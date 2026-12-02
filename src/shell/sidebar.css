@@ -21,3 +21,10 @@
 .dq-sb__wsname { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .dq-sb__userbtn { color:var(--dq-text-secondary); }
 .dq-sb__wslist { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--dq-space-2); }
+
+.dq-sb__unread { margin-inline-start:auto; width:8px; height:8px; border-radius:50%; background:var(--dq-accent-solid); }
+.dq-sb__more { margin-inline-start:auto; opacity:0; } .dq-sb__row:hover .dq-sb__more, .dq-sb__more:focus-within { opacity:1; }
+.dq-sb__fold { display:flex; align-items:center; gap:var(--dq-gap); width:100%; border:0; background:none; color:inherit; font:inherit; padding:0 var(--dq-pad-x); height:var(--dq-row-h-sm); cursor:pointer; text-align:start; }
+.dq-sb__fold[aria-expanded="false"] .dq-sb__chev { transform:rotate(-90deg); }
+.dq-sb__fav.is-over { background:var(--dq-bg-hover); }
+.dq-sb__newfold { display:flex; gap:var(--dq-space-2); padding:0 var(--dq-pad-x); }

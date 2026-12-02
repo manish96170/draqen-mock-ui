@@ -17,3 +17,4 @@
 .dq-am__box.is-on { background:var(--dq-accent, currentColor); color:var(--dq-accent-contrast, #fff); }
 .dq-am__dot { width:10px; height:10px; border-radius:50%; flex:none; }
 @media (prefers-reduced-motion: reduce) { .dq-am { animation:none; } }
+.dq-am__pill { align-self:flex-start; margin:var(--dq-space-2) var(--dq-pad-x); padding:0 var(--dq-space-4); border-radius:var(--dq-radius-full, 999px); background:var(--dq-bg-sunken); font-size:var(--dq-f12); }

@@ -6,3 +6,4 @@
 .dq-cmd__group { width:84px; font-size:var(--dq-f11); color:var(--dq-text-tertiary); text-transform:uppercase; flex:none; overflow:hidden; text-overflow:ellipsis; }
 .dq-cmd__label { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .dq-cmd__hint { color:var(--dq-text-secondary); font-size:var(--dq-f12); }
 .dq-cmd__empty { color:var(--dq-text-secondary); justify-content:center; }
+.dq-cmd__pill { margin:var(--dq-space-3) var(--dq-space-4) 0; padding:0 var(--dq-space-4); width:fit-content; border-radius:999px; background:var(--dq-bg-selected); font-size:var(--dq-f12); }

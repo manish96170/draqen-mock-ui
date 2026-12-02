@@ -20,7 +20,7 @@ describe('navModel', () => {
   });
   it('sets a sibling order (drag result)', () => {
     const order = setSiblingOrder(secs, [], ['my', 'inbox']);
-    expect(applyLayout(secs, { order })[0].items.map((i) => i.id)).toEqual(['my', 'inbox']);
+    expect(applyLayout(secs, { order })[0].items.map((i) => i.id)).toEqual(['my', 'inbox', 'drafts']);
   });
   it('customer shell has no team items', () => expect(buildSections({ teams, memberTeamIds: [], kind: 'customer' })[0].items.length).toBe(3));
 });

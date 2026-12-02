@@ -17,7 +17,7 @@ export const PROPERTY_ACTIONS = [
   mk('issue.priority', 'Priority', 'bolt', 'Change priority to...', PAGE, prioritySpec, editable),
   mk('issue.assign', 'Assignee', 'user', 'Assign to...', PAGE, assigneeSpec, editable),
   { id: 'issue.assignMe', label: 'Assign to me', icon: 'user', cmd: 'Assign to me', group: 'A', surfaces: ['command', 'bulk'], bulk: 'same', can: editable,
-    item: (c, h) => ({ id: 'issue.assignMe', label: 'Assign to me', icon: 'user', shortcut: hintFor('issue.assignMe'), announce: 'Assigned to you', onSelect: () => h.set({ assigneeId: c.persona.memberId }) }) },
+    item: (c, h) => ({ id: 'issue.assignMe', label: 'Assign to me', icon: 'user', shortcut: hintFor('issue.assignMe'), announce: 'Assigned to you', onSelect: () => h.run('issue.assignMe') }) },
   mk('issue.dueDate', 'Due date', 'calendar', 'Set due date...', ALL, (c, h) => dateSpec(c, h, 'dueDate'), editable),
   mk('issue.labels', 'Labels', 'tag', 'Change or add labels...', PAGE, labelsSpec, editable, { bulk: 'tri' }),
   mk('issue.project', 'Project', 'folder', 'Add to project...', PAGE, projectSpec, (c) => editable(c) && (c.data.projects.some((p) => c.teamIds.every((t) => (p.teamIds || []).includes(t))) || common(c.issues, (i) => i.projectId) != null)),

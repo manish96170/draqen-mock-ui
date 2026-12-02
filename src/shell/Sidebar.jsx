@@ -1,6 +1,6 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { settingsActions, sel } from '../store/index.js';
+import { settingsActions, sel, entities } from '../store/index.js';
 import { useInitiativesEnabled } from '../store/structure.js';
 import { useRouter } from '../router/index.jsx';
 import { useT } from '../i18n/index.jsx';
@@ -14,6 +14,9 @@ import { SidebarItem } from './SidebarItem.jsx';
 import { SidebarTree } from './SidebarTree.jsx';
 import { useNavigate, Link } from '../router/index.jsx';
 import { Icon } from '../ui-kit/Icon/index.jsx';
+import { FavoritesSection } from './FavoritesSection.jsx';
+import { itemMenu } from './sidebarMenus.js';
+import { personalActions } from '../store/index.js';
 import { WorkspaceMenu } from './WorkspaceMenu.jsx';
 import { UserMenu } from './UserMenu.jsx';
 import './sidebar.css';
@@ -31,6 +34,10 @@ export function Sidebar({ onCreate, forceRail }) {
   const [editing, setEditing] = useState(false);
   const [reviewBadge, setReviewBadge] = useState(0);
   const [prefs] = usePrefs();
+  const drafts = useSelector((s) => s.personal.drafts.length);
+  const inboxBadge = useSelector((s) => s.personal.inboxBadge);
+  const allNotifs = useSelector(sel.notifications.selectAll);
+  const unread = allNotifs.filter((n) => !n.read).length;
   const initiatives = useInitiativesEnabled();
   const layout = settings.sidebar;
   const persona = personaById(settings.persona);
@@ -42,7 +49,7 @@ export function Sidebar({ onCreate, forceRail }) {
   const set = (p) => dispatch(settingsActions.setSidebar(p));
   const rail = layout.rail || forceRail;
   const toggle = (list, id) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
-  const itemProps = (i) => ({ badge: i.id === 'reviews' ? reviewBadge : 0, locked: i.feature && !entitled(i.feature), onHide: (id) => set({ hidden: toggle(layout.hidden, id) }), onPin: (id) => set({ pinned: toggle(layout.pinned, id) }) });
+  const itemProps = (i) => ({ badge: i.id === 'reviews' ? reviewBadge : i.id === 'inbox' ? unread : i.id === 'drafts' ? drafts : 0, badgeKind: i.id === 'inbox' ? inboxBadge : 'count', menu: customer ? undefined : itemMenu(i, { badge: inboxBadge, set: (b) => dispatch(personalActions.setBadge(b)), markAllRead: () => dispatch(entities.notifications.slice.actions.upsertMany(allNotifs.filter((n) => !n.read).map((n) => ({ ...n, read: true })))), hide: () => set({ hidden: toggle(layout.hidden, i.id) }), customize: () => setEditing(true), copy: () => navigator.clipboard?.writeText(`${location.origin}${location.pathname}#${i.to}`) }), locked: i.feature && !entitled(i.feature), onHide: (id) => set({ hidden: toggle(layout.hidden, id) }), onPin: (id) => set({ pinned: toggle(layout.pinned, id) }) });
   const active = (i) => path === i.to || path.startsWith(`${i.to}/`);
   const customer = persona.kind !== 'staff';
   const nav = useNavigate();
@@ -58,7 +65,8 @@ export function Sidebar({ onCreate, forceRail }) {
         ? <Button variant="primary" icon="plus" block={!rail} onClick={() => nav('/portal/new')} aria-label={t('nav.new_ticket')}>{rail ? '' : t('nav.new_ticket')}</Button>
         : can('issue.create') && <Button variant="primary" icon="plus" block={!rail} kbd={rail ? undefined : 'C'} onClick={onCreate} aria-label={t('create.new_issue')}>{rail ? '' : t('create.new_issue')}</Button>}
       <div className="dq-sb__scroll">
-        {pins.length > 0 && !rail && <div className="dq-sb__sec"><h2 className="dq-sb__h">{t('nav.favorites')}</h2>{pins.map((i) => <SidebarItem key={i.id} item={i} label={label(i)} active={path === i.to} />)}</div>}
+        {!rail && !customer && <FavoritesSection heading={t('nav.favorites')}>{pins.map((i) => <SidebarItem key={i.id} item={i} label={label(i)} active={path === i.to} />)}</FavoritesSection>}
+        {!rail && customer && pins.length > 0 && <div className="dq-sb__sec"><h2 className="dq-sb__h">{t('nav.favorites')}</h2>{pins.map((i) => <SidebarItem key={i.id} item={i} label={label(i)} active={path === i.to} />)}</div>}
         {view.map((s) => (
           <div key={s.id} className="dq-sb__sec">
             {s.labelKey && !rail && <h2 className="dq-sb__h">{t(s.labelKey)}</h2>}

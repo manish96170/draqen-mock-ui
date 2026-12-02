@@ -32,6 +32,7 @@
 @import './DiffToolbar/styles.css';
 @import './DiffView/styles.css';
 @import './DiffViewer/styles.css';
+@import './DisplayOptions/styles.css';
 @import './DocTree/styles.css';
 @import './DraftPublishBar/styles.css';
 @import './Drawer/styles.css';
@@ -46,6 +47,7 @@
 @import './Icon/styles.css';
 @import './IconButton/styles.css';
 @import './Input/styles.css';
+@import './InsightsChart/styles.css';
 @import './IntegrationCard/styles.css';
 @import './IssueCard/styles.css';
 @import './IssueRow/styles.css';

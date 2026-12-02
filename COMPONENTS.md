@@ -39,6 +39,7 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | DiffToolbar | DiffToolbar | `DiffToolbar/DiffToolbar.stories.jsx` | Files-tab toolbar (F29 9.1): unified / split (`Mod+B`), structural highlighting, hide test / generated / reviewed, commit filter and the `+A -D [ |
 | DiffView | diffLines, DiffView | `DiffView/DiffView.stories.jsx` | Line diff of two strings (LCS). Used for workflow/blueprint publish review. |
 | DiffViewer | DiffViewer | `DiffViewer/DiffViewer.stories.jsx` | Code diff for one file (extends the string-level `DiffView`): file header, hunks, unified/split, thread slots after the commented line, |
+| DisplayOptions | GROUPINGS, ORDERINGS, COMPLETED, NESTED, PILLS, DisplayOptions | `DisplayOptions/DisplayOptions.stories.jsx` | Display options (spec issue-list-surfaces 5): grouping and its order, ordering, completed issues, triage, nested sub-issues, empty groups and the display property pills. |
 | DocTree | DocTree | `DocTree/DocTree.stories.jsx` | Grouped, searchable list of documents (hash links, no router dependency). |
 | DraftPublishBar | DraftPublishBar | `DraftPublishBar/DraftPublishBar.stories.jsx` | Sticky draft/publish bar for admin config (workflows, blueprints, rules). |
 | Drawer | Drawer | `Drawer/Drawer.stories.jsx` | Modal side sheet (end edge) or bottom sheet (`placement="bottom"`, used for filters on phones). |
@@ -57,11 +58,12 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | Icon | Icon, ICON_NAMES | `Icon/Icon.stories.jsx` |  |
 | IconButton | IconButton | `IconButton/IconButton.stories.jsx` | Icon-only button; `label` is mandatory (accessible name). |
 | Input | Input | `Input/Input.stories.jsx` |  |
+| InsightsChart | InsightsChart | `InsightsChart/InsightsChart.stories.jsx` | Stacked bar chart with its data table (the table is the accessible equivalent, spec issue-list-surfaces 6). `data` = {buckets:[{key,label,value,by:{seg:value}}], segments:[{key,label}]}. |
 | IntegrationCard | IntegrationCard | `IntegrationCard/IntegrationCard.stories.jsx` | Integration overview card: status (icon + text), scope, last event, plan badge, actions. |
 | IssueCard | IssueCard | `IssueCard/IssueCard.stories.jsx` | Board card (fixed min height, draggable). |
 | IssueFields | StatusPicker, PriorityPicker, AssigneePicker, LabelPicker | `IssueFields/IssueFields.stories.jsx` | Domain pickers composed from Picker; store-free (options passed in). `bare` = compact trigger for rows. |
 | IssueProperties | IssueProperties | `IssueProperties/IssueProperties.stories.jsx` | Details sidebar rows for one issue; store-free (data in, patch out). `terms` renames row labels. |
-| IssueRow | IssueRow, GroupHeaderRow | `IssueRow/IssueRow.stories.jsx` | One fixed-height issue row. Pickers arrive as slots so the row stays store-free. |
+| IssueRow | IssueRow, GroupHeaderRow | `IssueRow/IssueRow.stories.jsx` | Which cells a row shows (display properties, spec issue-list-surfaces 3.1 and 5). |
 | Kbd | Kbd | `Kbd/Kbd.stories.jsx` | Keyboard hint. Accepts "Mod+K" or "G I"; Mod renders as ⌘ on macOS, Ctrl elsewhere. |
 | LargeDoc | LargeDoc, isLargeDoc | `LargeDoc/LargeDoc.stories.jsx` | Very large markdown: sticky table of contents plus lazily rendered sections (a section is rendered when it nears the viewport or is picked in the table of contents). |
 | MarkdownDoc | MarkdownDoc | `MarkdownDoc/MarkdownDoc.stories.jsx` | Renders markdown (headings, tables, lists, code, links) through the shared Prose styles; ```mermaid blocks become interactive diagrams. |
@@ -148,4 +150,4 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | VirtualList | VirtualList | `VirtualList/VirtualList.stories.jsx` | Row role per container role. Use 'list' when rows hold interactive controls (listbox options must be presentational). |
 | WidgetGrid | WidgetGrid, compact | `WidgetGrid/WidgetGrid.stories.jsx` | 12-column widget grid. items: [{id,x,y,w,h,node}]. In edit mode widgets drag (handle) and resize (corner) with snap; |
 
-**143 components.**
+**145 components.**

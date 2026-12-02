@@ -13,6 +13,7 @@ export const SEED = {
   folderOpen: { 'fold-1': true },
   subscriptions: { 'iss-1': true, 'iss-3': true },
   reminders: {},
+  subscribers: {},
   drafts: [
     { id: 'dr-1', title: 'Retry policy for webhook delivery', teamKey: 'ENG', updatedAt: '2026-12-01T16:20:00.000Z' },
     { id: 'dr-2', title: '', teamKey: 'DSN', updatedAt: '2026-11-30T09:05:00.000Z' },
@@ -48,6 +49,7 @@ export const personalSlice = createSlice({
     moveFavorite: (s, { payload: { id, folderId } }) => { const f = s.favorites.find((x) => x.id === id); if (f && (!folderId || s.folders.some((x) => x.id === folderId))) f.folderId = folderId || null; },
     toggleFolderOpen: (s, { payload }) => { s.folderOpen[payload] = !s.folderOpen[payload]; },
     setSubscribed: (s, { payload: { ids, on } }) => { ids.forEach((id) => { if (on) s.subscriptions[id] = true; else delete s.subscriptions[id]; }); },
+    setSubscribers: (s, { payload: { id, members } }) => { s.subscribers[id] = members; },
     setReminder: (s, { payload: { ids, at } }) => { ids.forEach((id) => { if (at) s.reminders[id] = { at }; else delete s.reminders[id]; }); },
     addDraft: (s, { payload }) => { s.drafts.unshift({ id: uid('dr', s.drafts), ...payload }); },
     removeDraft: (s, { payload }) => { s.drafts = s.drafts.filter((d) => d.id !== payload); },
@@ -56,6 +58,7 @@ export const personalSlice = createSlice({
     setBadge: (s, { payload }) => { s.inboxBadge = payload; },
     hideGroup: (s, { payload: { key, on } }) => { if (on) s.hiddenGroups[key] = true; else delete s.hiddenGroups[key]; },
     clearHiddenGroups: (s) => { s.hiddenGroups = {}; },
+    hideColumn: (s, { payload: { team, id, on } }) => { const t = s.hiddenColumns[team] || (s.hiddenColumns[team] = {}); if (on) t[id] = true; else delete t[id]; },
     setWip: (s, { payload: { id, n } }) => { if (n > 0) s.wip[id] = n; else delete s.wip[id]; },
     setDisplay: (s, { payload }) => { s.display = { ...s.display, ...payload }; },
     setInsights: (s, { payload }) => { s.insights = { ...s.insights, ...payload }; },

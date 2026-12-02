@@ -10,6 +10,7 @@ const M = ['MatrixEditorPage', 'MatrixTable', 'DraftPublishBar'];
 
 export const INVENTORY = [
   ['inbox', '/inbox', 'Inbox', 'Work', 'ui/inbox.md', ['ListPage', 'VirtualList', 'PeekPanel']],
+  ['drafts', '/drafts', 'Drafts', 'Work', 'ui/issue-list-surfaces.md', ['ListPage', 'SimpleTable', 'EmptyState']],
   ['my-issues', '/my-issues', 'My issues', 'Work', 'ui/views-search-home.md', L],
   ['team-issues', '/team/:team/issues', 'Team issues', 'Work', 'ui/issue-list.md', ['ListPage', 'VirtualList', 'Board', 'IssueRow', 'FilterBuilder', 'PeekPanel', 'Picker'], { reference: true }],
   ['issue-detail', '/issue/:key', 'Issue detail', 'Work', 'ui/issue-detail.md', ['DetailPage', 'RichTextEditor', 'Tabs', 'PropertyRow', 'Dialog'], { reference: true }],

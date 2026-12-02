@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { FloatingPortal, useFloating, autoUpdate, offset, flip, shift, size } from '@floating-ui/react';
 import { useLayerRoot } from '../_core/layers.jsx';
 import { isCommitEnter } from '../_core/ime.js';
@@ -17,6 +17,7 @@ export function Panel({ spec, depth = 0, reference, label, onClose, onBack, onAn
   const [q, setQ] = useState('');
   const [active, setActive] = useState(0);
   const [openId, setOpenId] = useState(null);
+  useEffect(() => { if (spec.open) setOpenId(spec.open); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const input = useRef(null);
   const els = useRef({});
   const { items: src, placeholder, hint, numberKeys } = spec;
@@ -26,9 +27,10 @@ export function Panel({ spec, depth = 0, reference, label, onClose, onBack, onAn
   const at = Math.min(active, Math.max(0, sel.length - 1));
   const cur = sel[at];
   const showFilter = spec.filter === 'always' || dynamic || (src.length > 8 && spec.filter !== false);
-  const { refs, floatingStyles } = useFloating({ placement: position, elements: { reference }, whileElementsMounted: autoUpdate,
+  const { refs, floatingStyles } = useFloating({ placement: position, whileElementsMounted: autoUpdate,
     middleware: [offset(depth ? 2 : 4), flip({ padding: 8, fallbackPlacements: depth ? ['left-start', 'right-end', 'left-end'] : undefined }), shift({ padding: 8 }),
       size({ padding: 8, apply({ availableHeight, elements }) { elements.floating.style.maxHeight = `${Math.max(180, availableHeight)}px`; } })] });
+  useLayoutEffect(() => { if (reference instanceof Element) refs.setReference(reference); else refs.setPositionReference(reference); }, [reference, refs]);
   useEffect(() => { input.current?.focus({ preventScroll: true }); }, []);
   useEffect(() => { els.current[cur?.id]?.scrollIntoView?.({ block: 'nearest' }); }, [cur?.id]);
 
@@ -61,6 +63,7 @@ export function Panel({ spec, depth = 0, reference, label, onClose, onBack, onAn
         <input ref={input} type="search" className={showFilter ? 'dq-am__in' : 'dq-vh'} placeholder={placeholder} aria-label={placeholder || label} value={q} autoComplete="off" spellCheck="false"
           aria-controls={`${uid}-m`} aria-activedescendant={cur ? `${uid}-${cur.id}` : undefined} aria-describedby={hint ? `${uid}-h` : undefined}
           onChange={(e) => { setQ(e.target.value); setActive(0); setOpenId(null); }} />
+        {spec.pill && <div className="dq-am__pill">{spec.pill}</div>}
         {hint && showFilter && <div id={`${uid}-h`} className="dq-am__hint">{hint}</div>}
         <div id={`${uid}-m`} role="menu" aria-label={label} className="dq-am__list">
           {rows.map((r, i) => (

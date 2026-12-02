@@ -5,3 +5,5 @@
 .dq-icard__foot { justify-content:flex-start; } .dq-icard__key { font-size:var(--dq-f12); color:var(--dq-text-secondary); }
 .dq-icard__title { line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 .dq-icard__lbl { display:inline-flex; align-items:center; gap:var(--dq-space-2); font-size:var(--dq-f11); color:var(--dq-text-secondary); } .dq-icard__lbl i { width:6px; height:6px; border-radius:50%; }
+
+.dq-icard__more { margin-inline-start:auto; opacity:0; } .dq-icard:hover .dq-icard__more, .dq-icard:focus-within .dq-icard__more { opacity:1; }

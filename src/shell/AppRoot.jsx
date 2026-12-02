@@ -11,6 +11,7 @@ import { brandingVars } from '../tokens/branding.js';
 import { makeCapabilities } from '../personas/index.js';
 import { KeymapProvider } from '../keymap/KeymapProvider.jsx';
 import { CommandProvider } from './commands.jsx';
+import { IssueActionsProvider } from '../actions/IssueActionsProvider.jsx';
 import { Shell } from './Shell.jsx';
 import { PREF_DEFAULTS } from '../store/usePrefs.js';
 import '../tokens/tokens.css';
@@ -44,7 +45,7 @@ function Inner() {
       <UiKitRoot theme={theme} density={s.density} contrast={s.contrast} vars={brandingVars(s.accent)} capabilities={caps} labels={labels}
         className={`${s.mode === 'fullscreen' ? 'is-fullscreen' : ''} ${prefClasses({ ...PREF_DEFAULTS, ...s.prefs })}`} dir={s.lang === 'ar' ? 'rtl' : 'ltr'}>
         <ToastProvider undoLabel={translate('toast.undo', {}, s.lang)}>
-          <KeymapProvider onHint={setHint}><CommandProvider><Shell hint={hint} /></CommandProvider></KeymapProvider>
+          <KeymapProvider onHint={setHint}><CommandProvider><IssueActionsProvider><Shell hint={hint} /></IssueActionsProvider></CommandProvider></KeymapProvider>
         </ToastProvider>
       </UiKitRoot>
     </I18nProvider>

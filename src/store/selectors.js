@@ -3,7 +3,8 @@ import { entities } from './entitySlices.js';
 
 export const sel = Object.fromEntries(Object.entries(entities).map(([k, v]) => [k, v.selectors]));
 
-export const selectLookups = createSelector([sel.statuses.selectAll, sel.members.selectAll, sel.projects.selectAll, sel.issueTypes.selectAll], (st, mem, pr, ty) => ({
+export const selectLookups = createSelector([sel.statuses.selectAll, sel.members.selectAll, sel.projects.selectAll, sel.issueTypes.selectAll, sel.cycles.selectAll], (st, mem, pr, ty, cy) => ({
+  cycles: Object.fromEntries(cy.map((c) => [c.id, c.name])),
   statuses: Object.fromEntries(st.map((s) => [s.id, { name: s.name, order: s.order + (['triage', 'started', 'unstarted', 'backlog', 'completed', 'canceled'].indexOf(s.category) * 10), category: s.category }])),
   members: Object.fromEntries(mem.map((m) => [m.id, m.name])),
   projects: Object.fromEntries(pr.map((p) => [p.id, p.name])),
@@ -17,4 +18,4 @@ export const selectStatusesForTeam = (teamId) => createSelector([sel.teams.selec
 });
 
 /** key ("ENG-12") -> issue id map, rebuilt when the issue set changes. */
-export const selectIssueKeyMap = createSelector([sel.issues.selectAll], (all) => new Map(all.map((i) => [i.key, i.id])));
+export const selectIssueKeyMap = createSelector([sel.issues.selectAll], (all) => new Map([...all.flatMap((i) => (i.oldKeys || []).map((k) => [k, i.id])), ...all.map((i) => [i.key, i.id])]));

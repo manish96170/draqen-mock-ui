@@ -1,78 +1,88 @@
-import { useMemo, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useEffect, useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { ListPage } from '../../templates/index.js';
 import { Button } from '../../ui-kit/Button/index.jsx';
 import { Chip } from '../../ui-kit/Chip/index.jsx';
 import { GatePromptDialog } from '../../ui-kit/GatePromptDialog/index.jsx';
 import { EmptyState } from '../../ui-kit/EmptyState/index.jsx';
-import { sel } from '../../store/selectors.js';
+import { useCapabilities } from '../../ui-kit/_core/layers.jsx';
 import { useRefs } from '../../store/useRefs.js';
-import { useIssueQuery } from '../../store/useIssueQuery.js';
 import { useIssueActions } from '../../store/useIssueActions.js';
-import { personaById } from '../../personas/index.js';
+import { personalActions, uiActions } from '../../store/index.js';
 import { useAction, useKeyScope } from '../../keymap/KeymapProvider.jsx';
+import { useIssueMenu } from '../../actions/IssueActionsProvider.jsx';
+import { useIssueCommands } from '../../actions/useIssueCommands.js';
 import { useCommands } from '../../shell/commands.jsx';
 import { useNavigate } from '../../router/index.jsx';
 import { useT } from '../../i18n/index.jsx';
-import { useListState } from './useListState.js';
-import { useSelection } from './useSelection.js';
+import { useTeamList } from './useTeamList.js';
+import { usePageHandlers } from './usePageHandlers.js';
+import { useRowMenu } from './useRowMenu.js';
+import { useIssueKeys } from '../../actions/useIssueKeys.js';
 import { IssueListView } from './IssueListView.jsx';
 import { BoardView } from './BoardView.jsx';
 import { ListToolbar } from './ListToolbar.jsx';
 import { BulkBar } from './BulkBar.jsx';
 import { QuickCreate } from './QuickCreate.jsx';
 import { PeekIssue } from './PeekIssue.jsx';
+import { ViewTabs } from './ViewTabs.jsx';
+import { useInsights } from './useInsights.jsx';
 
 export default function TeamIssuesPage({ params, query: urlQuery }) {
   const t = useT();
   const nav = useNavigate();
-  const team = useSelector((s) => sel.teams.selectAll(s).find((x) => x.key === params.team));
+  const dispatch = useDispatch();
+  const { can, entitled } = useCapabilities();
+  const team = useSelector((s) => Object.values(s.teams.entities).find((x) => x.key === params.team));
   const refs = useRefs(team?.id);
   const density = useSelector((s) => s.settings.density);
-  const persona = personaById(useSelector((s) => s.settings.persona));
-  const state = useListState(team?.id, urlQuery.view);
-  const { rows, total, ms, loading } = useIssueQuery(state.query);
-  const { update, remove, gate } = useIssueActions();
-  const issueIds = useMemo(() => rows.filter((r) => r.k === 'i').map((r) => r.id), [rows]);
-  const selection = useSelection(issueIds);
+  const entities = useSelector((st) => st.issues.entities);
+  const peekReq = useSelector((s) => s.ui.peekIssueId);
+  const { personal, state, result, selection, hidden } = useTeamList(team, refs, urlQuery.view);
+  const { rows, total, ms, loading } = result;
+  const { update, gate } = useIssueActions();
+  const { run } = useIssueMenu();
   const [active, setActive] = useState(0);
   const [peek, setPeek] = useState(null);
   const [picker, setPicker] = useState(null);
   const [filterOpen, setFilterOpen] = useState(false);
+  const [colCollapsed, setColCollapsed] = useState([]);
   const listRef = useRef(null);
-  const row = rows[active];
-  const entities = useSelector((st) => st.issues.entities);
-  const goto = (id) => entities[id] && nav(`/issue/${entities[id].key}`);
-
-  useKeyScope('list');
-  const cur = () => (row?.k === 'i' ? row.id : null);
+  const board = state.prefs.layout === 'board';
+  const cur = () => (board ? document.activeElement?.closest?.('[data-issue-id]')?.dataset.issueId : rows[active]?.k === 'i' ? rows[active].id : null) || null;
+  const manualSort = state.prefs.sortField === 'manual';
+  const menu = useRowMenu({ rows, selection, manualSort, surface: board ? 'board' : 'row' });
+  const h = usePageHandlers({ team, rows, state, selection });
+  const ins = useInsights({ rows, entities, viewKey: `${team?.key}:${urlQuery.view || 'all'}`, entitled, active: !!peek });
+  const targetIds = cur() ? menu.idsFor(cur()) : [...selection.ids];
+  useKeyScope('list'); useKeyScope('issue');
+  useIssueKeys({ getRow: cur, rows, selection, manualSort, surface: board ? 'board' : 'row' });
+  useIssueCommands(targetIds);
+  useEffect(() => { if (peekReq && entities[peekReq]) { setPeek(peekReq); dispatch(uiActions.patch({ peekIssueId: null })); } }, [peekReq, entities, dispatch]);
   useAction('list.next', () => setActive((a) => Math.min(rows.length - 1, a + 1)));
   useAction('list.prev', () => setActive((a) => Math.max(0, a - 1)));
   useAction('list.select', () => cur() && selection.toggle(cur()));
   useAction('list.selectAll', () => selection.selectAll());
-  useAction('list.open', () => (row?.k === 'g' ? state.toggleGroup(row.key) : cur() && goto(cur())));
+  useAction('list.open', () => (rows[active]?.k === 'g' ? state.toggleGroup(rows[active].key) : cur() && setPeek(cur())));
+  useAction('list.openFull', () => cur() && nav(`/issue/${entities[cur()].key}`));
   useAction('list.peek', () => cur() && setPeek((p) => (p === cur() ? null : cur())));
-  useAction('list.toggleLayout', () => state.patch({ layout: state.prefs.layout === 'list' ? 'board' : 'list' }));
+  useAction('list.insights', () => ins.toggle());
+  useAction('list.toggleLayout', () => state.patch({ layout: board ? 'list' : 'board' }));
   useAction('list.filter', () => setFilterOpen(true));
-  useAction('issue.status', () => cur() && setPicker({ id: cur(), kind: 'status' }));
-  useAction('issue.priority', () => cur() && setPicker({ id: cur(), kind: 'priority' }));
-  useAction('issue.assign', () => cur() && setPicker({ id: cur(), kind: 'assignee' }));
-  useAction('issue.assignMe', () => cur() && update(cur(), { assigneeId: persona.memberId }));
   useAction('ui.escape', () => { if (selection.size) selection.clear(); else if (peek) setPeek(null); });
-  useCommands([{ id: 'toggle-layout', label: 'Toggle list / board', group: 'View', shortcut: 'Mod+B', run: () => state.patch({ layout: state.prefs.layout === 'list' ? 'board' : 'list' }) }], [state.prefs.layout]);
-
+  useCommands([{ id: 'toggle-layout', label: 'Toggle list / board', group: 'View', shortcut: 'Mod+B', run: () => state.patch({ layout: board ? 'list' : 'board' }) }], [board]);
   if (!team) return <EmptyState icon="warning" title="Team not found" />;
-  const bulkApply = (ids, patch) => ids.forEach((id) => update(id, patch, { silent: true }));
-  const bulkDelete = (ids) => { ids.forEach((id) => remove(id)); selection.clear(); };
-  const board = state.prefs.layout === 'board';
+  const onColumn = (a, s) => { if (a === 'hide' || a === 'show') dispatch(personalActions.hideColumn({ team: team.key, id: s.id, on: a === 'hide' })); else if (a === 'collapse') setColCollapsed((c) => (c.includes(s.id) ? c.filter((x) => x !== s.id) : [...c, s.id])); else if (a === 'select') selection.addMany(rows.filter((r) => r.k === 'i' && entities[r.id]?.statusId === s.id).map((r) => r.id)); else if (a === 'wip') dispatch(personalActions.setWip({ id: s.id, n: Number(window.prompt(`WIP limit for ${s.name} (0 clears)`, personal.wip[s.id] || 0)) || 0 })); };
   return (
     <ListPage title={team.name} subtitle={<><span className="dq-tabular">{total}</span> {t.term('issue', true).toLowerCase()} {ms > 0 && <Chip tone="neutral">{ms.toFixed(1)}ms worker</Chip>}</>}
-      actions={<QuickCreate teamId={team.id} />} toolbar={<ListToolbar state={state} refs={refs} filterOpen={filterOpen} onFilterOpen={setFilterOpen} />}
-      banner={<BulkBar selection={selection} refs={refs} onApply={bulkApply} onDelete={bulkDelete} />}
-      peek={peek && <PeekIssue id={peek} refs={refs} onClose={() => setPeek(null)} onUpdate={update} />}>
-      {board ? <BoardView rows={rows} refs={refs} onOpen={(id) => setPeek(id)} onUpdate={(id, p) => update(id, p)} /> : (
-        <IssueListView rows={rows} loading={loading} density={density} refs={refs} selection={selection} active={active} setActive={setActive} listRef={listRef}
-          onOpen={(id) => goto(id)} onUpdate={(id, p) => update(id, p)} picker={picker} setPicker={setPicker} onToggleGroup={state.toggleGroup}
+      actions={<QuickCreate teamId={team.id} />} tabs={<ViewTabs teamKey={team.key} value={urlQuery.view || 'all'} onChange={(v) => nav(`/team/${team.key}/issues${v === 'all' ? '' : `?view=${v}`}`)} />}
+      toolbar={<ListToolbar state={state} refs={refs} filterOpen={filterOpen} onFilterOpen={setFilterOpen} display={personal.display} onDisplay={(p) => dispatch(personalActions.setDisplay(p))} hiddenGroups={hidden.length} onShowHidden={() => dispatch(personalActions.clearHiddenGroups())} insights={ins.toolbar} />}
+      banner={<BulkBar selection={selection} refs={refs} onApply={(ids, p) => ids.forEach((id) => update(id, p, { silent: true }))} onDelete={(ids) => { run('issue.delete', ids); selection.clear(); }} />}
+      peek={peek ? <PeekIssue id={peek} refs={refs} onClose={() => setPeek(null)} onUpdate={update} /> : ins.pane}>
+      {board ? <BoardView rows={rows} refs={refs} onOpen={(id) => setPeek(id)} onUpdate={(id, p) => update(id, p)} onMenu={menu.open} hidden={personal.hiddenColumns[team.key] || {}} wip={personal.wip} collapsed={colCollapsed} canCreate={can('issue.create')} onColumnAdd={(s) => h.create({ statusId: s.id })} onColumnAction={onColumn} /> : (
+        <IssueListView rows={rows} loading={loading} density={density} refs={refs} selection={selection} active={active} setActive={setActive} listRef={listRef} show={Object.fromEntries(['labels', 'project', 'cycle', 'due', 'assignee', 'updated', 'created'].map((k) => [k, personal.display.props.includes(k)]))}
+          onOpen={(id) => nav(`/issue/${entities[id].key}`)} onUpdate={(id, p) => update(id, p)} picker={picker} setPicker={setPicker} onToggleGroup={state.toggleGroup} onMenu={menu.open}
+          canCreate={can('issue.create')} onGroupAdd={h.onGroupAdd} onGroupAction={h.onGroupAction}
           emptyTitle={t('list.empty.title')} emptyDesc={t('list.empty.desc')} emptyAction={<Button onClick={() => state.setFilter([])}>Clear filters</Button>} />
       )}
       <GatePromptDialog {...gate} />

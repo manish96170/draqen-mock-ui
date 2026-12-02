@@ -15,3 +15,10 @@
 .dq-irow.is-swiping { position:relative; touch-action:pan-y; }
 .dq-irow__swipe { position:absolute; top:0; bottom:0; width:96px; display:flex; align-items:center; justify-content:center; font-weight:600; color:#fff; background:var(--dq-accent-solid, #5b5bd6); }
 .dq-irow__swipe.is-start { inset-inline-end:100%; } .dq-irow__swipe.is-end { inset-inline-start:100%; background:var(--dq-success-solid); }
+
+.dq-irow__chip { flex:none; max-width:96px; height:20px; padding:0 var(--dq-space-3); border:0; border-radius:var(--dq-radius-sm); background:var(--dq-bg-sunken); color:var(--dq-text-secondary); font-size:var(--dq-f12); cursor:pointer; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.dq-irow__chip:hover { background:var(--dq-bg-hover); color:var(--dq-text-primary); }
+.dq-irow__more, .dq-irow__gactions { display:inline-flex; flex:none; opacity:0; }
+.dq-irow:hover .dq-irow__more, .dq-irow.is-active .dq-irow__more, .dq-irow__more:focus-within, .dq-irow:hover .dq-irow__gactions, .dq-irow__gactions:focus-within { opacity:1; }
+.dq-irow__gactions { margin-inline-start:auto; gap:var(--dq-space-2); }
+@container dq-app (max-width: 45rem) { .dq-irow__chip { display:none; } }

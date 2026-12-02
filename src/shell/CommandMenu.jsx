@@ -20,6 +20,7 @@ export function CommandMenu({ open, onClose, favorites = [] }) {
   const { can, entitled } = useCapabilities();
   const commands = useCommandList();
   const [q, setQ] = useState('');
+  const pill = commands.find((c) => c.pill)?.pill;
   const data = {
     issues: useSelector(sel.issues.selectAll), projects: useSelector(sel.projects.selectAll), members: useSelector(sel.members.selectAll), teams: useSelector(sel.teams.selectAll),
     labels: useSelector(sel.labels.selectAll), dashboards: useSelector(sel.dashboards.selectAll), favorites,
@@ -29,7 +30,7 @@ export function CommandMenu({ open, onClose, favorites = [] }) {
     if (prefix && can('issue.view')) return searchEntities(prefix, text, data).map((r) => ({ ...r, group: prefix, run: () => nav(r.to) }));
     const allowed = commands.filter((c) => can(c.perm) && entitled(c.feature));
     const hit = text ? allowed.filter((c) => norm(`${c.label} ${c.keywords || ''} ${c.group}`).includes(norm(text))) : allowed.filter((c) => c.group !== 'Go to' && c.group !== t('cmd.group.go'));
-    return hit.slice(0, 40);
+    return [...hit.filter((c) => c.first), ...hit.filter((c) => !c.first)].slice(0, 40);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q, commands, can, entitled, data.issues.length, t]);
   const run = (i) => { const r = results[i]; if (r) { onClose(); setQ(''); r.run(); } };
@@ -37,6 +38,7 @@ export function CommandMenu({ open, onClose, favorites = [] }) {
   return (
     <Dialog open={open} onClose={() => { onClose(); setQ(''); }} title={t('cmd.placeholder')} bare className="dq-dialog--command">
       <div onKeyDown={onKeyDown} className="dq-cmd">
+        {pill && <div className="dq-cmd__pill" aria-label={`Acting on ${pill}`}>{pill}</div>}
         <div className="dq-cmd__input"><Icon name="search" />
           <input autoFocus role="combobox" aria-expanded="true" aria-controls="dq-cmd-list" aria-activedescendant={`dq-cmd-${active}`} aria-label={t('cmd.placeholder')}
             placeholder={t('cmd.placeholder')} value={q} onChange={(e) => { setQ(e.target.value); setActive(0); }} /></div>
