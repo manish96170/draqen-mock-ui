@@ -3,10 +3,9 @@ import { Kbd } from '../ui-kit/Kbd/index.jsx';
 import { SHORTCUTS, GROUPS, keysOf, reservedBy, binding } from './shortcuts.js';
 import { useState } from 'react';
 import { useT } from '../i18n/index.jsx';
+import { pretty } from './pretty.js';
 import './help.css';
 
-const NAMES = { mod: 'Mod', shift: 'Shift', alt: 'Alt', arrowup: 'Up', arrowdown: 'Down', backspace: 'Backspace', delete: 'Del', enter: 'Enter', contextmenu: 'Menu', escape: 'Esc', space: 'Space' };
-export const pretty = (k) => k.split(' ').map((c) => c.split('+').map((p) => NAMES[p] || (p.length === 1 ? p.toUpperCase() : p.toUpperCase())).join('+')).join(' ');
 
 export function ShortcutHelp({ open, onClose }) {
   const t = useT();
