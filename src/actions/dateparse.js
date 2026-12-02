@@ -84,7 +84,7 @@ const TIME = /(?:^| )(?:at )?(noon|eod|\d{1,2}:\d{2} ?(?:am|pm)?|\d{1,2} ?(?:am|
 export function parseRemind(input, { now = new Date(), locale = 'en', weekStart = 1, morningHour = 9 } = {}) {
   const s = String(input || '').trim().toLowerCase().replace(/\s+/g, ' ');
   if (!s) return null;
-  let at = null;
+  let at;
   const tm = TIME.exec(s);
   if (tm) {
     const t = tm[1];

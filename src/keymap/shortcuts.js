@@ -70,5 +70,5 @@ export const keysOf = (s) => {
   return !binding.singleKeys && isSingleKey(k) ? null : k;
 };
 /** A single-key shortcut or chord: every step is a bare key or Shift plus a bare key (modifier combos, F-keys, Enter, Space, Esc stay on). */
-export const isSingleKey = (k) => k.split(' ').every((c) => /^(shift\+)?[a-z0-9.?\/]$/.test(c));
+export const isSingleKey = (k) => k.split(' ').every((c) => /^(shift\+)?[a-z0-9.?/]$/.test(c));
 export const isChordPrefix = (k) => SHORTCUTS.some((s) => !s.leader && keysOf(s)?.startsWith(`${k} `));
