@@ -14,13 +14,13 @@ import { SidebarItem } from './SidebarItem.jsx';
 import { SidebarTree } from './SidebarTree.jsx';
 import { useNavigate, Link } from '../router/index.jsx';
 import { Icon } from '../ui-kit/Icon/index.jsx';
-import { FavoritesSection } from './FavoritesSection.jsx';
 import { itemMenu } from './sidebarMenus.js';
 import { personalActions } from '../store/index.js';
 import { WorkspaceMenu } from './WorkspaceMenu.jsx';
 import { UserMenu } from './UserMenu.jsx';
 import './sidebar.css';
 
+const FavoritesSection = lazy(() => import('./FavoritesSection.jsx').then((m) => ({ default: m.FavoritesSection })));
 const ReviewBadgeSource = lazy(() => import('./ReviewBadgeSource.jsx'));
 
 export function Sidebar({ onCreate, forceRail }) {
@@ -52,6 +52,7 @@ export function Sidebar({ onCreate, forceRail }) {
   const itemProps = (i) => ({ badge: i.id === 'reviews' ? reviewBadge : i.id === 'inbox' ? unread : i.id === 'drafts' ? drafts : 0, badgeKind: i.id === 'inbox' ? inboxBadge : 'count', menu: customer ? undefined : itemMenu(i, { badge: inboxBadge, set: (b) => dispatch(personalActions.setBadge(b)), markAllRead: () => dispatch(entities.notifications.slice.actions.upsertMany(allNotifs.filter((n) => !n.read).map((n) => ({ ...n, read: true })))), hide: () => set({ hidden: toggle(layout.hidden, i.id) }), customize: () => setEditing(true), copy: () => navigator.clipboard?.writeText(`${location.origin}${location.pathname}#${i.to}`) }), locked: i.feature && !entitled(i.feature), onHide: (id) => set({ hidden: toggle(layout.hidden, id) }), onPin: (id) => set({ pinned: toggle(layout.pinned, id) }) });
   const active = (i) => path === i.to || path.startsWith(`${i.to}/`);
   const customer = persona.kind !== 'staff';
+  const pinList = pins.map((i) => <SidebarItem key={i.id} item={i} label={label(i)} active={path === i.to} />);
   const nav = useNavigate();
   return (
     <nav className="dq-sb" aria-label={t('shell.primary')} style={{ width: rail ? 'var(--dq-sidebar-rail-w)' : layout.width }}>
@@ -65,7 +66,7 @@ export function Sidebar({ onCreate, forceRail }) {
         ? <Button variant="primary" icon="plus" block={!rail} onClick={() => nav('/portal/new')} aria-label={t('nav.new_ticket')}>{rail ? '' : t('nav.new_ticket')}</Button>
         : can('issue.create') && <Button variant="primary" icon="plus" block={!rail} kbd={rail ? undefined : 'C'} onClick={onCreate} aria-label={t('create.new_issue')}>{rail ? '' : t('create.new_issue')}</Button>}
       <div className="dq-sb__scroll">
-        {!rail && !customer && <FavoritesSection heading={t('nav.favorites')}>{pins.map((i) => <SidebarItem key={i.id} item={i} label={label(i)} active={path === i.to} />)}</FavoritesSection>}
+        {!rail && !customer && <Suspense fallback={<div className="dq-sb__sec"><h2 className="dq-sb__h">{t('nav.favorites')}</h2>{pinList}</div>}><FavoritesSection heading={t('nav.favorites')}>{pinList}</FavoritesSection></Suspense>}
         {!rail && customer && pins.length > 0 && <div className="dq-sb__sec"><h2 className="dq-sb__h">{t('nav.favorites')}</h2>{pins.map((i) => <SidebarItem key={i.id} item={i} label={label(i)} active={path === i.to} />)}</div>}
         {view.map((s) => (
           <div key={s.id} className="dq-sb__sec">

@@ -25,7 +25,7 @@ export function ViewTabs({ teamKey, value, onChange }) {
     const view = pinned.find((v) => v.id === t.id);
     const fav = favs.find((f) => f.type === 'view' && f.targetId === t.id);
     return [{ id: 'copy', label: 'Copy link', icon: 'link', onSelect: async () => { await copyText(link(t.id)); toast.push({ title: 'Link copied', kind: 'success' }); } },
-      ...(view ? [{ id: 'fav', label: fav ? 'Remove favorite' : 'Favorite page', icon: 'star', onSelect: () => dispatch(personalActions.toggleFavorite({ type: 'view', targetId: t.id })) }] : []),
+      ...(view ? [{ id: 'fav', label: fav ? 'Remove favorite' : 'Favorite page', icon: 'star', onSelect: () => dispatch(personalActions.toggleFavorite({ type: 'view', targetId: t.id, label: t.label })) }] : []),
       ...(view && can('admin.workflow') ? [{ id: 'unpin', label: 'Unpin from team tabs', icon: 'pin', onSelect: () => dispatch(personalActions.setPin({ id: t.id, on: false })) }] : [])];
   };
   return <Tabs label="Issue views" tabs={tabs} value={value} onChange={onChange} wrapTab={(t, node) => <ContextMenu key={t.id} label={`${t.label} tab`} items={items(t)}>{node}</ContextMenu>} />;

@@ -137,7 +137,7 @@ try { // F29 mock coverage: list display options, snooze, badge, open-by-URL
   await page.reload(); await page.waitForSelector('#dq-main'); await page.waitForTimeout(400);
   check('Tab order persists over reload', /^Created/.test((await tabNames())[0]), await tabNames());
   await page.getByRole('tab', { name: /To review/ }).click();
-  const badge = async () => Number((await page.locator('.dq-sb__badge').first().innerText().catch(() => '0')).replace(/\D/g, '') || 0);
+  const badge = async () => Number((await page.locator('.dq-sb__item', { hasText: 'Reviews' }).locator('.dq-sb__badge').first().innerText().catch(() => '0')).replace(/\D/g, '') || 0);
   const b1 = await badge();
   check('Sidebar Reviews item has a to-review badge', b1 > 0, b1);
   await page.getByRole('button', { name: 'Display' }).click();

@@ -27,7 +27,7 @@ export function SidebarItem({ item, label, active, editing, rail, depth = 0, onH
         ? <a href={item.href} target="_blank" rel="noopener" className="dq-sb__item" title={rail ? label : undefined} onClick={(e) => editing && e.preventDefault()}>{body}<span className="dq-vh"> (opens in a new tab)</span></a>
         : <Link to={item.to} className={cx('dq-sb__item', active && 'is-active')} aria-current={active ? 'page' : undefined} title={rail ? label : undefined}
           onClick={(e) => editing && e.preventDefault()}>{body}</Link>}
-      {menu && !editing && !rail && <span className="dq-sb__more"><MoreButton size="sm" icon="more" label={`${label} menu`} aria-haspopup="menu" onClick={(e) => more(e.currentTarget)} /></span>}
+      {menu && item.id === 'inbox' && !editing && !rail && <span className="dq-sb__more"><MoreButton size="sm" icon="more" label={`${label} menu`} aria-haspopup="menu" onClick={(e) => more(e.currentTarget)} /></span>}
       {editing && !rail && (
         <span className="dq-sb__edit">
           <IconButton size="sm" icon="pin" label={t(item.pinned ? 'shell.sidebar.unpin' : 'shell.sidebar.pin', { label })} active={item.pinned} onClick={() => onPin(item.id)} />

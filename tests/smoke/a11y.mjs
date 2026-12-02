@@ -7,9 +7,9 @@ import { chromium } from 'playwright';
 import { ROUTE_LIST, openApp, visit } from './lib.mjs';
 
 const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
-const SAMPLE = ['inbox', 'team-issues', 'issue-detail', 'home', 'views', 'projects', 'roadmap', 'customers', 'support-queue', 'support-workspace', 'dashboards', 'admin-roles', 'admin-workflows',
+const SAMPLE = ['inbox', 'drafts', 'team-issues', 'issue-detail', 'home', 'views', 'projects', 'roadmap', 'customers', 'support-queue', 'support-workspace', 'dashboards', 'admin-roles', 'admin-workflows',
   'admin-rules', 'admin-members', 'admin-fields', 'preferences', 'preferences-shortcuts', 'reviews', 'review-detail', 'admin-repos', 'preferences-code', 'kb', 'portal-tickets', 'portal-new', 'instance-health', 'diagrams', 'diagram-view'];
-const sample = (process.env.A11Y_ALL ? ROUTE_LIST : ROUTE_LIST.filter((r) => SAMPLE.includes(r.id))).slice(0, process.env.A11Y_ALL ? 200 : 30);
+const sample = (process.env.A11Y_ALL ? ROUTE_LIST : ROUTE_LIST.filter((r) => SAMPLE.includes(r.id))).slice(0, process.env.A11Y_ALL ? 200 : 31);
 const free = () => new Promise((res) => { const s = net.createServer().listen(0, () => { const { port } = s.address(); s.close(() => res(port)); }); });
 
 let server, base = process.env.SMOKE_URL;

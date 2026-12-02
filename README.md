@@ -19,7 +19,7 @@ Specs live in `../docs` (`design-system.md`, `ui/*.md`, `08-keyboard-shortcuts.m
 | `npm run kit:index` | regenerate `src/ui-kit/index.js`, `src/ui-kit/all.css`, `COMPONENTS.md` from the folders |
 | `npm run check:reuse` | guard rails (see Rules) |
 | `npm run check` | kit:index + check:reuse + eslint + tests |
-| `npm run smoke` / `smoke:a11y` / `smoke:keys` / `smoke:persist` / `smoke:reviews` / `smoke:all` | headless-Chrome suites in `tests/smoke` (every route per persona, axe, keyboard behaviour, persistence); see `REVIEW.md` |
+| `npm run smoke` / `smoke:a11y` / `smoke:keys` / `smoke:menu` / `smoke:persist` / `smoke:reviews` / `smoke:all` | headless-Chrome suites in `tests/smoke` (every route per persona, axe, keyboard behaviour, persistence); see `REVIEW.md` |
 | `npm run size` | production build + first-load gzip vs the 180 KB budget (current first load 159.5 KB gzip, under the 160 KB target; the menus load Floating UI on first click) |
 | `npm run hub:sync` | regenerates `src/hub/manifest.json` (Review hub content, counts and sizes from `../docs`; deterministic, committed; runs automatically before `dev` and `build`, about 0.2 s) |
 | `npm run smoke:settings` | headless Chrome: workspace, help and user menus, `G S` and `O W`, the one settings side nav, customer shell has no workspace menu |
@@ -115,6 +115,9 @@ See `REVIEW.md` for the route-by-route status, the QA findings, the screenshot g
 - **Workspace menu** (top of the sidebar, staff only): Settings (`G S`), Invite and manage members, Download desktop app (hidden unless the host enables it), Switch workspace (`O W`, only with 2+ host workspaces), Log out. **User menu** (bottom of the sidebar): Profile, Preferences, theme, language, Log out. **Help menu** (top bar): Keyboard shortcuts; Docs, Contact us, Community, Status and What's new only when the host sets the links. Log out raises the host event `draqen:sign-out` and has no key binding (command menu entry only).
 - The **Review toolbar** has three switches for the host config (`Host: help links`, `Host: download app link`, `Host: several workspaces`); defaults are all off, stored in `localStorage` key `host`.
 - **Settings shell**: `/settings` (alias of `/preferences`) and every Admin and Personal page share one side nav (Personal, Issues, Projects, Features, Integrations, Administration, Your teams; `src/shell/settingsNav.js`). Planned pages without a mock page open `/settings/planned/:item` ("Planned, not in mock", spec document named). `/admin/team/:team` opens the team settings. The menus load their popover code on first click (`src/shell/LazyMenu.jsx`).
+
+## Issue menu (Dec 2, batch 33)
+One action registry (`src/actions/registry`) feeds the right-click, keyboard (Shift+F10, menu key) and hover More menu of the existing issue list rows, board cards and peek, the issue detail **Issue options** menu, the bulk bar Actions menu and the command menu. Keys: single issue keys open the submenu on the focused row (`src/actions/keys.js`). Add an action by adding one definition to `src/actions/registry/*.jsx`; the registry tests fail if a surface or the keymap names an action that does not exist. Per-user state (favorites and folders, reminders, subscriptions, drafts, pinned view tabs, display options, insights) is the `personal` Redux slice. `npm run smoke:menu` drives all of it; `node scripts/screens-menu.mjs` refreshes `screenshots/issue-menu/`.
 
 ## Persistence
 Pages that keep mock data outside Redux use `usePersistentState(key, seed)` (`src/store/usePersistentState.js`): IndexedDB-backed key-value store (`src/store/kv.js`, no localStorage), versioned key, shared between components, cleared by "Reset data". Module stores use `loadPersisted/savePersisted/onPersistentReset`.

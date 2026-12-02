@@ -7,7 +7,7 @@ export const FOLDER_LIMIT = 50;
 export const SEED = {
   favorites: [
     { id: 'fav-1', type: 'issue', targetId: 'iss-1', folderId: null }, { id: 'fav-2', type: 'project', targetId: 'p-1', folderId: null },
-    { id: 'fav-3', type: 'issue', targetId: 'iss-2', folderId: 'fold-1' }, { id: 'fav-4', type: 'view', targetId: 'v-urgent', folderId: 'fold-1' },
+    { id: 'fav-3', type: 'issue', targetId: 'iss-2', folderId: 'fold-1' }, { id: 'fav-4', type: 'view', targetId: 'v-urgent', label: 'Urgent and high', folderId: 'fold-1' },
   ],
   folders: [{ id: 'fold-1', name: 'Release prep' }],
   folderOpen: { 'fold-1': true },
@@ -35,9 +35,9 @@ export const personalSlice = createSlice({
   name: 'personal', initialState: () => ({ ...SEED, ...loadPersisted('personal', SEED) }),
   reducers: {
     reset: () => SEED,
-    toggleFavorite: (s, { payload: { type, targetId } }) => {
+    toggleFavorite: (s, { payload: { type, targetId, label } }) => {
       const at = s.favorites.findIndex((f) => f.type === type && f.targetId === targetId);
-      if (at >= 0) s.favorites.splice(at, 1); else if (s.favorites.length < FAVORITE_LIMIT) s.favorites.push({ id: uid('fav', s.favorites), type, targetId, folderId: null });
+      if (at >= 0) s.favorites.splice(at, 1); else if (s.favorites.length < FAVORITE_LIMIT) s.favorites.push({ id: uid('fav', s.favorites), type, targetId, ...(label ? { label } : {}), folderId: null });
     },
     removeFavorite: (s, { payload }) => { s.favorites = s.favorites.filter((f) => f.id !== payload); },
     addFolder: (s, { payload }) => {

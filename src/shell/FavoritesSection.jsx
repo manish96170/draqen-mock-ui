@@ -5,13 +5,12 @@ import { Input } from '../ui-kit/Input/index.jsx';
 import { Icon } from '../ui-kit/Icon/index.jsx';
 import { useToast } from '../ui-kit/Toast/index.jsx';
 import { personalActions } from '../store/index.js';
-import { useVD } from '../store/viewsDashboards.js';
 import { copyText } from '../actions/clipboard.js';
 import { LazyActionMenu } from './LazyActionMenu.jsx';
 import { FavoriteRow } from './FavoriteRow.jsx';
 import { isCommitEnter } from '../ui-kit/_core/ime.js';
 
-const hashOf = (f, ent, views) => (f.type === 'issue' ? `#/issue/${ent[f.targetId]?.key}` : f.type === 'project' ? `#/project/${f.targetId}` : `#/view/${views.some((v) => v.id === f.targetId) ? f.targetId : ''}`);
+const hashOf = (f, ent) => (f.type === 'issue' ? `#/issue/${ent[f.targetId]?.key}` : f.type === 'project' ? `#/project/${f.targetId}` : `#/view/${f.targetId}`);
 /** Sidebar Favorites with folders (spec issue-list-surfaces 1.2): one level of folders, drag in and out, Move to, Copy URL, Remove. */
 export function FavoritesSection({ heading, children }) {
   const dispatch = useDispatch();
@@ -19,18 +18,17 @@ export function FavoritesSection({ heading, children }) {
   const { favorites, folders, folderOpen } = useSelector((s) => s.personal);
   const issues = useSelector((s) => s.issues.entities);
   const projects = useSelector((s) => s.projects.entities);
-  const { views } = useVD();
   const [naming, setNaming] = useState(false);
   const [renaming, setRenaming] = useState(null);
   const [over, setOver] = useState(null);
-  const name = (f) => (f.type === 'issue' ? issues[f.targetId]?.title : f.type === 'project' ? projects[f.targetId]?.name : views.find((v) => v.id === f.targetId)?.name);
-  const url = (f) => `${location.origin}${location.pathname}${hashOf(f, issues, views)}`;
+  const name = (f) => (f.type === 'issue' ? issues[f.targetId]?.title : f.type === 'project' ? projects[f.targetId]?.name : f.label);
+  const url = (f) => `${location.origin}${location.pathname}${hashOf(f, issues)}`;
   const a = personalActions;
   const live = favorites.filter((f) => name(f));
   const copy = async (text) => { await copyText(text); toast.push({ title: 'Copied', kind: 'success' }); };
   const drop = (folderId) => (e) => { e.preventDefault(); const id = e.dataTransfer.getData('text/plain'); setOver(null); if (id) dispatch(a.moveFavorite({ id, folderId })); };
   const dnd = (key, folderId) => ({ onDragOver: (e) => { e.preventDefault(); setOver(key); }, onDragLeave: () => setOver(null), onDrop: drop(folderId) });
-  const row = (f, k) => <FavoriteRow key={f.id} fav={f} label={name(f)} to={hashOf(f, issues, views)} folders={folders} onMove={(folderId) => dispatch(a.moveFavorite({ id: f.id, folderId }))} onNewFolder={() => setNaming(true)}
+  const row = (f, k) => <FavoriteRow key={f.id} fav={f} label={name(f)} to={hashOf(f, issues)} folders={folders} onMove={(folderId) => dispatch(a.moveFavorite({ id: f.id, folderId }))} onNewFolder={() => setNaming(true)}
     onRemove={() => dispatch(a.removeFavorite(f.id))} onCopy={() => copy(url(f))} nested={k} />;
   return (
     <div className="dq-sb__sec" aria-label={heading}>

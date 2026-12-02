@@ -5,7 +5,7 @@
   "tagline": "A self-hostable issue and project tracker: Linear speed, Jira workflow power, one deployment for many companies."
  },
  "stats": {
-  "routes": 113,
+  "routes": 114,
   "personas": 12,
   "components": 145,
   "diagramsArch": 13,

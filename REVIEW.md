@@ -126,6 +126,45 @@ Changelog of this pass (one commit per block). Every Linear and Jira behaviour s
 
 Not done: roadmap group-by Initiative, initiative sub-pages for archived items, per-team project status override, form-style issue templates (not planned), Alt+Left/Right and Mod+K cases in rich text (not present in this mock), the tablet 44 px touch targets, the 8-colour chart palette and the font-size steps (MOCK-TODO 6 to 9, 15), `Shift+letter` shortcut renames (MOCK-TODO 12).
 
+## Issue context menu and list surfaces (Dec 2, batch 33; proposals awaiting owner)
+Everything below lives inside the **existing** screens: `/team/:team/issues` (list, board, peek, tab strip, toolbar, bulk bar), `/issue/:key`, the command menu, the sidebar and `/view/:id`. There is no demo page or standalone route for the menu. The only new route is **`/drafts`** (Drafts is a sidebar destination of the spec and the mock had no equivalent). Spec: `docs/ui/issue-context-menu.md`, `docs/ui/issue-list-surfaces.md`; task list `docs/review/ui-design/MOCK-TODO.md`.
+
+**Existing components extended (not duplicated):** `IssueRow` (project, cycle and created cells, hover More, display-property flags, right-click), `GroupHeaderRow` (hover `+` and menu), `IssueCard` (right-click, More), `PeekPanel` (header actions slot), `Tabs` (`wrapTab` for the tab context menu), `ListPage` template (`tabs` slot), `IssueListView`, `BoardView` (column `+`, menu, WIP, Hidden columns list), `BulkBar` (Labels, Project, Cycle, Move, Archive, Actions), `ListToolbar` (the Display menu is now `DisplayOptions`; Insights button), `useListState` and `queryEngine` (manual sort, status type and cycle grouping, completed window, triage, nested, group order, hidden and empty groups, archived), `PeekIssue`, the `issue-detail` page (`...` is now **Issue options**), `CommandMenu` (n-issues pill, issue actions first), `Sidebar` / `SidebarItem` / `navModel` (Inbox badge, item menus, Favorites folders, Drafts), `CreateIssueDialog` (pre-linked relation chip, relation written after create), `view-detail` (`...` Issue view options), `shortcuts.js`, `eventKey.js`, `ShortcutHelp`, `DevPanel` (flags). The submenus call the same store thunks as the inline pickers (`updateIssue`, `createIssue`, `deleteIssue`) and the same Undo toasts, gate prompt (`GatePromptDialog`) and mock-api permission guards.
+
+New code: `src/actions/` (registry, gating, dateparse, issue operations, copy text, lazy runtime and dialogs), `src/ui-kit/ActionMenu` (cascading menu with filter box, submenus, checkmarks, aria-live), `DisplayOptions`, `InsightsChart`, `src/store/personalSlice.js` (favorites and folders, subscriptions, reminders, drafts, pins, display, insights) and `src/store/insights.js`. The menu code is a lazy chunk (first load only carries `IssueActionsProvider`).
+
+| Row | Done | Where to look, tests |
+|---|---|---|
+| M-KEY-1 | Shift+D/P/E/C/S/W/M/U/F/H, Mod+Shift+. , `M` then R/B/X/M, `Y` then I/U/T/L/M/E/B, Shift+I, G Shift+D, G Shift+H, Alt+Up/Down moves, Shift+F10 and the menu key; `issue.labels` and `issue.delete` handled through `useIssueKeys` | `src/keymap/shortcuts.js`; `keymap.test.js` (issue menu bindings); `registry.test.js` keymap parity; `smoke:menu` keys |
+| M-KEY-2 | `Shift+O` only in scope `reviews` (provider) and `issue` (create sub-issue); `Enter` peeks, `Mod+Shift+Enter` opens the full page | `keymap.test.js`; `smoke:menu` "Enter opens the peek" |
+| M-KEY-3 | `eventKey` maps Backspace and Delete with Mod; one `issue.delete` action, not in text fields; single-key switch also covers Shift chords | `keymap.test.js` |
+| M-MENU-1 | Menu on rows, cards, peek (right-click, Shift+F10, hover More) with submenus and filter box (`ui-kit/ActionMenu`) | `smoke:menu` |
+| M-MENU-2 | One registry (`actions/registry`), surfaces row, board, peek, detail, bulk, command; `can()` visible, hidden or disabled | `registry.test.js`, `registry.gating.test.js` |
+| M-MENU-3 | Status (category groups, number keys, `0` triage), Priority, Assignee (me, no assignee, filter), Project, Cycle (Current, Upcoming, Previous, More...), Estimate per team scale (omitted for none) | tests above; `smoke:menu` each submenu |
+| M-MENU-4 | Due date: parser, hint row, presets, Custom... dialog; shared with Remind me | `dateparse.test.js` (32 cases) |
+| M-MENU-5 | Labels multi-select, Suggestions, tri-state in bulk, `Create new label: "<text>"` (adds to the seed, needs `planning.edit`), one Undo per session | registry tests, `menuThunks.test.js`, `smoke:menu` |
+| M-MENU-6 | Create related (pre-linked create dialog with relation chip), Mark as (issue picker disables same-team and cycle cases) | `issueOps.test.js`, `menuThunks.test.js`, `smoke:menu` |
+| M-MENU-7 | Copy submenu incl. title as link, Markdown, everything as Markdown, branch name; Y chords | `copyText.test.js` |
+| M-MENU-8 | Make a copy dialog (defaults per spec 4.8), Convert to rows (Sub-issue of, Epic, Issue, Template; Project omitted, after first release) | `issueOps.test.js` (clone, convert) |
+| M-MENU-9 | Move (order rows only with manual sort, edge rows hidden), Move to team dialog with preview and status mapping, Open in (New tab, Peek, Full page, Desktop app via host flag, Pull request) | `issueOps.test.js` (move), `registry.gating.test.js` |
+| M-MENU-10 | Favorite, Subscribe, Manage subscribers, Remind me (presets, parser, Remove reminder, Custom dialog) | `personalSlice.test.js`, `dateparse.test.js` |
+| M-MENU-11 | Delete (sub-issue dialog) or Archive with Undo toast, Mod+Backspace | `smoke:menu` |
+| M-MENU-12 | Mod+K issue actions first with the `n issues` pill, bulk bar Actions and extra buttons | `smoke:menu` |
+| M-MENU-13 | Inbox unread badge (count, dot, none), item menus | `smoke:menu` |
+| M-MENU-14 | Favorites folders, nested items, Move to, Copy URL, Remove, drag in and out | `personalSlice.test.js`, `smoke:menu` |
+| M-MENU-15 | `/drafts` (inventory row, sidebar item with count), Resume and Delete | `smoke:menu`, `smoke:a11y` sample |
+| M-MENU-16 | Tab strip with pinned view tabs and tab context menu | `smoke:menu` |
+| M-MENU-17 | Project, cycle and created cells | `smoke:menu` screenshots |
+| M-MENU-18 | Group header `+` (opens the create dialog with the group value prefilled) and menu | `smoke:menu` |
+| M-MENU-19 | Board column `+`, menu, WIP limit, Hidden columns list | `smoke:menu` |
+| M-MENU-20 | Display options v1.2 | `queryEngine.test.js`, `smoke:menu` |
+| M-MENU-21 | Insights side panel of the list (Measure, Slice, Segment, chart plus table, `...` menu, Save current insight, Plus badge, Shift+I), behind the flag `issueInsights` (DevPanel, default on in the mock) | `insights.test.js`, `smoke:menu` |
+| M-MENU-22 | Issue view options menu and (partly) details; Owner, Move to, Duplicate, Export CSV, Delete | `smoke:menu` is list-only; manual |
+
+Not done or deviating: the group `+` opens the full create dialog (not the inline QuickAdd row); the view details side panel (icon, counts tabs) and Slack notifications row of M-MENU-22 are not built; the insights time measures are approximations (no status history in the seed); multi-assignee with a primary is not modelled (the mock issue has one assignee); display pills for Creator, Milestone, Links, Estimate and others have no row cell, so they are omitted; Convert to Project, coding tools and image export of insights are after the first release; the WIP limit uses `window.prompt`. Screenshots: `screenshots/issue-menu/` (`node scripts/screens-menu.mjs`, fake seed data only).
+
+Gates: `npm run check` (303 tests), `npm run build`, `npm run size` first load 163.2 KB gzip (target 160, cap 180; baseline 159.5), `smoke` 1026 loads 0 failing, `smoke:a11y` 0 serious, `smoke:keys` all pass, `smoke:menu` 114/114 (axe 0 serious on the open menu, submenus, dialogs, Display options, insights, Drafts), `smoke:reviews` 82/82 (the badge check now targets the Reviews item), `smoke:a11y:reviews`, `smoke:hub`, `smoke:settings`, `smoke:structure` pass. `smoke:persist` "label survives reload" fails the same way on the untouched `main` checkout. `smoke:docs` needs the embedded catalogue (`npm run catalog:embed`).
+
 ## Accessibility
 
 `npm run smoke:a11y`: axe-core 4.x on 20 staff pages (light and dark) and the 4 customer pages: **0 serious, 0 critical**. Fixed: tab `aria-controls` pointing at unmounted panels, listbox `aria-rowcount`, grid/rowgroup/row structure of `DataTable` (rows now `rowgroup > row` with `aria-rowindex`), interactive controls inside `option` rows (issue list, inbox, my issues, triage, search use `role="list"` rows), `role=combobox` buttons without a name (Picker triggers are plain buttons with `aria-haspopup`), `aria-readonly` on a plain div, unread dot name, unlabeled switches in tables, colour contrast (tertiary text, danger badge, kbd in primary button, and the button colour bug above).
