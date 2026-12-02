@@ -5,7 +5,8 @@ import { useState } from 'react';
 import { useT } from '../i18n/index.jsx';
 import './help.css';
 
-const pretty = (k) => k.split(' ').map((c) => c.replace(/^mod\+/, 'Mod+').replace('shift+', 'Shift+').replace('alt+', 'Alt+').replace(/(^|\+)([a-z])$/, (_, p, ch) => p + ch.toUpperCase())).join(' ');
+const NAMES = { mod: 'Mod', shift: 'Shift', alt: 'Alt', arrowup: 'Up', arrowdown: 'Down', backspace: 'Backspace', delete: 'Del', enter: 'Enter', contextmenu: 'Menu', escape: 'Esc', space: 'Space' };
+export const pretty = (k) => k.split(' ').map((c) => c.split('+').map((p) => NAMES[p] || (p.length === 1 ? p.toUpperCase() : p.toUpperCase())).join('+')).join(' ');
 
 export function ShortcutHelp({ open, onClose }) {
   const t = useT();

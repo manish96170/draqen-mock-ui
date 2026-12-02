@@ -16,17 +16,27 @@ export const SHORTCUTS = [
   b('g b', 'nav.backlog', 'Go to Backlog', 'global', 'Navigation'), b('g c', 'nav.cycles', 'Go to Cycles', 'global', 'Navigation'),
   b('g p', 'nav.projects', 'Go to Projects', 'global', 'Navigation'), b('g v', 'nav.views', 'Go to Views', 'global', 'Navigation'),
   b('g d', 'nav.dashboards', 'Go to Dashboards', 'global', 'Navigation'), b('g r', 'nav.roadmap', 'Go to Roadmap', 'global', 'Navigation'), b('g shift+r', 'nav.reviews', 'Go to Reviews', 'global', 'Navigation'),
-  b('o r', 'review.open', 'Open a review by number, title or repo', 'global', 'Navigation'), b('shift+o', 'review.openProvider', 'Open in provider (MR / PR)', 'global', 'Code review'),
+  b('o r', 'review.open', 'Open a review by number, title or repo', 'global', 'Navigation'), b('shift+o', 'review.openProvider', 'Open in provider (MR / PR)', 'reviews', 'Code review'),
+  b('g shift+d', 'nav.drafts', 'Go to Drafts', 'global', 'Navigation'), b('g shift+h', 'nav.reminders', 'Go to Reminders (Inbox)', 'global', 'Navigation'),
   b('g u', 'nav.customers', 'Go to Customers', 'global', 'Navigation'), b('g k', 'nav.kb', 'Go to Knowledge base', 'global', 'Navigation'),
   b('g q', 'nav.queue', 'Go to Support queue', 'global', 'Navigation'), b('g e', 'nav.docs', 'Go to Docs', 'global', 'Navigation'),
   b('g shift+p', 'nav.plan', 'Go to Usage & limits', 'global', 'Navigation'), b('g shift+b', 'nav.billing', 'Go to Billing', 'global', 'Navigation'),
   b('g shift+i', 'nav.instance', 'Go to Instance console', 'global', 'Navigation'),
   b('g s', 'nav.settings', 'Go to Settings', 'global', 'Navigation'), b('o w', 'workspace.switch', 'Switch workspace', 'global', 'Navigation'),
-  b('j', 'list.next', 'Next item', 'list', 'List'), b('k', 'list.prev', 'Previous item', 'list', 'List'), b('enter', 'list.open', 'Open item', 'list', 'List'),
+  b('j', 'list.next', 'Next item', 'list', 'List'), b('k', 'list.prev', 'Previous item', 'list', 'List'), b('enter', 'list.open', 'Open in peek', 'list', 'List'), b('mod+shift+enter', 'list.openFull', 'Open full page', 'list', 'List'), b('shift+i', 'list.insights', 'Toggle insights panel', 'list', 'List'),
+  b('shift+f10', 'issue.menu', 'Open issue menu', 'issue', 'Issue', { linear: true }), b('contextmenu', 'issue.menu', 'Open issue menu (menu key)', 'issue', 'Issue'),
   b('x', 'list.select', 'Select item', 'list', 'List'), b('mod+a', 'list.selectAll', 'Select all', 'list', 'List'), b('space', 'list.peek', 'Quick look', 'list', 'List'),
   b('mod+b', 'list.toggleLayout', 'Toggle list / board', 'list', 'List', { linear: true }), b('f', 'list.filter', 'Filter menu', 'list', 'List'), b('shift+v', 'list.display', 'Display options', 'list', 'List'),
   b('s', 'issue.status', 'Set status', 'issue', 'Issue'), b('a', 'issue.assign', 'Assign', 'issue', 'Issue'), b('i', 'issue.assignMe', 'Assign to me', 'issue', 'Issue'),
-  b('p', 'issue.priority', 'Set priority', 'issue', 'Issue'), b('l', 'issue.labels', 'Set labels', 'issue', 'Issue'), b('mod+delete', 'issue.delete', 'Delete issue', 'issue', 'Issue'),
+  b('p', 'issue.priority', 'Set priority', 'issue', 'Issue'), b('l', 'issue.labels', 'Set labels', 'issue', 'Issue'), b('mod+backspace', 'issue.delete', 'Delete issue', 'issue', 'Issue'), b('mod+delete', 'issue.delete', 'Delete issue (Windows and Linux)', 'issue', 'Issue'),
+  ...[['shift+d', 'issue.dueDate', 'Set due date'], ['shift+p', 'issue.project', 'Add to project'], ['shift+e', 'issue.estimate', 'Set estimate'], ['shift+c', 'issue.cycle', 'Move to cycle'],
+    ['shift+s', 'issue.subscribe', 'Subscribe / unsubscribe'], ['shift+w', 'issue.subscribers', 'Manage subscribers'], ['shift+h', 'issue.remind', 'Remind me'], ['shift+f', 'issue.favorite', 'Favorite / remove favorite'],
+    ['shift+m', 'issue.moveTeam', 'Move to team'], ['shift+u', 'issue.setParent', 'Set parent (sub-issue of)'], ['shift+o', 'issue.createSub', 'Create sub-issue'],
+    ['alt+arrowup', 'issue.moveUp', 'Move up'], ['alt+arrowdown', 'issue.moveDown', 'Move down'], ['alt+shift+arrowup', 'issue.moveTop', 'Move to top'], ['alt+shift+arrowdown', 'issue.moveBottom', 'Move to bottom'],
+  ].map(([k, a, l]) => b(k, a, l, 'issue', 'Issue')),
+  ...[['r', 'mark.related', 'Mark as related to'], ['b', 'mark.blockedBy', 'Mark as blocked by'], ['x', 'mark.blocking', 'Mark as blocking'], ['m', 'mark.duplicate', 'Mark as duplicate of']].map(([k, a, l]) => b(`m ${k}`, a, l, 'issue', 'Issue')),
+  ...[['i', 'copy.id', 'Copy ID'], ['u', 'copy.url', 'Copy URL'], ['t', 'copy.title', 'Copy title'], ['l', 'copy.titleLink', 'Copy title as link'], ['m', 'copy.markdown', 'Copy issue as Markdown'], ['e', 'copy.everything', 'Copy everything as Markdown'], ['b', 'copy.branch', 'Copy git branch name']].map(([k, a, l]) => b(`y ${k}`, a, l, 'issue', 'Issue')),
+  b('mod+shift+.', 'copy.branch', 'Copy git branch name (Linear key)', 'issue', 'Issue', { linear: true }),
   b('mod+i', 'issue.toggleDetails', 'Toggle details sidebar', 'issue', 'Issue', { linear: true }), b('mod+enter', 'composer.submit', 'Submit comment', 'issue', 'Issue', { inEditor: true }),
   b('i', 'queue.claim', 'Claim ticket (assign to me)', 'queue', 'Support queue'), b('n', 'queue.claimNext', 'Claim next ticket', 'queue', 'Support queue'),
   b('j', 'diff.nextFile', 'Next file', 'review-diff', 'Code review'), b('k', 'diff.prevFile', 'Previous file', 'review-diff', 'Code review'), b('mod+b', 'diff.toggleSplit', 'Toggle split / unified diff', 'review-diff', 'Code review', { linear: true }),
@@ -57,6 +67,8 @@ SHORTCUTS.forEach((s) => !FIRST.has(s.action) && FIRST.set(s.action, s));
 /** Effective keys of a binding (null when disabled by "disable single-key shortcuts"). */
 export const keysOf = (s) => {
   const k = (FIRST.get(s.action) === s && binding.overrides[s.action]) || s.keys;
-  return !binding.singleKeys && k.split(' ').every((c) => c.length === 1) ? null : k;
+  return !binding.singleKeys && isSingleKey(k) ? null : k;
 };
+/** A single-key shortcut or chord: every step is a bare key or Shift plus a bare key (modifier combos, F-keys, Enter, Space, Esc stay on). */
+export const isSingleKey = (k) => k.split(' ').every((c) => /^(shift\+)?[a-z0-9.?\/]$/.test(c));
 export const isChordPrefix = (k) => SHORTCUTS.some((s) => !s.leader && keysOf(s)?.startsWith(`${k} `));

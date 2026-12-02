@@ -7,7 +7,7 @@ import { EmptyState } from '../../ui-kit/EmptyState/index.jsx';
 import { EntitlementLock } from '../../ui-kit/EntitlementLock/index.jsx';
 import { StackBar } from '../../ui-kit/StackBar/index.jsx';
 import { providerUrl } from '../../store/useReviews.js';
-import { useAction } from '../../keymap/KeymapProvider.jsx';
+import { useAction, useKeyScope } from '../../keymap/KeymapProvider.jsx';
 import { useReviewPage } from './useReviewPage.js';
 import { OverviewTab } from './OverviewTab.jsx';
 import { FilesTab } from './FilesTab.jsx';
@@ -20,6 +20,7 @@ export default function ReviewDetailPage({ params }) {
   const [tab, setTab] = useState('overview');
   const [file, setFile] = useState(null);
   const { pr, mode, terms } = p;
+  useKeyScope('reviews');
   useAction('review.openProvider', () => pr && window.open(providerUrl(pr), '_blank', 'noopener'));
   if (!pr) return <EmptyState icon="code" title="Change request not found" description="It may have been removed." />;
   if (mode.mode === 'off') return <EmptyState icon="lock" title="Reviews are off" description="An admin turned reviews off for this team (reviews.mode)." />;
