@@ -17,6 +17,7 @@ import { FilterPane } from './FilterPane.jsx';
 import { DisplayOptions } from './DisplayOptions.jsx';
 import { Results } from './Results.jsx';
 import { ViewActions } from './ViewActions.jsx';
+import { ViewMenu } from './ViewMenu.jsx';
 import { useViewDraft } from './useViewDraft.js';
 
 export default function ViewDetailPage({ params }) {
@@ -36,7 +37,7 @@ export default function ViewDetailPage({ params }) {
   return (
     <DetailPage crumbs={<Breadcrumbs items={[{ label: t('nav.views'), href: '#/views' }, { label: view.name }]} />}
       title={<Input variant="title" aria-label="View name" value={draft.d.name} readOnly={!canEdit} onChange={(e) => draft.patch({ name: e.target.value })} />}
-      actions={<ViewActions view={view} canEdit={canEdit} draft={draft} onShare={() => setShare(true)} onSave={vd.saveView} />}
+      actions={<><ViewActions view={view} canEdit={canEdit} draft={draft} onShare={() => setShare(true)} onSave={vd.saveView} /><ViewMenu view={view} canEdit={canEdit} filter={draft.d.filter} onSave={vd.saveView} onRemove={vd.removeView} onEdit={() => document.querySelector('[aria-label="View name"]')?.focus()} /></>}
       meta={<span>{view.scope} view · {view.entity}{!canEdit && ' · read-only'}</span>}
       tabs={<Tabs label="View sections" value={tab} onChange={setTab} tabs={[{ id: 'results', label: 'Results' }, { id: 'display', label: 'Display' }, { id: 'versions', label: 'Versions', count: view.versions.length }]} />}>
       <TabPanel id="results" value={tab}>

@@ -7,6 +7,7 @@ import { LazyActionMenu } from './LazyActionMenu.jsx';
 import { IconButton as MoreButton } from '../ui-kit/IconButton/index.jsx';
 import { EntitlementLock } from '../ui-kit/EntitlementLock/index.jsx';
 
+const NOUN = { inbox: 'unread', drafts: 'drafts' };
 /** One nav row; in edit mode shows reorder / hide / pin controls (keyboard accessible). */
 export function SidebarItem({ item, label, active, editing, rail, depth = 0, onHide, onPin, locked: planLocked, badge, badgeKind = 'count', menu }) {
   const t = useT();
@@ -16,7 +17,7 @@ export function SidebarItem({ item, label, active, editing, rail, depth = 0, onH
       {!rail && <span className="dq-sb__label">{label}</span>}
       {!rail && planLocked && <Icon name="lock" size={12} />}
       {badge > 0 && badgeKind === 'dot' && <span className="dq-sb__unread" role="img" aria-label={`${badge} unread`} />}
-      {badge > 0 && badgeKind !== 'dot' && badgeKind !== 'none' && <span className="dq-sb__badge dq-tabular" title={item.id === 'inbox' ? `${badge} unread` : `${badge} to review`}>{badge > 99 ? '99+' : badge}<span className="dq-vh"> {item.id === 'inbox' ? 'unread' : 'to review'}</span></span>}
+      {badge > 0 && badgeKind !== 'dot' && badgeKind !== 'none' && <span className="dq-sb__badge dq-tabular" title={`${badge} ${NOUN[item.id] || 'to review'}`}>{badge > 99 ? '99+' : badge}<span className="dq-vh"> {NOUN[item.id] || 'to review'}</span></span>}
       {!rail && item.pinned && !editing && <Icon name="pin" size={12} />}
     </>
   );

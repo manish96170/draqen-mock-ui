@@ -31,7 +31,6 @@ export function Panel({ spec, depth = 0, reference, label, onClose, onBack, onAn
     middleware: [offset(depth ? 2 : 4), flip({ padding: 8, fallbackPlacements: depth ? ['left-start', 'right-end', 'left-end'] : undefined }), shift({ padding: 8 }),
       size({ padding: 8, apply({ availableHeight, elements }) { elements.floating.style.maxHeight = `${Math.max(180, availableHeight)}px`; } })] });
   useLayoutEffect(() => { if (reference instanceof Element) refs.setReference(reference); else refs.setPositionReference(reference); }, [reference, refs]);
-  useEffect(() => { input.current?.focus({ preventScroll: true }); }, []);
   useEffect(() => { els.current[cur?.id]?.scrollIntoView?.({ block: 'nearest' }); }, [cur?.id]);
 
   const choose = (r) => {
@@ -60,7 +59,7 @@ export function Panel({ spec, depth = 0, reference, label, onClose, onBack, onAn
   return (
     <FloatingPortal root={root}>
       <div ref={refs.setFloating} style={floatingStyles} className="dq-popover dq-am" data-depth={depth} onKeyDown={onKeyDown}>
-        <input ref={input} type="search" className={showFilter ? 'dq-am__in' : 'dq-vh'} placeholder={placeholder} aria-label={placeholder || label} value={q} autoComplete="off" spellCheck="false"
+        <input ref={(el) => { input.current = el; if (el && !el.dataset.focused) { el.dataset.focused = '1'; el.focus({ preventScroll: true }); } }} type="search" className={showFilter ? 'dq-am__in' : 'dq-vh'} placeholder={placeholder} aria-label={placeholder || label} value={q} autoComplete="off" spellCheck="false"
           aria-controls={`${uid}-m`} aria-activedescendant={cur ? `${uid}-${cur.id}` : undefined} aria-describedby={hint ? `${uid}-h` : undefined}
           onChange={(e) => { setQ(e.target.value); setActive(0); setOpenId(null); }} />
         {spec.pill && <div className="dq-am__pill">{spec.pill}</div>}
