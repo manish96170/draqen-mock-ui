@@ -9,3 +9,6 @@ playwright/.cache/
 *.log
 .env*
 LOCAL-PRIVATE.md
+.opencode/
+.env
+.env.*
