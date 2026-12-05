@@ -1,6 +1,6 @@
 # Third-party notices: draqen-mock-ui
 
-Audited on Dec 5, 2026 from `package-lock.json` at commit 5449a713 (220 runtime and 625 dev-only distinct name/version/licence entries). The `dev` flag of the lockfile decides the table; a build tool that a runtime package lists as a dependency or optional peer can appear under runtime without being in the shipped bundle. Licence strings come from the lockfile `license` fields (npm registry metadata); the three entries without one were read by hand and are marked. Note: mermaid depends on elkjs, which is dual-licensed EPL-2.0 OR GPL-3.0-or-later (see DEPENDENCY-LICENCE-AUDIT.md in draqen-docs); this repo replaces it with an MIT stub (`vendor/elkjs-stub`, npm `overrides`) and sets mermaid `layout: dagre`, so no ELK code is installed or shipped.
+Audited on Dec 5, 2026 from `package-lock.json` at commit 5449a713 (219 runtime and 625 dev-only distinct name/version/licence entries). The `dev` flag of the lockfile decides the table; a build tool that a runtime package lists as a dependency or optional peer can appear under runtime without being in the shipped bundle. Licence strings come from the lockfile `license` fields (npm registry metadata); the entries without one (khroma, only, and the local elkjs stub) are marked individually. Note: mermaid depends on elkjs, which is dual-licensed EPL-2.0 OR GPL-3.0-or-later (see DEPENDENCY-LICENCE-AUDIT.md in draqen-docs); this repo replaces it with a local stub authored in this repository (`vendor/elkjs-stub`, covered by the repository licence; its package.json says MIT but it has no LICENSE file, see its row below; npm `overrides`) and sets mermaid `layout: dagre`, so no ELK code is installed or shipped.
 
 Each component stays under its own licence; the Draqen Commercial Licence (see LICENSE) does not apply to them. Full licence texts are in each package's own LICENSE file (`node_modules/<name>/`). Copyright lines were read from those files for packages listed in the previous revision of this file; entries added since then point to the package LICENSE file instead of a copied line.
 
@@ -173,8 +173,7 @@ Attributions required (permissive licences): MIT and ISC (keep the copyright and
 | dayjs | 1.11.23 | MIT | Copyright (c) 2018-present, iamkun |
 | delaunator | 5.1.0 | ISC | Copyright (c) 2026, Mapbox |
 | dompurify | 3.5.0 | (MPL-2.0 OR Apache-2.0) | see the package LICENSE file |
-| elkjs | 0.0.0-draqen-stub | MIT (local stub, replaces elkjs 0.12.1; vendor/elkjs-stub) | see the package LICENSE file |
-| elkjs | 0.0.0-draqen-stub | MIT | see the package LICENSE file |
+| elkjs | 0.0.0-draqen-stub | local stub authored in this repository (`vendor/elkjs-stub`), covered by the repository licence; its package.json declares `MIT` but the stub has no LICENSE file (UNVERIFIED which licence applies, owner to decide); replaces elkjs 0.12.1 | not applicable (own code) |
 | es-toolkit | 1.53.2 | MIT | Copyright (c) 2024 Viva Republica, Inc. |
 | esbuild | 0.28.2 | MIT | see the package LICENSE file |
 | fast-equals | 5.4.5 | MIT | Copyright (c) 2025 Tony Quetano |
@@ -712,7 +711,7 @@ Attributions required (permissive licences): MIT and ISC (keep the copyright and
 | object-assign | 4.1.1 | MIT|
 | obug | 3.0.0 | MIT|
 | on-finished | 2.4.2 | MIT|
-| only | 0.0.2 | MIT (read from the package readme; no licence field and no licence file in the package)|
+| only | 0.0.2 | UNVERIFIED (no licence field and no licence file in the package; the package readme carries MIT text, Copyright 2012 TJ Holowaychuk) |
 | open | 10.2.0 | MIT|
 | open | 11.0.4 | MIT|
 | optionator | 0.9.4 | MIT|
