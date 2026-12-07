@@ -11,6 +11,7 @@ export function buildGlobalCommands({ nav, dispatch, set, settings, run, teams, 
   const staff = customer ? [] : [
     { id: 'create', label: t('cmd.create'), group: act, shortcut: 'C', perm: 'issue.create', run: () => run('issue.create') },
     { id: 'create-template', label: t('cmd.create_template'), group: act, shortcut: 'Alt+C', perm: 'issue.create', run: () => run('issue.createTemplate') },
+    { id: 'open-by-id', label: 'Open issues by identifier', group: act, keywords: 'identifier key keys list ids paste comma', perm: 'issue.view', run: () => run('idlist.open') },
     { id: 'resume-draft', label: t('cmd.resume_draft'), group: act, perm: 'issue.create', run: () => run('issue.create') },
   ];
   return [

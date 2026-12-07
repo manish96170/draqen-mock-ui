@@ -13,6 +13,7 @@ export const INVENTORY = [
   ['drafts', '/drafts', 'Drafts', 'Work', 'ui/issue-list-surfaces.md', ['ListPage', 'SimpleTable', 'EmptyState']],
   ['my-issues', '/my-issues', 'My issues', 'Work', 'ui/views-search-home.md', L],
   ['team-issues', '/team/:team/issues', 'Team issues', 'Work', 'ui/issue-list.md', ['ListPage', 'VirtualList', 'Board', 'IssueRow', 'FilterBuilder', 'PeekPanel', 'Picker'], { reference: true }],
+  ['issue-id-list', '/issues/:ids', 'Issues by identifier', 'Work', 'features/F07c-filter-keys-and-quick-filters.md', ['ListPage', 'DataTable', 'Banner']],
   ['issue-detail', '/issue/:key', 'Issue detail', 'Work', 'ui/issue-detail.md', ['DetailPage', 'RichTextEditor', 'Tabs', 'PropertyRow', 'Dialog'], { reference: true }],
   ['reviews', '/reviews', 'Reviews', 'Work', 'ui/reviews.md', ['ListPage', 'PullRequestCard', 'Tabs', 'FilterChips'], { feature: 'reviews', perm: 'review.view' }],
   ['review-detail', '/review/:id', 'Review (PR / MR)', 'Work', 'ui/reviews.md', ['DetailPage', 'DiffViewer', 'DiffFileTree', 'ReviewThread', 'MergeControl'], { feature: 'reviews', perm: 'review.view' }],
