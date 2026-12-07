@@ -9,6 +9,7 @@ import { totalState, effectiveMode } from '../store/groupTotal.js';
 /**
  * Group total toggle (F08b section 6) for the teams a list or board covers: the user's override lives in personal state (`display.groupTotal`),
  * the toggle is hidden when no team has estimates and disabled with a tooltip when the scale differs between teams.
+ * `ctl` = {value, set} lets a page with its own display default own the value.
  * `render({ count, est, unest })` returns the header number.
  */
 export function useGroupTotal(teamIds, ctl) {

@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Button } from '../../ui-kit/Button/index.jsx';
 import { IconButton } from '../../ui-kit/IconButton/index.jsx';
 import { Input } from '../../ui-kit/Input/index.jsx';
@@ -7,6 +8,7 @@ import { Tooltip } from '../../ui-kit/Tooltip/index.jsx';
 import { Chip } from '../../ui-kit/Chip/index.jsx';
 import { PRIORITIES } from '../../ui-kit/PriorityIcon/index.jsx';
 import { useT } from '../../i18n/index.jsx';
+import { rankValues, mergeValue, readRecent, pushRecent } from '../../store/quickFilter.js';
 import { DisplayDefaultFooter, SetDefaultDialog } from './DisplayDefault.jsx';
 
 export function ListToolbar({ state, refs, filterOpen, onFilterOpen, display, onDisplay, hiddenGroups, onShowHidden, insights, facets, see = [], onRemoveSee, dd, team, view }) {
@@ -18,7 +20,15 @@ export function ListToolbar({ state, refs, filterOpen, onFilterOpen, display, on
     { id: 'priority', label: 'Priority', options: PRIORITIES.map((p, i) => ({ id: String(i), label: p })) },
     { id: 'label', label: 'Label', options: refs.labels.map((l) => ({ id: l.id, label: l.name })) },
     { id: 'type', label: 'Type', options: refs.types.map((x) => ({ id: x.id, label: x.name })) },
-  ];
+    { id: 'team', label: 'Team', options: refs.teams.map((x) => ({ id: x.id, label: x.name })) },
+    { id: 'creator', label: 'Creator', options: refs.allMembers.map((m) => ({ id: m.id, label: m.name })) },
+    { id: 'project', label: 'Project', options: refs.projects.map((x) => ({ id: x.id, label: x.name })) },
+    { id: 'cycle', label: 'Cycle', options: refs.cycles.map((x) => ({ id: x.id, label: x.name })) },
+  ].map((f) => (f.id === 'label' ? { ...f, multi: true } : f));
+  const quick = useMemo(() => ({
+    search: (q) => rankValues(fields.map((f) => ({ field: f.id, label: f.label, multi: f.multi, options: f.options })), q, readRecent()),
+    onPick: (item) => { pushRecent(item.field, item.id); setFilter((cur) => mergeValue(cur, item)); },
+  }), [refs]); // eslint-disable-line react-hooks/exhaustive-deps
   const value = { ...display, groupBy: prefs.layout === 'board' ? state.boardBy : prefs.groupBy, sortField: prefs.sortField, sortDir: prefs.sortDir };
   const change = ({ ...p }) => {
     const own = {}, shared = {};
@@ -29,7 +39,7 @@ export function ListToolbar({ state, refs, filterOpen, onFilterOpen, display, on
   };
   return (
     <>
-      <FilterBuilder fields={fields} value={filter} onChange={setFilter} addLabel="Filter" open={filterOpen} onOpenChange={onFilterOpen} />
+      <FilterBuilder fields={fields} quick={quick} value={filter} onChange={setFilter} addLabel="Filter" open={filterOpen} onOpenChange={onFilterOpen} />
       {see.map((c) => <Chip key={c.facet} tone="accent" onRemove={() => onRemoveSee(c.facet)} removeLabel={`Remove ${c.facet} chip`}>{c.facet}: {c.label}</Chip>)}
       <span style={{ flex: 1 }} />
       <Input aria-label={t('common.search')} placeholder={t('common.search')} value={search} onChange={(e) => setSearch(e.target.value)} style={{ width: 180 }} />

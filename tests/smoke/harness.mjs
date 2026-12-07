@@ -20,7 +20,7 @@ export async function boot(opts = { persona: 'admin', plan: 'Enterprise' }) {
   const axe = async (what) => {
     const r = await page.evaluate(() => window.axe.run(document.querySelector('.dq-root'), { resultTypes: ['violations'], runOnly: ['wcag2a', 'wcag2aa'] }));
     const bad = r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
-    check(`axe: 0 serious on ${what}`, bad.length === 0, bad.map((v) => v.id).join(','));
+    check(`axe: 0 serious on ${what}`, bad.length === 0, bad.map((v) => `${v.id}:${v.nodes.map((n) => n.target).join(';')}`).join(','));
   };
   const dev = async (fn) => {
     await page.getByRole('button', { name: 'Open review toolbar' }).click();

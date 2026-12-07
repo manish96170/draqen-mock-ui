@@ -80,6 +80,7 @@
 @import './ProviderLabels/styles.css';
 @import './PullRequestCard/styles.css';
 @import './QueryEditor/styles.css';
+@import './QuickFilter/styles.css';
 @import './Radio/styles.css';
 @import './Rating/styles.css';
 @import './RefreshIndicator/styles.css';

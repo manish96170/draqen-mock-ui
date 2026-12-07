@@ -4,7 +4,7 @@ import { sumEstimate } from './groupTotal.js';
 
 const PRIO_RANK = [5, 1, 2, 3, 4];
 const FIELD = {
-  status: (i) => i.statusId, statusCategory: (i) => i.statusCategory, assignee: (i) => i.assigneeId || '', priority: (i) => String(i.priority),
+  status: (i) => i.statusId, statusCategory: (i) => i.statusCategory, assignee: (i) => i.assigneeId || '', creator: (i) => i.creatorId || '', priority: (i) => String(i.priority),
   type: (i) => i.typeId, project: (i) => i.projectId || '', cycle: (i) => i.cycleId || '', team: (i) => i.teamId, customer: (i) => i.customerId || '',
 };
 
