@@ -69,6 +69,7 @@
 @import './PermissionMatrix/styles.css';
 @import './Picker/styles.css';
 @import './Popover/styles.css';
+@import './PrChip/styles.css';
 @import './PrefRow/styles.css';
 @import './PresenceBar/styles.css';
 @import './PreviewLinks/styles.css';
@@ -126,6 +127,7 @@
 @import './TextConditions/styles.css';
 @import './Textarea/styles.css';
 @import './Timeline/styles.css';
+@import './TimerButton/styles.css';
 @import './Toast/styles.css';
 @import './Tooltip/styles.css';
 @import './TreeView/styles.css';

@@ -1,0 +1,58 @@
+// `npm run smoke:pr-chip`: the pull request chip (F08b section 8, M-DISP-4) and the v1.2 display property pills.
+import { visit } from './lib.mjs';
+import { boot } from './harness.mjs';
+
+const { page, check, axe, setPersona, done } = await boot();
+const search = (q) => page.getByRole('textbox', { name: 'Search' }).fill(q);
+const rowOf = (k) => page.locator('.dq-irow', { has: page.locator(`.dq-irow__key:text-is("${k}")`) });
+const pill = (n) => page.getByRole('button', { name: n, exact: true });
+
+await visit(page, '/team/ENG/issues');
+await page.getByRole('button', { name: 'Display' }).first().click();
+for (const n of ['Creator', 'Release', 'Links', 'Time in status', 'Pull requests']) check(`Display property "${n}" is offered and off by default`, (await pill(n).getAttribute('aria-pressed')) === 'false', n);
+check('No PR chip is drawn while the property is off', (await page.locator('.dq-prchip').count()) === 0);
+await pill('Pull requests').click();
+await page.keyboard.press('Escape');
+await search('beginNetepayAttempt');
+await rowOf('ENG-1').waitFor();
+const chip = rowOf('ENG-1').locator('.dq-prchip');
+check('ENG-1 (open + open PR, one in a private repository the admin may see): chip with the accessible name "2 linked pull requests"', (await chip.getAttribute('aria-label')) === '2 linked pull requests', await chip.getAttribute('aria-label'));
+await chip.focus(); await page.keyboard.press('Enter');
+const dlg = page.getByRole('dialog', { name: 'Git links: ENG-1' });
+await dlg.waitFor();
+check('The chip opens the Git links panel of the issue, with both pull requests', (await dlg.locator('article').count()) === 2, String(await dlg.locator('article').count()));
+await axe('the Git links panel');
+await page.keyboard.press('Escape');
+await page.waitForTimeout(200);
+check('Esc closes the panel and focus returns to the chip', await page.evaluate(() => document.activeElement?.classList.contains('dq-prchip')));
+await search('ENG-9');
+await rowOf('ENG-9').waitFor();
+check('ENG-9 (draft only) has no chip (draft excluded, zero omitted)', (await rowOf('ENG-9').locator('.dq-prchip').count()) === 0);
+await search('ENG-21');
+await rowOf('ENG-21').waitFor();
+check('ENG-21 (closed only) has no chip', (await rowOf('ENG-21').locator('.dq-prchip').count()) === 0);
+await search('ENG-27');
+await rowOf('ENG-27').waitFor();
+check('ENG-27 (merged only) counts: "1 linked pull requests"', (await rowOf('ENG-27').locator('.dq-prchip').getAttribute('aria-label')) === '1 linked pull requests');
+await search('');
+await page.getByRole('button', { name: 'Display' }).first().click();
+for (const n of ['Creator', 'Release', 'Links', 'Time in status']) await pill(n).click();
+await page.keyboard.press('Escape');
+check('The four other v1.2 properties draw cells when switched on', (await page.locator('.dq-irow [title^="Time in status"]').count()) > 0 && (await page.locator('.dq-irow [title^="Creator"]').count()) > 0);
+await axe('the list with all display properties on');
+await page.getByRole('button', { name: /board/i }).first().click();
+await page.waitForSelector('.dq-board__col');
+const card = page.locator('.dq-icard .dq-prchip').first();
+await card.waitFor();
+check('Board cards show the same chip', /^\d+ linked pull requests$/.test(await card.getAttribute('aria-label')));
+await axe('the board with PR chips');
+
+await setPersona('developer');
+await visit(page, '/team/ENG/issues');
+await search('beginNetepayAttempt');
+await page.locator('.dq-icard', { has: page.locator('.dq-icard__key:text-is("ENG-1")') }).waitFor();
+check('A viewer without access to the private repository sees no chip on the ENG-1 card', (await page.locator('.dq-prchip').count()) === 0);
+await search('');
+await page.locator('.dq-prchip').first().waitFor();
+check('The same viewer still sees chips on other issues', (await page.locator('.dq-prchip').count()) > 0);
+await done();

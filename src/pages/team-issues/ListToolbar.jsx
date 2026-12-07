@@ -9,12 +9,14 @@ import { Chip } from '../../ui-kit/Chip/index.jsx';
 import { filterFields } from './filterFields.js';
 import { useT } from '../../i18n/index.jsx';
 import { rankValues, mergeValue, readRecent, pushRecent } from '../../store/quickFilter.js';
+import { useAiTop } from '../../aifilter/useAiTop.jsx';
 import { DisplayDefaultFooter, SetDefaultDialog } from './DisplayDefault.jsx';
 
 export function ListToolbar({ state, refs, filterOpen, onFilterOpen, display, onDisplay, hiddenGroups, onShowHidden, insights, facets, see = [], onRemoveSee, dd, team, view, releases }) {
   const t = useT();
   const { prefs, patch, filter, setFilter, search, setSearch } = state;
   const fields = useMemo(() => filterFields(refs, releases), [refs, releases]);
+  const aiTop = useAiTop({ fields, refs, filter, setFilter });
   const quick = useMemo(() => ({
     search: (q) => rankValues(fields.filter((f) => !f.noQuick).map((f) => ({ field: f.id, label: f.label, multi: f.multi, options: f.options })), q, readRecent()),
     onPick: (item) => { pushRecent(item.field, item.id); setFilter((cur) => mergeValue(cur, item)); },
@@ -29,7 +31,7 @@ export function ListToolbar({ state, refs, filterOpen, onFilterOpen, display, on
   };
   return (
     <>
-      <FilterBuilder fields={fields} quick={quick} value={filter} onChange={setFilter} addLabel="Filter" open={filterOpen} onOpenChange={onFilterOpen} />
+      <FilterBuilder fields={fields} top={aiTop} quick={quick} value={filter} onChange={setFilter} addLabel="Filter" open={filterOpen} onOpenChange={onFilterOpen} />
       {see.map((c) => <Chip key={c.facet} tone="accent" onRemove={() => onRemoveSee(c.facet)} removeLabel={`Remove ${c.facet} chip`}>{c.facet}: {c.label}</Chip>)}
       <span style={{ flex: 1 }} />
       <Input aria-label={t('common.search')} placeholder={t('common.search')} value={search} onChange={(e) => setSearch(e.target.value)} style={{ width: 180 }} />

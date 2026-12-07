@@ -3,6 +3,7 @@ import { call } from './session.js';
 import { issuesApi } from './issues.js';
 import { commentsApi } from './comments.js';
 import { labelsApi } from './labels.js';
+import { worklogsApi } from './worklogs.js';
 
 export { session, setSession } from './session.js';
 export { ApiError } from './errors.js';
@@ -14,6 +15,6 @@ export const api = {
   labels: labelsApi,
   bootstrap: (scale, opts) => loadStore(scale, opts),
   list: (collection) => call(() => mem[collection] || []),
-  worklogs: { forIssue: (id) => call(() => mem.worklogs.filter((w) => w.issueId === id)) },
+  worklogs: worklogsApi,
   attachments: { forIssue: (id) => call(() => mem.attachments.filter((w) => w.issueId === id)) },
 };

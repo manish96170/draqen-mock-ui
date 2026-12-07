@@ -16,7 +16,7 @@ export async function boot(opts = { persona: 'admin', plan: 'Enterprise' }) {
   await page.addScriptTag({ path: axePath });
   page.setDefaultTimeout(6000);
   const results = [];
-  const check = (name, ok, info = '') => { results.push({ name, ok: !!ok, info }); };
+  const check = (name, ok, info = '') => { results.push({ name, ok: !!ok, info }); if (process.env.SMOKE_VERBOSE) console.log(`${ok ? 'PASS' : 'FAIL'} ${name} ${ok ? '' : info}`); };
   const axe = async (what) => {
     const r = await page.evaluate(() => window.axe.run(document.querySelector('.dq-root'), { resultTypes: ['violations'], runOnly: ['wcag2a', 'wcag2aa'] }));
     const bad = r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');

@@ -83,6 +83,7 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | PermissionMatrix | stateOf, PermissionMatrix | `PermissionMatrix/PermissionMatrix.stories.jsx` | Summary of a group's children for one column. |
 | Picker | Picker | `Picker/Picker.stories.jsx` |  |
 | Popover | Popover | `Popover/Popover.stories.jsx` | Anchored popover. `trigger` is one element (ref + aria props are merged in). |
+| PrChip | PrChip | `PrChip/PrChip.stories.jsx` | Linked pull request count (F08b section 8): a small button with the number; omitted when the count is zero. |
 | PrefRow | PrefRow | `PrefRow/PrefRow.stories.jsx` | One preference: label + select or switch + inherited/overridden/locked source. Store-free. |
 | PresenceBar | presenceColor, usePresence, PresenceBar, PresenceCursors | `PresenceBar/PresenceBar.stories.jsx` | MOCK collaboration presence over BroadcastChannel (other tabs of this origin). `bots` = simulated remote editors for single-tab review. |
 | PreviewLinks | safePreviews, PreviewLinks | `PreviewLinks/PreviewLinks.stories.jsx` | Only https links are shown (F29 RULE-41); the host is the visible text and links are never fetched by Draqen. |
@@ -145,6 +146,7 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | TextConditions | TextConditions | `TextConditions/TextConditions.stories.jsx` | Text conditions on fields (title, description ...) combined with ALL / ANY. |
 | Textarea | Textarea | `Textarea/Textarea.stories.jsx` |  |
 | Timeline | Timeline | `Timeline/Timeline.stories.jsx` | Gantt-style timeline. rows: [{id,label,start,end,progress?,tone?,leading?,markers?:[{date,label}],locked?}], deps: [{from,to}] (arrow from end of `from` to start of `to`; |
+| TimerButton | TimerButton | `TimerButton/TimerButton.stories.jsx` | Start, pause and stop controls of one issue's timer (F05b section 7). Store-free: the parent ticks `elapsed` (a formatted string) from a monotonic clock. |
 | Toast | useToast, ToastProvider | `Toast/Toast.stories.jsx` | Provider + live region. `push({title, kind, undo, duration})`; Mod+Z calls `undoLast()`. |
 | Tooltip | Tooltip | `Tooltip/Tooltip.stories.jsx` | Tooltip around a single child element. |
 | TreeView | TreeView | `TreeView/TreeView.stories.jsx` | Nested tree (role=tree). Arrows move/expand, Alt+Right indents, Alt+Left outdents, drag a node onto another to nest it. |
@@ -156,4 +158,4 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | VirtualList | VirtualList | `VirtualList/VirtualList.stories.jsx` | Row role per container role. Use 'list' when rows hold interactive controls (listbox options must be presentational). |
 | WidgetGrid | WidgetGrid, compact | `WidgetGrid/WidgetGrid.stories.jsx` | 12-column widget grid. items: [{id,x,y,w,h,node}]. In edit mode widgets drag (handle) and resize (corner) with snap; |
 
-**151 components.**
+**153 components.**

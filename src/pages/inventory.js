@@ -10,6 +10,7 @@ const M = ['MatrixEditorPage', 'MatrixTable', 'DraftPublishBar'];
 
 export const INVENTORY = [
   ['inbox', '/inbox', 'Inbox', 'Work', 'ui/inbox.md', ['ListPage', 'VirtualList', 'PeekPanel']],
+  ['my-time', '/my-time', 'My time', 'Work', 'features/F05b-time-capture-l2.md', ['ListPage', 'SimpleTable', 'EmptyState'], { feature: 'time_tracking', perm: 'worklog.create' }],
   ['drafts', '/drafts', 'Drafts', 'Work', 'ui/issue-list-surfaces.md', ['ListPage', 'SimpleTable', 'EmptyState']],
   ['my-issues', '/my-issues', 'My issues', 'Work', 'ui/views-search-home.md', L],
   ['team-issues', '/team/:team/issues', 'Team issues', 'Work', 'ui/issue-list.md', ['ListPage', 'VirtualList', 'Board', 'IssueRow', 'FilterBuilder', 'PeekPanel', 'Picker'], { reference: true }],

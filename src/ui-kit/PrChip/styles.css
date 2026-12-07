@@ -1,0 +1,2 @@
+.dq-prchip { flex:none; display:inline-flex; align-items:center; gap:var(--dq-space-2); height:20px; padding:0 var(--dq-space-3); border:0; border-radius:var(--dq-radius-sm); background:var(--dq-bg-sunken); color:var(--dq-text-secondary); font-size:var(--dq-f12); cursor:pointer; }
+.dq-prchip:hover { background:var(--dq-bg-hover); color:var(--dq-text-primary); }

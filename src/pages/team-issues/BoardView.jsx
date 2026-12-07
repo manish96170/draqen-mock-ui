@@ -9,6 +9,7 @@ import { Avatar } from '../../ui-kit/Avatar/index.jsx';
 import { sumEstimate } from '../../store/groupTotal.js';
 import { GroupBoard } from '../../groupboard/GroupBoard.jsx';
 import { ColumnHead } from './ColumnHead.jsx';
+import { useRowExtras } from '../../gitlinks/RowExtras.jsx';
 
 /** Board layout: one column per workflow status; drag to change status (gate prompt applies). Column menus, WIP limits and hidden columns; cards share the issue menu. */
 export function BoardView({ groupBy = 'status', ...props }) {
@@ -32,10 +33,7 @@ function StatusBoard({ renderTotal, rows, refs, onOpen, onUpdate, onMenu, hidden
   return (
     <>
       <Board columns={columns} onMove={(id, to) => onUpdate(id, { statusId: to })}
-        renderCard={(it) => <IssueCard issue={{ ...it, labels: it.labelIds.map((l) => refs.labels.find((x) => x.id === l)).filter(Boolean) }} onOpen={onOpen}
-          onContextMenu={(e) => { e.preventDefault(); onMenu(it.id, { x: e.clientX, y: e.clientY }); }}
-          more={<IconButton size="sm" icon="more" label={`Actions for ${it.key}`} aria-haspopup="menu" onClick={(e) => onMenu(it.id, { rect: e.currentTarget.getBoundingClientRect() })} />}
-          priority={<PriorityIcon level={it.priority} />} assignee={it.assigneeId ? <Avatar id={it.assigneeId} name={who(it.assigneeId)?.name} /> : null} />} />
+        renderCard={(it) => <BoardCard it={it} refs={refs} onOpen={onOpen} onMenu={onMenu} who={who} />} />
       {hiddenList.length > 0 && (
         <aside aria-label="Hidden columns" className="dq-board__hidden">
           <strong>Hidden columns</strong>
@@ -43,5 +41,15 @@ function StatusBoard({ renderTotal, rows, refs, onOpen, onUpdate, onMenu, hidden
         </aside>
       )}
     </>
+  );
+}
+
+function BoardCard({ it, refs, onOpen, onMenu, who }) {
+  const { prCount, onPrs } = useRowExtras(it.key);
+  return (
+    <IssueCard issue={{ ...it, labels: it.labelIds.map((l) => refs.labels.find((x) => x.id === l)).filter(Boolean) }} onOpen={onOpen} prCount={prCount} onPrs={onPrs}
+      onContextMenu={(e) => { e.preventDefault(); onMenu(it.id, { x: e.clientX, y: e.clientY }); }}
+      more={<IconButton size="sm" icon="more" label={`Actions for ${it.key}`} aria-haspopup="menu" onClick={(e) => onMenu(it.id, { rect: e.currentTarget.getBoundingClientRect() })} />}
+      priority={<PriorityIcon level={it.priority} />} assignee={it.assigneeId ? <Avatar id={it.assigneeId} name={who(it.assigneeId)?.name} /> : null} />
   );
 }

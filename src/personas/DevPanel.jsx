@@ -16,6 +16,8 @@ import { useT } from '../i18n/index.jsx';
 import { LANGS } from '../i18n/index.jsx';
 
 const RealtimeDev = lazy(() => import('../realtime/DevSection.jsx'));
+const AiDev = lazy(() => import('../aifilter/DevSection.jsx'));
+const TimersDev = lazy(() => import('../timers/DevSection.jsx'));
 const opts = (a) => a.map((x) => ({ id: x.id || x, label: x.label || x }));
 
 /** Body of the floating review toolbar (lazy-loaded when first opened): persona, plan, theme, density, language, mode, latency, scale. */
@@ -58,7 +60,7 @@ export default function DevPanel({ onClose }) {
       <Switch checked={host.facetsInsights !== false} onChange={(v) => setHost({ ...host, facetsInsights: v })} label="Setting: facet tabs in the Insights panel (views.facets.insights_panel)" />
       <Switch checked={!!host.desktopLinkTemplate} onChange={(v) => setHost({ ...host, desktopLinkTemplate: v ? 'draqen-desktop://issue/{key}' : '' })} label="Host: desktop app deep link (Open in)" />
       <Switch checked={host.workspaces > 1} onChange={(v) => setHost({ ...host, workspaces: v ? 3 : 1 })} label="Host: several workspaces" />
-      <Suspense fallback={null}><RealtimeDev /></Suspense>
+      <Suspense fallback={null}><RealtimeDev /><AiDev /><TimersDev /></Suspense>
       <Button size="sm" onClick={() => dispatch(simulateRemoteEdit())}>Remote edit of a queued issue</Button>
       <div className="dq-dev__foot"><Button size="sm" onClick={() => dispatch(bootstrapData({ reset: true }))}>Reset data</Button><span>{status.status} · {status.dataMs}ms</span></div>
     </aside>
