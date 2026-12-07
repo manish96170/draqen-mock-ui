@@ -43,4 +43,8 @@ describe('insights', () => {
     expect(toCsv(r).split('\n')[0]).toBe('"Slice","Value"'); expect(toCsv(r)).toContain('"Todo","3"');
     expect(toMarkdownTable(r)).toContain('| Todo | 3 |');
   });
+  it('effort sums the estimates and counts an unestimated issue as zero', () => {
+    const r = computeInsights([mk('a', { estimate: 3 }), mk('b', { estimate: 5 }), mk('c')], { measure: 'effort', slice: 'status' }, lk);
+    expect(r.buckets[0].value).toBe(8);
+  });
 });

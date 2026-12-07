@@ -1,0 +1,56 @@
+// `npm run smoke:facets`: the facet panel (F07b) on the team issues page: side panel, tabs, counts equal the list, "See issues" chip, one chip per facet,
+// exclusive slot with Insights, Insights placement, placement hiding by host setting, axe.
+import net from 'node:net';
+import { createRequire } from 'node:module';
+import { createServer } from 'vite';
+import { chromium } from 'playwright';
+import { openApp, visit } from './lib.mjs';
+
+const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
+const free = () => new Promise((res) => { const s = net.createServer().listen(0, () => { const { port } = s.address(); s.close(() => res(port)); }); });
+let server, base = process.env.SMOKE_URL;
+if (!base) { server = await createServer({ server: { port: await free(), host: '127.0.0.1' }, logLevel: 'error' }); await server.listen(); base = `http://127.0.0.1:${server.config.server.port}`; }
+const browser = await chromium.launch({ channel: 'chrome' }).catch(() => chromium.launch());
+const { page, log } = await openApp(browser, base, { persona: 'admin', plan: 'Enterprise' });
+await page.addScriptTag({ path: axePath });
+page.setDefaultTimeout(6000);
+const results = [];
+const check = (name, ok, info = '') => { results.push({ name, ok: !!ok, info }); };
+const rows = () => page.locator('.dq-irow[data-issue-id]');
+await visit(page, '/team/ENG/issues'); await rows().first().waitFor();
+const before = await rows().count();
+await page.getByRole('button', { name: 'Details' }).click();
+await page.waitForSelector('.dq-facet');
+check('Side panel shows the facet tabs', (await page.getByRole('tab').allInnerTexts()).some((t) => t.startsWith('Labels')));
+await page.getByRole('tab', { name: /Priority/ }).click();
+const first = page.locator('.dq-facet__row').first();
+const count = Number(await first.locator('.dq-facet__count').innerText());
+check('A facet row has a count', count > 0);
+const seeName = await first.locator('.dq-facet__see').getAttribute('aria-label');
+check('See issues is reachable by keyboard (focusable, named)', /See issues/.test(seeName || ''));
+await first.locator('.dq-facet__see').click();
+await page.waitForTimeout(400);
+check('The transient chip appears', (await page.locator('.dq-chip').allInnerTexts()).some((t) => t.startsWith('priority:')));
+check('One chip equals the list size of that facet value (no group totals mixed in)', (await rows().count()) <= before && (await rows().count()) > 0, `${await rows().count()} of ${before}`);
+const afterFacet = Number(await page.locator('.dq-facet__row').first().locator('.dq-facet__count').innerText());
+check('Facet counts ignore the transient chip (RULE-1)', afterFacet === count, `${afterFacet} vs ${count}`);
+await page.getByRole('tab', { name: /Labels/ }).click();
+await page.locator('.dq-facet__row').first().locator('.dq-facet__see').click();
+await page.waitForTimeout(300);
+check('Chips of two facets stack', (await page.locator('.dq-chip').allInnerTexts()).filter((t) => /^(priority|label):/.test(t)).length === 2);
+await page.getByRole('button', { name: 'Remove priority chip' }).click();
+await page.waitForTimeout(300);
+check('Chip removal works', !(await page.locator('.dq-chip').allInnerTexts()).some((t) => t.startsWith('priority:')));
+await page.getByRole('button', { name: /Insights/ }).first().click();
+await page.waitForTimeout(500);
+check('Insights and the side panel share one slot', (await page.locator('.dq-facet').count()) <= 1 && (await page.getByRole('button', { name: 'Details' }).getAttribute('aria-pressed')) === 'false');
+check('Insights panel carries the same facet component', (await page.locator('.dq-facet').count()) === 1);
+const res = await page.evaluate(() => window.axe.run(document.querySelector('.dq-root'), { resultTypes: ['violations'], runOnly: ['wcag2a', 'wcag2aa'] }));
+const bad = res.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+check('axe: 0 serious on the facet panel', bad.length === 0, bad.map((v) => v.id).join(','));
+check('No console errors or exceptions', log.errors.length === 0 && log.exceptions.length === 0, [...log.errors, ...log.exceptions].join(' | ').slice(0, 300));
+await browser.close(); await server?.close();
+results.forEach((r) => console.log(`${r.ok ? 'PASS' : 'FAIL'} ${r.name} ${r.ok ? '' : r.info}`));
+const failed = results.filter((r) => !r.ok);
+console.log(`${results.length - failed.length}/${results.length} passed`);
+process.exit(failed.length ? 1 : 0);

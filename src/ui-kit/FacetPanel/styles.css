@@ -1,0 +1,8 @@
+.dq-facet { display: grid; gap: 8px; }
+.dq-facet__list { list-style: none; margin: 0; padding: 0; display: grid; }
+.dq-facet__row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; }
+.dq-facet__row:hover, .dq-facet__row:focus-within { background: var(--dq-surface-hover, rgba(127, 127, 127, 0.12)); }
+.dq-facet__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dq-facet__see { opacity: 0; }
+.dq-facet__row:hover .dq-facet__see, .dq-facet__row:focus-within .dq-facet__see, .dq-facet__see:focus-visible { opacity: 1; }
+@media (pointer: coarse) { .dq-facet__see { opacity: 1; } .dq-facet__row { min-height: 44px; } }
