@@ -14,7 +14,7 @@ const { page, axe, finish, openInsights, pane, pick } = await start({ scale: SCA
 await openInsights();
 const sw = pane().getByRole('group', { name: 'Chart type' });
 const scatterBtn = sw.getByRole('button', { name: 'Scatter' });
-check('Scatter is disabled for the count measure with a visible reason', (await scatterBtn.getAttribute('aria-disabled')) === 'true' && (await pane().getByText(/Scatter: needs a time measure/).count()) === 1);
+check('Scatter is disabled for the count measure with a visible reason', (await scatterBtn.getAttribute('aria-disabled')) === 'true' && (await pane().getByText(/Scatter needs a time measure/).count()) === 1);
 await scatterBtn.click({ force: true }); await page.waitForTimeout(150);
 check('A disabled chart type does nothing', (await pane().locator('.dq-scatter').count()) === 0);
 await pick('Measure', 'age');

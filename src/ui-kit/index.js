@@ -111,6 +111,7 @@ export { sortAreas, areaNodes, RiskScore } from './RiskScore/index.jsx';
 export { RowListEditor } from './RowListEditor/index.jsx';
 export { RuleBlock } from './RuleBlock/index.jsx';
 export { ScatterChart } from './ScatterChart/index.jsx';
+export { ScopeSeriesChart } from './ScopeSeriesChart/index.jsx';
 export { SearchBar } from './SearchBar/index.jsx';
 export { Highlight, SearchResultRow } from './SearchResultRow/index.jsx';
 export { SectionCard } from './SectionCard/index.jsx';
