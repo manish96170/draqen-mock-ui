@@ -7,8 +7,9 @@ import { Tooltip } from '../../ui-kit/Tooltip/index.jsx';
 import { Chip } from '../../ui-kit/Chip/index.jsx';
 import { PRIORITIES } from '../../ui-kit/PriorityIcon/index.jsx';
 import { useT } from '../../i18n/index.jsx';
+import { DisplayDefaultFooter, SetDefaultDialog } from './DisplayDefault.jsx';
 
-export function ListToolbar({ state, refs, filterOpen, onFilterOpen, display, onDisplay, hiddenGroups, onShowHidden, insights, facets, see = [], onRemoveSee }) {
+export function ListToolbar({ state, refs, filterOpen, onFilterOpen, display, onDisplay, hiddenGroups, onShowHidden, insights, facets, see = [], onRemoveSee, dd, team, view }) {
   const t = useT();
   const { prefs, patch, filter, setFilter, search, setSearch } = state;
   const fields = [
@@ -32,7 +33,8 @@ export function ListToolbar({ state, refs, filterOpen, onFilterOpen, display, on
       {see.map((c) => <Chip key={c.facet} tone="accent" onRemove={() => onRemoveSee(c.facet)} removeLabel={`Remove ${c.facet} chip`}>{c.facet}: {c.label}</Chip>)}
       <span style={{ flex: 1 }} />
       <Input aria-label={t('common.search')} placeholder={t('common.search')} value={search} onChange={(e) => setSearch(e.target.value)} style={{ width: 180 }} />
-      <DisplayOptions label={t('list.display')} value={value} onChange={change} hiddenGroups={hiddenGroups} onShowHidden={onShowHidden} layout={prefs.layout} multiTeam={false} />
+      <DisplayOptions label={t('list.display')} value={value} onChange={change} hiddenGroups={hiddenGroups} onShowHidden={onShowHidden} layout={prefs.layout} multiTeam={false} footer={dd && <DisplayDefaultFooter dd={dd} />} />
+      {dd && team && <SetDefaultDialog dd={dd} team={team} view={view} snap={dd.snapshot(display, prefs)} />}
       {facets && <Tooltip label="View details"><Button size="sm" icon="list" aria-pressed={facets.open} onClick={facets.toggle}>Details</Button></Tooltip>}
       {insights && <Tooltip label="View insights" shortcut="Shift+I"><Button size="sm" icon="chart" aria-pressed={insights.open} onClick={insights.toggle}>Insights <Chip tone="accent">Plus</Chip></Button></Tooltip>}
       <Tooltip label={prefs.layout === 'list' ? t('list.layout.board') : t('list.layout.list')} shortcut="Mod+B">

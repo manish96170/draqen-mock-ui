@@ -40,7 +40,8 @@ export default function TeamIssuesPage({ params, query: urlQuery }) {
   const density = useSelector((s) => s.settings.density);
   const entities = useSelector((st) => st.issues.entities);
   const peekReq = useSelector((s) => s.ui.peekIssueId);
-  const { personal, state, result, selection, hidden } = useTeamList(team, refs, urlQuery.view);
+  const { dd, personal, state, result, selection, hidden } = useTeamList(team, refs, urlQuery.view);
+  const onDisplay = (p) => { dispatch(personalActions.setDisplay(p)); dd.mark(Object.keys(p)); };
   const { rows, total, ms, loading } = result;
   const { update, gate } = useIssueActions();
   const { run } = useIssueMenu();
@@ -57,7 +58,7 @@ export default function TeamIssuesPage({ params, query: urlQuery }) {
   const h = usePageHandlers({ team, rows, state, selection });
   const facets = useFacets({ teamId: team?.id, baseFilter: state.baseFilter, entities, addSee: state.addSeeChip });
   const onSee = facets.onSee;
-  const gt = useGroupTotal(team ? [team.id] : []);
+  const gt = useGroupTotal(team ? [team.id] : [], { value: personal.display.groupTotal, set: (v) => onDisplay({ groupTotal: v }) });
   const ins = useInsights({ rows, entities, viewKey: `${team?.key}:${urlQuery.view || 'all'}`, entitled, active: !!peek, facets, onSee });
   const targetIds = cur() ? menu.idsFor(cur()) : [...selection.ids];
   useKeyScope('list'); useKeyScope('issue');
@@ -81,7 +82,7 @@ export default function TeamIssuesPage({ params, query: urlQuery }) {
   return (
     <ListPage title={team.name} subtitle={<><span className="dq-tabular">{total}</span> {t.term('issue', true).toLowerCase()} {ms > 0 && <Chip tone="neutral">{ms.toFixed(1)}ms worker</Chip>}</>}
       actions={<QuickCreate teamId={team.id} />} tabs={<ViewTabs teamKey={team.key} value={urlQuery.view || 'all'} onChange={(v) => nav(`/team/${team.key}/issues${v === 'all' ? '' : `?view=${v}`}`)} />}
-      toolbar={<ListToolbar state={state} refs={refs} filterOpen={filterOpen} onFilterOpen={setFilterOpen} display={personal.display} onDisplay={(p) => dispatch(personalActions.setDisplay(p))} hiddenGroups={hidden.length} onShowHidden={() => dispatch(personalActions.clearHiddenGroups())} insights={ins.toolbar} facets={facets.toolbar} see={state.see} onRemoveSee={state.removeSee} />}
+      toolbar={<ListToolbar state={state} refs={refs} filterOpen={filterOpen} onFilterOpen={setFilterOpen} display={personal.display} onDisplay={onDisplay} dd={dd} team={team} view={urlQuery.view} hiddenGroups={hidden.length} onShowHidden={() => dispatch(personalActions.clearHiddenGroups())} insights={ins.toolbar} facets={facets.toolbar} see={state.see} onRemoveSee={state.removeSee} />}
       banner={<BulkBar selection={selection} refs={refs} onApply={(ids, p) => ids.forEach((id) => update(id, p, { silent: true }))} onDelete={(ids) => { run('issue.delete', ids); selection.clear(); }} />}
       peek={peek ? <PeekIssue id={peek} refs={refs} onClose={() => setPeek(null)} onUpdate={update} /> : (facets.pane(onSee) || ins.pane)}>
       {board ? <BoardView groupBy={state.query.groupBy} renderTotal={gt.render} rows={rows} refs={refs} onOpen={(id) => setPeek(id)} onUpdate={(id, p) => update(id, p)} onMenu={menu.open} hidden={personal.hiddenColumns[team.key] || {}} wip={personal.wip} collapsed={colCollapsed} canCreate={can('issue.create')} onColumnAdd={(s) => h.create({ statusId: s.id })} onColumnAction={onColumn} /> : (

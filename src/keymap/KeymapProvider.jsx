@@ -34,7 +34,9 @@ export function KeymapProvider({ children, onHint, disabled }) {
     if (disabled || e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
     const k = eventKey(e);
     if (!k) return;
-    const inField = isEditable(e.composedPath?.()[0] || e.target);
+    const target = e.composedPath?.()[0] || e.target;
+    if ((k === 'enter' || k === 'space') && target?.tagName === 'BUTTON' && target.closest?.('[role=dialog]')) return; // a button inside a popover or dialog keeps its own Enter and Space
+    const inField = isEditable(target);
     const seq = pending.current ? `${pending.current} ${k}` : k;
     const hit = resolve(seq);
     if (hit && (!inField || hit.inEditor)) {

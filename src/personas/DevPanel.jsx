@@ -47,6 +47,7 @@ export default function DevPanel({ onClose }) {
       <Switch checked={!!s.termOverrides.issue} onChange={(v) => set({ termOverrides: v ? { issue: ['Ticket', 'Tickets'] } : {} })} label='Rename "Issue" to "Ticket"' />
       <Switch checked={false} onChange={() => { session.failNext = true; }} label="Fail next request" />
       <Switch checked={s.offline} onChange={(v) => set({ offline: v })} label="Offline (queue writes)" />
+      <Switch checked={!!s.staleDefault} onChange={(v) => set({ staleDefault: v })} label="Next Set as default hits a stale version" />
       <Switch checked={s.workspaceState === 'banned'} onChange={(v) => set({ workspaceState: v ? 'banned' : 'active' })} label="workspace_state = banned" />
       <Switch checked={s.workspaceState === 'empty'} onChange={(v) => set({ workspaceState: v ? 'empty' : 'active' })} label="Empty workspace (onboarding)" />
       <Switch checked={structure.s.settings.initiativesEnabled} onChange={(v) => structure.setting({ initiativesEnabled: v })} label="Workspace: initiatives (planning.initiatives_enabled)" />
