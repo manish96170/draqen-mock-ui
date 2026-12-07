@@ -59,7 +59,7 @@ export default function TeamIssuesPage({ params, query: urlQuery }) {
   const facets = useFacets({ teamId: team?.id, baseFilter: state.baseFilter, entities, addSee: state.addSeeChip, ctx });
   const onSee = facets.onSee;
   const gt = useGroupTotal(team ? [team.id] : [], { value: personal.display.groupTotal, set: (v) => onDisplay({ groupTotal: v }) });
-  const ins = useInsights({ rows, entities, viewKey: `${team?.key}:${urlQuery.view || 'all'}`, entitled, active: !!peek, facets, onSee, onChips: state.addSeeChips, noChips: { active: state.see.length > 0, query: state.query, baseFilter: state.baseFilter } });
+  const ins = useInsights({ rows, entities, viewKey: `${team?.key}:${urlQuery.view || 'all'}`, entitled, active: !!peek, facets, onSee, onChips: state.addSeeChips, onOpenIssue: (id) => setPeek(id), noChips: { active: state.see.length > 0, query: state.query, baseFilter: state.baseFilter } });
   const targetIds = cur() ? menu.idsFor(cur()) : [...selection.ids];
   useKeyScope('list'); useKeyScope('issue');
   useIssueKeys({ getRow: cur, rows, selection, manualSort, surface: board ? 'board' : 'row' });

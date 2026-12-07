@@ -1,0 +1,3 @@
+.dq-cts__row { display:flex; flex-wrap:wrap; gap:var(--dq-space-2); }
+.dq-cts__why { margin:var(--dq-space-2) 0 0; font-size:var(--dq-f12); color:var(--dq-text-secondary); }
+.dq-cts [aria-disabled="true"] { opacity:.6; cursor:not-allowed; }

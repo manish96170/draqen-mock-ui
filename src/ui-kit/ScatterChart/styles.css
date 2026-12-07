@@ -1,0 +1,8 @@
+.dq-scatter__pt { color:var(--dq-text-primary); cursor:pointer; }
+.dq-scatter__pt:focus, .dq-scatter__pt:focus-visible { outline:2px solid var(--dq-focus-ring); outline-offset:2px; stroke-width:2.4; }
+.dq-scatter__all { stroke:var(--dq-text-secondary); stroke-width:.6; opacity:.7; }
+.dq-scatter__pct-line { stroke:var(--dq-text-primary); stroke-width:1.6; }
+.dq-scatter__read { margin:0; font-size:var(--dq-f12); color:var(--dq-text-secondary); min-height:1.4em; }
+.dq-scatter__pager { display:flex; align-items:center; gap:var(--dq-space-4); font-size:var(--dq-f12); }
+.dq-scatter__points { table-layout:auto; }
+@media (prefers-reduced-motion: no-preference) { .dq-scatter__pt { transition:stroke-width .12s ease; } }

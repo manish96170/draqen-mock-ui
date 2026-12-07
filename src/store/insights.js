@@ -37,8 +37,8 @@ export function keysOf(i, axis, lk) {
     default: return [];
   }
 }
-const days = (a, b) => Math.max(0, (Date.parse(b) - Date.parse(a)) / DAY);
-function measureOf(i, m, now) {
+export const days = (a, b) => Math.max(0, (Date.parse(b) - Date.parse(a)) / DAY);
+export function measureOf(i, m, now) {
   if (m === 'count') return 1;
   if (m === 'effort') return i.estimate || 0;
   if (m === 'age') return days(i.createdAt, new Date(now).toISOString());

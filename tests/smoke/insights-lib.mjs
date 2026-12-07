@@ -8,6 +8,12 @@ import { openApp, visit } from './lib.mjs';
 const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const free = () => new Promise((res) => { const s = net.createServer().listen(0, () => { const { port } = s.address(); s.close(() => res(port)); }); });
 
+const results = [];
+const closers = [];
+const logs = [];
+export const check = (name, ok, info = '') => { results.push({ name, ok: !!ok, info }); };
+
+/** May be called more than once (another data scale); `finish` closes everything and reports all checks. */
 export async function start(opts = {}) {
   let server, base = process.env.SMOKE_URL;
   if (!base) { server = await createServer({ server: { port: await free(), host: '127.0.0.1' }, logLevel: 'error' }); await server.listen(); base = `http://127.0.0.1:${server.config.server.port}`; }
@@ -15,16 +21,16 @@ export async function start(opts = {}) {
   const { page, log } = await openApp(browser, base, { persona: 'admin', plan: 'Enterprise', ...opts });
   await page.addScriptTag({ path: axePath });
   page.setDefaultTimeout(6000);
-  const results = [];
-  const check = (name, ok, info = '') => { results.push({ name, ok: !!ok, info }); };
+  closers.push(async () => { await browser.close(); await server?.close(); }); logs.push(log);
   const axe = async (name) => {
     const res = await page.evaluate(() => window.axe.run(document.querySelector('.dq-root'), { resultTypes: ['violations'], runOnly: ['wcag2a', 'wcag2aa'] }));
     const bad = res.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     check(`axe: 0 serious or critical on ${name}`, bad.length === 0, bad.map((v) => `${v.id}:${v.nodes[0]?.html.slice(0, 80)}`).join(' | '));
   };
   const finish = async () => {
-    check('No console errors or exceptions', log.errors.length === 0 && log.exceptions.length === 0, [...log.errors, ...log.exceptions].join(' | ').slice(0, 300));
-    await browser.close(); await server?.close();
+    const errs = logs.flatMap((l) => [...l.errors, ...l.exceptions]);
+    check('No console errors or exceptions', errs.length === 0, errs.join(' | ').slice(0, 300));
+    for (const c of closers) await c();
     results.forEach((r) => console.log(`${r.ok ? 'PASS' : 'FAIL'} ${r.name} ${r.ok ? '' : r.info}`));
     const failed = results.filter((r) => !r.ok);
     console.log(`${results.length - failed.length}/${results.length} passed`);
