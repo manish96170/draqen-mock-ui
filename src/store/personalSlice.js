@@ -26,6 +26,8 @@ export const SEED = {
   hiddenColumns: {},
   wip: {},
   display: { completedWindow: 'all', showTriage: false, nested: 'all', groupOrderDir: 'asc', groupTotal: 'count', props: ['project', 'cycle', 'labels', 'due', 'assignee', 'updated'], showEmptyGroups: false },
+  teamDefaults: {},
+  displayOver: {},
   facets: { open: false },
   insights: { open: false, measure: 'count', slice: 'status', segment: 'none', savedFor: {} },
 };
@@ -62,6 +64,9 @@ export const personalSlice = createSlice({
     hideColumn: (s, { payload: { team, id, on } }) => { const t = s.hiddenColumns[team] || (s.hiddenColumns[team] = {}); if (on) t[id] = true; else delete t[id]; },
     setWip: (s, { payload: { id, n } }) => { if (n > 0) s.wip[id] = n; else delete s.wip[id]; },
     setDisplay: (s, { payload }) => { s.display = { ...s.display, ...payload }; },
+    markOver: (s, { payload: { scope, keys } }) => { s.displayOver[scope] = [...new Set([...(s.displayOver[scope] || []), ...keys])]; },
+    clearOver: (s, { payload }) => { delete s.displayOver[payload]; },
+    setTeamDefault: (s, { payload: { scope, entry } }) => { s.teamDefaults[scope] = entry; },
     setInsights: (s, { payload }) => { s.insights = { ...s.insights, ...payload }; if (payload.open) s.facets = { ...s.facets, open: false }; }, // one slot: insights and the side panel are exclusive
     setFacets: (s, { payload }) => { s.facets = { ...s.facets, ...payload }; if (payload.open) s.insights = { ...s.insights, open: false }; },
   },

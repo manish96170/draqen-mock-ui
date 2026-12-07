@@ -16,7 +16,7 @@ export function FilterChips({ filters, onRemove, onClear, clearLabel }) {
           </Chip>
         </span>
       ))}
-      {onClear && filters.length > 1 && <button type="button" className="dq-fchips__clear" onClick={onClear}>{clearLabel}</button>}
+      {onClear && filters.length > 1 && <span role="listitem"><button type="button" className="dq-fchips__clear" onClick={onClear}>{clearLabel}</button></span>}
     </div>
   );
 }

@@ -94,6 +94,7 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | ProviderLabels | MAX_LABEL_CHANGES, ProviderLabels | `ProviderLabels/ProviderLabels.stories.jsx` | Provider (GitHub-style) labels of a pull request: chips plus a "+" picker that searches the provider's existing labels only (F29 RULE-30). |
 | PullRequestCard | Reviewers, PullRequestCard | `PullRequestCard/PullRequestCard.stories.jsx` | Reviewer avatars with a state glyph (shape, not only colour). |
 | QueryEditor | QueryEditor, parseQuery, printQuery, suggest | `QueryEditor/QueryEditor.stories.jsx` | Text query editor with autocomplete (fields, values) and inline error hints. Pair with parseQuery/printQuery to sync with a visual builder. |
+| QuickFilter | QuickFilter | `QuickFilter/QuickFilter.stories.jsx` | Quick value filter input: a combobox that searches the values of every field at once. `search(query)` returns [{field, id, label, group, multi}] already ranked |
 | Radio | RadioGroup | `Radio/Radio.stories.jsx` | Radio group (native radios give arrow-key roving for free). |
 | Rating | Rating | `Rating/Rating.stories.jsx` | Star rating, read-only display (`value` may be fractional) or interactive when `onChange` is given. |
 | RefreshIndicator | RefreshIndicator | `RefreshIndicator/RefreshIndicator.stories.jsx` | Auto-refresh control with "last updated" text. Calls onRefresh every `interval` seconds (0 = off). |
@@ -152,4 +153,4 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | VirtualList | VirtualList | `VirtualList/VirtualList.stories.jsx` | Row role per container role. Use 'list' when rows hold interactive controls (listbox options must be presentational). |
 | WidgetGrid | WidgetGrid, compact | `WidgetGrid/WidgetGrid.stories.jsx` | 12-column widget grid. items: [{id,x,y,w,h,node}]. In edit mode widgets drag (handle) and resize (corner) with snap; |
 
-**147 components.**
+**148 components.**

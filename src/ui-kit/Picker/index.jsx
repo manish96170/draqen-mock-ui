@@ -9,7 +9,7 @@ import { useKitLabels } from '../_core/labels.jsx';
 
 /** @typedef {{id:string,label:string,leading?:any,hint?:string,keywords?:string}} PickerOption */
 
-function PickerBody({ options, load, value, multi, onPick, close, placeholder, emptyLabel }) {
+function PickerBody({ options, load, value, multi, onPick, close, placeholder, emptyLabel, focus = true }) {
   const [q, setQ] = useState('');
   const [remote, setRemote] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -30,7 +30,7 @@ function PickerBody({ options, load, value, multi, onPick, close, placeholder, e
   const { active, setActive, onKeyDown } = useActive(list.length, choose);
   return (
     <div className="dq-picker" onKeyDown={(e) => { onKeyDown(e); if (e.key === 'Tab') close(); }}>
-      <input autoFocus className="dq-picker__search" placeholder={placeholder} value={q} role="combobox" aria-expanded="true"
+      <input autoFocus={focus} className="dq-picker__search" placeholder={placeholder} value={q} role="combobox" aria-expanded="true"
         aria-controls={lid} aria-activedescendant={list[active] ? `${lid}-${active}` : undefined} aria-label={placeholder}
         onChange={(e) => { setQ(e.target.value); setActive(0); }} />
       <ul id={lid} role="listbox" aria-multiselectable={multi || undefined} className="dq-picker__list">
@@ -70,13 +70,13 @@ export function Picker({ trigger, options, load, value, multi, onChange, open, o
 }
 
 /** Inline (non-popover) list for composing inside other popovers. */
-function Inline({ options, value, multi, onChange, onPick, placeholder = 'Search…', emptyLabel = 'No results' }) {
+function Inline({ options, value, multi, onChange, onPick, placeholder = 'Search…', emptyLabel = 'No results', focus = true }) {
   const pick = (o) => {
     if (onPick) return onPick(o);
     if (!multi) return onChange?.(o.id);
     const cur = value || [];
     return onChange?.(cur.includes(o.id) ? cur.filter((x) => x !== o.id) : [...cur, o.id]);
   };
-  return <PickerBody {...{ options, value, multi, placeholder, emptyLabel }} onPick={pick} close={() => {}} />;
+  return <PickerBody {...{ options, value, multi, placeholder, emptyLabel, focus }} onPick={pick} close={() => {}} />;
 }
 Picker.Inline = Inline;

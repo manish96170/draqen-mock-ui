@@ -93,6 +93,7 @@ export { ProviderIcon } from './ProviderIcon/index.jsx';
 export { MAX_LABEL_CHANGES, ProviderLabels } from './ProviderLabels/index.jsx';
 export { Reviewers, PullRequestCard } from './PullRequestCard/index.jsx';
 export { QueryEditor, parseQuery, printQuery, suggest } from './QueryEditor/index.jsx';
+export { QuickFilter } from './QuickFilter/index.jsx';
 export { RadioGroup } from './Radio/index.jsx';
 export { Rating } from './Rating/index.jsx';
 export { RefreshIndicator } from './RefreshIndicator/index.jsx';

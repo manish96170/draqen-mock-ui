@@ -13,7 +13,7 @@ const FacetSide = lazy(() => import('./FacetSide.jsx'));
  * Placement hiding is a host setting, never a permission: `side` (view side panel) and `insights` (Insights panel) default to on.
  */
 const PRESENT = { assignee: (i) => [i.assigneeId], project: (i) => [i.projectId], cycle: (i) => [i.cycleId], label: (i) => i.labelIds || [], status: (i) => [i.statusId], team: (i) => [i.teamId] };
-export function useFacets({ teamId, baseFilter, entities, issues: given, addSee }) {
+export function useFacets({ teamId, baseFilter, entities, issues: given, addSee, ctx }) {
   const toast = useToast();
   const dispatch = useDispatch();
   const open = useSelector((s) => s.personal.facets.open);
@@ -22,7 +22,7 @@ export function useFacets({ teamId, baseFilter, entities, issues: given, addSee 
   const teams = useSelector(sel.teams.selectAll);
   const labels = useSelector((s) => s.labels.entities);
   const lk = useMemo(() => ({ ...lk0, teams: Object.fromEntries(teams.map((t) => [t.id, t.name])), labels: Object.fromEntries(Object.values(labels).map((l) => [l.id, l.name])) }), [lk0, teams, labels]);
-  const issues = useMemo(() => given || Object.values(entities).filter((i) => i && i.teamId === teamId && !i.archivedAt && matchAst(i, baseFilter)), [given, entities, teamId, baseFilter]);
+  const issues = useMemo(() => given || Object.values(entities).filter((i) => i && i.teamId === teamId && !i.archivedAt && matchAst(i, baseFilter, { ...ctx, issue: (id) => entities[id] })), [given, entities, teamId, baseFilter, ctx]);
   const side = host.facetsSidePanel !== false;
   const onSee = (facet, key, label) => {
     const present = key === 'none' ? [...new Set(issues.flatMap(PRESENT[facet] || (() => [])).filter(Boolean))] : [];

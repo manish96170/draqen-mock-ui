@@ -2,15 +2,16 @@ import { makeRng, NOW, DAY, iso } from '../prng.js';
 import { WORKSPACE, TEAMS, MEMBERS, LABELS, CUSTOMERS } from './people.js';
 import { STATUSES, WORKFLOWS, ISSUE_TYPES } from './workflow.js';
 import { genIssues } from './issues.js';
+import { addLinks } from './links.js';
 import { genProjectsCycles, genSupport, genContent } from './extras.js';
 
-export const SEED_VERSION = 3;
+export const SEED_VERSION = 4;
 
 /** Build the whole fake dataset. Deterministic for (seed, issueCount). */
 export function generateSeed({ seed = 42, issueCount = 300 } = {}) {
   const rng = makeRng(seed);
   const { projects, cycles } = genProjectsCycles(rng);
-  const issues = genIssues(rng, issueCount, { projects, cycles });
+  const issues = addLinks(genIssues(rng, issueCount, { projects, cycles }), cycles, seed);
   const commentable = issues.slice(0, Math.min(issues.length, 600));
   const comments = [];
   for (const is of commentable) {

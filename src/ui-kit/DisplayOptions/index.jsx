@@ -19,9 +19,9 @@ const opts = (l) => l.map(([id, label]) => ({ id, label }));
 
 /**
  * Display options (spec issue-list-surfaces 5): grouping and its order, ordering, completed issues, triage, nested sub-issues, empty groups and the display property pills.
- * `layout` and `multiTeam` decide whether Parent issue and Team are offered. `value` = {groupBy, sortField, sortDir, groupOrderDir, completedWindow, showTriage, nested, showEmptyGroups, props[]}; `onChange(patch)` receives only what changed.
+ * `footer` is an optional slot below the options (Reset to default, Set as default). `layout` and `multiTeam` decide whether Parent issue and Team are offered. `value` = {groupBy, sortField, sortDir, groupOrderDir, completedWindow, showTriage, nested, showEmptyGroups, props[]}; `onChange(patch)` receives only what changed.
  */
-export function DisplayOptions({ value, onChange, hiddenGroups = 0, onShowHidden, label = 'Display', open, onOpenChange, layout, multiTeam }) {
+export function DisplayOptions({ value, onChange, hiddenGroups = 0, onShowHidden, label = 'Display', open, onOpenChange, layout, multiTeam, footer }) {
   const flip = (k) => onChange({ [k]: value[k] === 'desc' ? 'asc' : 'desc' });
   const toggle = (id) => onChange({ props: value.props.includes(id) ? value.props.filter((x) => x !== id) : [...value.props, id] });
   return (
@@ -40,6 +40,7 @@ export function DisplayOptions({ value, onChange, hiddenGroups = 0, onShowHidden
           <span className="dq-disp__label">Display properties</span>
           {PILLS.map(([id, l]) => <button key={id} type="button" aria-pressed={value.props.includes(id)} className={cx('dq-disp__pill', value.props.includes(id) && 'is-on')} onClick={() => toggle(id)}>{l}</button>)}
         </div>
+        {footer && <div className="dq-disp__foot">{footer}</div>}
       </div>
     </Popover>
   );

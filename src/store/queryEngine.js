@@ -1,25 +1,43 @@
 import { sumEstimate } from './groupTotal.js';
+import { addedToCycle } from './cycleMembership.js';
 
 /** Pure local query engine: filter AST + search + sort + group -> flat row list. Runs in the worker (and sync in tests). */
 
 const PRIO_RANK = [5, 1, 2, 3, 4];
 const FIELD = {
-  status: (i) => i.statusId, statusCategory: (i) => i.statusCategory, assignee: (i) => i.assigneeId || '', priority: (i) => String(i.priority),
-  type: (i) => i.typeId, project: (i) => i.projectId || '', cycle: (i) => i.cycleId || '', team: (i) => i.teamId, customer: (i) => i.customerId || '',
+  status: (i) => i.statusId, statusCategory: (i) => i.statusCategory, assignee: (i) => i.assigneeId || '', creator: (i) => i.creatorId || '', priority: (i) => String(i.priority),
+  type: (i) => i.typeId, project: (i) => i.projectId || '', cycle: (i) => i.cycleId || '', team: (i) => i.teamId, customer: (i) => i.customerId || '', id: (i) => i.id,
+  auto_closed: (i) => String(i.closedOrigin === 'auto_close'), added_to_cycle: (i, ctx) => addedToCycle(i, ctx?.cycleStarts),
 };
+/** Relation filter keys (F07c 4.1) and the stored relation type each one reads. */
+export const RELATION_KEYS = { blocked_by: 'blocked_by', blocking: 'blocks', related_to: 'relates', duplicate_of: 'duplicate' };
 
-function leafMatch(i, l) {
+/**
+ * Relation key: the far end counts only when the viewer can read it (here: it is in the store and not archived), so a restricted far end never matches.
+ * `some` = at least one readable far end; `none` and `null: true` = no readable far end (an unreadable one is not revealed, RULE-2); `null: false` = some.
+ */
+function relationMatch(i, l, ctx) {
+  const far = (i.relations || []).filter((r) => r.type === RELATION_KEYS[l.field]).map((r) => ctx?.issue?.(r.id)).filter((o) => o && !o.archivedAt);
+  const some = far.length > 0;
+  return l.op === 'some' || (l.op === 'null' && l.value === false) ? some : !some;
+}
+
+function leafMatch(i, l, ctx) {
+  if (RELATION_KEYS[l.field]) return relationMatch(i, l, ctx);
   let hit;
   if (l.field === 'label') hit = (i.labelIds || []).some((x) => l.value.includes(x));
-  else hit = l.value.includes(FIELD[l.field]?.(i));
+  else if (l.field === 'release') hit = l.value.some((r) => ctx?.releases?.[r]?.includes(i.id));
+  else hit = l.value.includes(FIELD[l.field]?.(i, ctx));
   return l.op === 'nin' ? !hit : hit;
 }
 
-export function matchAst(i, ast) {
+/** `ctx` = {issue(id), cycleStarts: {cycleId: ms}, releases: {releaseId: [issueId]}} for the keys that look beyond the issue itself. */
+export function matchAst(i, ast, ctx) {
   if (!ast) return true;
-  if (ast.children) return ast.op === 'or' ? ast.children.some((c) => matchAst(i, c)) : ast.children.every((c) => matchAst(i, c));
-  return leafMatch(i, ast);
+  if (ast.children) return ast.op === 'or' ? ast.children.some((c) => matchAst(i, c, ctx)) : ast.children.every((c) => matchAst(i, c, ctx));
+  return leafMatch(i, ast, ctx);
 }
+const usesRelations = (ast) => !!ast && (ast.children ? ast.children.some(usesRelations) : !!RELATION_KEYS[ast.field]);
 
 const CMP = {
   updatedAt: (a, b) => (a.updatedAt < b.updatedAt ? -1 : a.updatedAt > b.updatedAt ? 1 : 0),
@@ -76,7 +94,9 @@ function groupInfo(by, meta, q, list) {
  */
 export function runQuery(issues, q = {}, meta = {}) {
   const needle = (q.search || '').trim().toLowerCase();
-  let list = issues.filter((i) => (!q.teamId || i.teamId === q.teamId) && (q.groupBy === 'parent' || !q.hideSubIssues || !i.parentId) && matchAst(i, q.filter)
+  const byId = usesRelations(q.filter) ? new Map(issues.map((i) => [i.id, i])) : null;
+  const ctx = { ...q.ctx, issue: (id) => byId?.get(id) };
+  let list = issues.filter((i) => (!q.teamId || i.teamId === q.teamId) && (q.groupBy === 'parent' || !q.hideSubIssues || !i.parentId) && matchAst(i, q.filter, ctx)
     && (q.includeArchived || !i.archivedAt) && (q.showTriage !== false || i.statusCategory !== 'triage') && completedOk(i, q)
     && (!needle || i.title.toLowerCase().includes(needle) || i.key.toLowerCase().includes(needle)));
   const sort = q.sort || { field: 'updatedAt', dir: 'desc' };

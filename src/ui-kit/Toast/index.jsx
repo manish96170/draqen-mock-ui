@@ -41,6 +41,7 @@ export function ToastProvider({ children, undoLabel = 'Undo' }) {
           <div key={t.id} className={`dq-toast dq-toast--${t.kind}`}>
             <Icon name={t.kind === 'error' ? 'warning' : t.kind === 'success' ? 'check' : 'info'} />
             <span className="dq-toast__text">{t.title}</span>
+            {t.action && <Button size="sm" variant="ghost" onClick={() => { t.action.onClick(); dismiss(t.id); }}>{t.action.label}</Button>}
             {t.undo && <Button size="sm" variant="ghost" onClick={() => { t.undo(); dismiss(t.id); }}>{undoLabel}</Button>}
             <button className="dq-toast__x" aria-label="Dismiss" onClick={() => dismiss(t.id)}><Icon name="x" size={12} /></button>
           </div>

@@ -7,7 +7,7 @@ import { PLANS } from '../personas/plans.js';
 const KEY = 'draqen-mock-settings-v1';
 const DEFAULTS = {
   persona: 'admin', plan: 'Enterprise', theme: 'light', density: 'compact', contrast: '', lang: 'en', mode: 'embedded', latency: 30, scale: 300,
-  accent: '', termOverrides: {}, prefs: {}, offline: false, workspaceState: 'active', realtime: RT_DEFAULTS, sidebar: { order: [], hidden: [], pinned: ['team-ENG-issues'], collapsed: [], width: 244, rail: false },
+  accent: '', termOverrides: {}, prefs: {}, offline: false, staleDefault: false, workspaceState: 'active', realtime: RT_DEFAULTS, sidebar: { order: [], hidden: [], pinned: ['team-ENG-issues'], collapsed: [], width: 244, rail: false },
 };
 
 export const saveSettings = (s) => { try { kv.setItem(KEY, JSON.stringify(s)); } catch { /* ignore */ } };

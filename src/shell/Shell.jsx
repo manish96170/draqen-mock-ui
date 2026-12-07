@@ -21,6 +21,7 @@ import { useT } from '../i18n/index.jsx';
 import { pinnedItems, buildSections, applyLayout } from './navModel.js';
 import { hostSignOut } from './hostConfig.js';
 import { useInitiativesEnabled } from '../store/structure.js';
+import { IdListDialog } from './IdListDialog.jsx';
 import './shell.css';
 import './responsive.css';
 
@@ -46,7 +47,7 @@ export function Shell({ hint }) {
   const ref = useRef(null);
   const settings = useSelector((s) => s.settings);
   const teams = useSelector(sel.teams.selectAll);
-  const { commandOpen, helpOpen, createOpen, createPrefill, createTemplates } = useSelector((s) => s.ui);
+  const { commandOpen, helpOpen, createOpen, createPrefill, createTemplates, idListOpen } = useSelector((s) => s.ui);
   const persona = personaById(settings.persona);
   const customer = persona.kind !== 'staff';
   useKeyScope('global');
@@ -60,6 +61,7 @@ export function Shell({ hint }) {
   const setCreateOpen = (v, extra = {}) => ui({ createOpen: v, createPrefill: null, createTemplates: false, ...extra });
   useAction('cmd.open', () => ui({ commandOpen: !commandOpen }));
   useAction('help.open', () => ui({ helpOpen: true }));
+  useAction('idlist.open', () => ui({ idListOpen: true }));
   useAction('issue.create', () => persona.perms.includes('issue.create') && setCreateOpen(true));
   useAction('issue.createTemplate', () => persona.perms.includes('issue.create') && setCreateOpen(true, { createTemplates: true }));
   useAction('mode.toggle', () => dispatch(settingsActions.set({ mode: settings.mode === 'fullscreen' ? 'embedded' : 'fullscreen' })));
@@ -103,6 +105,7 @@ export function Shell({ hint }) {
       <LazyOverlay name="command" open={commandOpen} onClose={() => ui({ commandOpen: false })} favorites={favorites.map((f) => ({ ...f, run: () => nav(f.to) }))} />
       <LazyOverlay name="help" open={helpOpen} onClose={() => ui({ helpOpen: false })} />
       {!customer && <LazyOverlay name="create" open={createOpen} onClose={() => setCreateOpen(false)} defaultTeamKey={path.split('/')[2]} prefill={createPrefill} openTemplates={createTemplates} />}
+      {!customer && <IdListDialog open={!!idListOpen} onClose={() => ui({ idListOpen: false })} />}
       {hint && <div className="dq-shell__hint" role="status">{hint}</div>}
       <Suspense fallback={null}><RealtimeBridge /></Suspense>
       <DevToolbar />
