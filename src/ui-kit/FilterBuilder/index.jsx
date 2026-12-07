@@ -11,10 +11,10 @@ const OP_LABEL = { some: 'has some', none: 'has none' };
 
 /**
  * Basic filter builder: add field -> operator -> values. Emits leaves {id, field, op:'in'|'nin', value:[ids]}.
- * `quick` = {search, onPick} adds the value search input above the field list (first input of the menu); `fields[].multi` marks multi-valued fields ("includes any"); `fields[].kind === 'relation'` has no values, only "has some" or "has none" (leaf op `some` or `none`), and shows `fields[].help`.
+ * `top` = optional render function `({close}) => node` shown above the value search (the Filter with AI box). `quick` = {search, onPick} adds the value search input above the field list (first input of the menu); `fields[].multi` marks multi-valued fields ("includes any"); `fields[].kind === 'relation'` has no values, only "has some" or "has none" (leaf op `some` or `none`), and shows `fields[].help`.
  * @param {{fields:{id:string,label:string,multi?:boolean,options:{id:string,label:string}[]}[], value:any[], onChange:(v:any[])=>void, quick?:{search:(q:string)=>any[], onPick:(item:any)=>void}}} props
  */
-export function FilterBuilder({ fields, value, onChange, addLabel, open, onOpenChange, quick }) {
+export function FilterBuilder({ fields, value, onChange, addLabel, open, onOpenChange, quick, top }) {
   const L = useKitLabels();
   addLabel ??= L.filter;
   const [field, setField] = useState(null);
@@ -36,14 +36,15 @@ export function FilterBuilder({ fields, value, onChange, addLabel, open, onOpenC
       <Popover open={open} onOpenChange={(o) => { onOpenChange?.(o); if (!o) reset(); }} label={addLabel} trigger={<Button icon="filter" size="sm">{addLabel}</Button>}>
         {({ close }) => !f ? (
           <div>
+            {top?.({ close })}
             {quick && <QuickFilter search={quick.search} onPick={(item) => { quick.onPick(item); close(); }} label="Search values" />}
-            <Picker.Inline options={fields.map((x) => ({ id: x.id, label: x.label }))} onPick={(o) => { setField(o.id); setOp(fields.find((x) => x.id === o.id)?.kind === 'relation' ? 'some' : 'in'); }} focus={!quick} />
+            <Picker.Inline key="fields" options={fields.map((x) => ({ id: x.id, label: x.label }))} onPick={(o) => { setField(o.id); setOp(fields.find((x) => x.id === o.id)?.kind === 'relation' ? 'some' : 'in'); }} focus={!quick} />
           </div>
         ) : (
           <div style={{ padding: 8, width: 260, display: 'grid', gap: 8 }}>
             <strong>{f.label}</strong>
             <RadioGroup label="Operator" value={op} onChange={setOp} options={relation ? [{ id: 'some', label: 'has some' }, { id: 'none', label: 'has none' }] : [{ id: 'in', label: 'is' }, { id: 'nin', label: 'is not' }]} />
-            {relation ? f.help && <p style={{ margin: 0, fontSize: 12 }}>{f.help}</p> : <Picker.Inline multi options={f.options} value={vals} onChange={setVals} />}
+            {relation ? f.help && <p style={{ margin: 0, fontSize: 12 }}>{f.help}</p> : <Picker.Inline key="values" multi options={f.options} value={vals} onChange={setVals} />}
             <Button variant="primary" size="sm" disabled={!relation && !vals.length} onClick={() => apply(close)}>Apply</Button>
           </div>
         )}
