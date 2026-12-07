@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { PeekPanel } from '../../ui-kit/PeekPanel/index.jsx';
-import { FacetPanel } from '../../ui-kit/FacetPanel/index.jsx';
-import { FACETS, computeFacet } from '../../store/facets.js';
+import { PeekPanel } from '../ui-kit/PeekPanel/index.jsx';
+import { FacetPanel } from '../ui-kit/FacetPanel/index.jsx';
+import { FACETS, computeFacet } from '../store/facets.js';
 
 /** View details side panel (F07b): the facet breakdown. Same component as the Insights placement. */
 export default function FacetSide({ issues, lk, onSee, onClose }) {

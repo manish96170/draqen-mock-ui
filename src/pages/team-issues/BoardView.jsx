@@ -6,10 +6,16 @@ import { IconButton } from '../../ui-kit/IconButton/index.jsx';
 import { Button } from '../../ui-kit/Button/index.jsx';
 import { PriorityIcon } from '../../ui-kit/PriorityIcon/index.jsx';
 import { Avatar } from '../../ui-kit/Avatar/index.jsx';
+import { sumEstimate } from '../../store/groupTotal.js';
+import { GroupBoard } from '../../groupboard/GroupBoard.jsx';
 import { ColumnHead } from './ColumnHead.jsx';
 
 /** Board layout: one column per workflow status; drag to change status (gate prompt applies). Column menus, WIP limits and hidden columns; cards share the issue menu. */
-export function BoardView({ rows, refs, onOpen, onUpdate, onMenu, hidden = {}, wip = {}, collapsed = [], canCreate, onColumnAdd, onColumnAction }) {
+export function BoardView({ groupBy = 'status', ...props }) {
+  return groupBy === 'status' ? <StatusBoard {...props} /> : <GroupBoard rows={props.rows} refs={props.refs} onOpen={props.onOpen} renderTotal={props.renderTotal} label={`Board by ${groupBy}`} />;
+}
+
+function StatusBoard({ renderTotal, rows, refs, onOpen, onUpdate, onMenu, hidden = {}, wip = {}, collapsed = [], canCreate, onColumnAdd, onColumnAction }) {
   const entities = useSelector((s) => s.issues.entities);
   const by = useMemo(() => {
     const m = {};
@@ -19,7 +25,7 @@ export function BoardView({ rows, refs, onOpen, onUpdate, onMenu, hidden = {}, w
   }, [rows, entities]);
   const columns = refs.statuses.filter((s) => !hidden[s.id]).map((s) => {
     const items = (by[s.id] || []).filter(Boolean);
-    return { id: s.id, label: s.name, title: <ColumnHead status={s} count={items.length} wip={wip[s.id]} collapsed={collapsed.includes(s.id)} canCreate={canCreate} onAdd={onColumnAdd} onAction={onColumnAction} />, items: collapsed.includes(s.id) ? [] : items, count: items.length };
+    return { id: s.id, label: s.name, title: <ColumnHead status={s} count={items.length} wip={wip[s.id]} collapsed={collapsed.includes(s.id)} canCreate={canCreate} onAdd={onColumnAdd} onAction={onColumnAction} />, items: collapsed.includes(s.id) ? [] : items, count: items.length, total: renderTotal?.({ count: items.length, ...sumEstimate(items) }) };
   });
   const hiddenList = refs.statuses.filter((s) => hidden[s.id]);
   const who = (id) => refs.allMembers.find((m) => m.id === id);

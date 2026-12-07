@@ -4,10 +4,16 @@ import { DataTable } from '../../ui-kit/DataTable/index.jsx';
 import { Chip } from '../../ui-kit/Chip/index.jsx';
 import { EmptyState } from '../../ui-kit/EmptyState/index.jsx';
 import { useIssueQuery } from '../../store/useIssueQuery.js';
+import { ResultsBoard } from './ResultsBoard.jsx';
 import { useNavigate } from '../../router/index.jsx';
 
 /** Live results of a view's filter + display (worker query). */
-export function Results({ filter, display, names }) {
+export function Results({ filter, display, names, multiTeam }) {
+  if (display.layout === 'board') return <ResultsBoard filter={filter} display={display} multiTeam={multiTeam} />;
+  return <ResultsTable filter={filter} display={display} names={names} />;
+}
+
+function ResultsTable({ filter, display, names }) {
   const nav = useNavigate();
   const ent = useSelector((s) => s.issues.entities);
   const query = useMemo(() => ({ filter: filter.length ? { op: 'and', children: filter } : null, groupBy: display.groupBy === 'none' ? undefined : display.groupBy,

@@ -3,7 +3,8 @@ import { entities } from './entitySlices.js';
 
 export const sel = Object.fromEntries(Object.entries(entities).map(([k, v]) => [k, v.selectors]));
 
-export const selectLookups = createSelector([sel.statuses.selectAll, sel.members.selectAll, sel.projects.selectAll, sel.issueTypes.selectAll, sel.cycles.selectAll], (st, mem, pr, ty, cy) => ({
+export const selectLookups = createSelector([sel.statuses.selectAll, sel.members.selectAll, sel.projects.selectAll, sel.issueTypes.selectAll, sel.cycles.selectAll, sel.teams.selectAll], (st, mem, pr, ty, cy, tm) => ({
+  teams: Object.fromEntries(tm.map((t) => [t.id, t.name])),
   cycles: Object.fromEntries(cy.map((c) => [c.id, c.name])),
   statuses: Object.fromEntries(st.map((s) => [s.id, { name: s.name, order: s.order + (['triage', 'started', 'unstarted', 'backlog', 'completed', 'canceled'].indexOf(s.category) * 10), category: s.category }])),
   members: Object.fromEntries(mem.map((m) => [m.id, m.name])),

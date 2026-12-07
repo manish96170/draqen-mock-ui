@@ -43,12 +43,13 @@ export const IssueRow = memo(function IssueRow({ issue, selected, active, onSele
 });
 
 /** Group header row (same height as an issue row). */
-export function GroupHeaderRow({ icon, title, count, collapsed, onToggle, actions, onContextMenu }) {
+export function GroupHeaderRow({ icon, title, count, total, collapsed, onToggle, actions, onContextMenu }) {
   return (
     <div className="dq-irow dq-irow--group" role="presentation" onContextMenu={onContextMenu}>
       <button type="button" tabIndex={-1} className="dq-irow__gbtn" aria-expanded={!collapsed} onClick={onToggle}>
-        <span className="dq-irow__chev" data-collapsed={collapsed}>▾</span>{icon}<b>{title}</b><span className="dq-irow__gcount">{count}</span>
+        <span className="dq-irow__chev" data-collapsed={collapsed}>▾</span>{icon}<b>{title}</b>{!total && <span className="dq-irow__gcount">{count}</span>}
       </button>
+      {total && <><span className="dq-irow__gtotal">{total}</span><span className="dq-irow__gfill" aria-hidden="true" onClick={onToggle} /></>}
       {actions && <span className="dq-irow__gactions">{actions}</span>}
     </div>
   );

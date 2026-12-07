@@ -39,7 +39,7 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | DiffToolbar | DiffToolbar | `DiffToolbar/DiffToolbar.stories.jsx` | Files-tab toolbar (F29 9.1): unified / split (`Mod+B`), structural highlighting, hide test / generated / reviewed, commit filter and the `+A -D [ |
 | DiffView | diffLines, DiffView | `DiffView/DiffView.stories.jsx` | Line diff of two strings (LCS). Used for workflow/blueprint publish review. |
 | DiffViewer | DiffViewer | `DiffViewer/DiffViewer.stories.jsx` | Code diff for one file (extends the string-level `DiffView`): file header, hunks, unified/split, thread slots after the commented line, |
-| DisplayOptions | GROUPINGS, ORDERINGS, COMPLETED, NESTED, PILLS, DisplayOptions | `DisplayOptions/DisplayOptions.stories.jsx` | Display options (spec issue-list-surfaces 5): grouping and its order, ordering, completed issues, triage, nested sub-issues, empty groups and the display property pills. |
+| DisplayOptions | GROUPINGS, groupingChoices, ORDERINGS, COMPLETED, NESTED, PILLS, DisplayOptions | `DisplayOptions/DisplayOptions.stories.jsx` | Grouping choices for a layout and scope: Parent issue only with the board, Team only when the scope spans several teams (F08b section 3). |
 | DocTree | DocTree | `DocTree/DocTree.stories.jsx` | Grouped, searchable list of documents (hash links, no router dependency). |
 | DraftPublishBar | DraftPublishBar | `DraftPublishBar/DraftPublishBar.stories.jsx` | Sticky draft/publish bar for admin config (workflows, blueprints, rules). |
 | Drawer | Drawer | `Drawer/Drawer.stories.jsx` | Modal side sheet (end edge) or bottom sheet (`placement="bottom"`, used for filters on phones). |
@@ -51,6 +51,7 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | FilterChips | FilterChips | `FilterChips/FilterChips.stories.jsx` | Active filter chips: "Field is A, B" with remove. `filters`: [{id,fieldLabel,opLabel,valueLabel}] |
 | FormField | FormField | `FormField/FormField.stories.jsx` | Label + control + hint + error wiring (aria-describedby / aria-invalid). A new error is announced once, politely, via the shared live region. |
 | GatePromptDialog | GatePromptDialog | `GatePromptDialog/GatePromptDialog.stories.jsx` | Workflow gate prompt (`gate_failed`): asks for the missing field, then retries the transition. |
+| GroupTotal | GroupTotal | `GroupTotal/GroupTotal.stories.jsx` | The number beside a group header or board column (F08b section 6): a button that switches between the issue count and the estimate sum. |
 | GuideStatus | GuideStatus | `GuideStatus/GuideStatus.stories.jsx` | Guide tab header: status, generated-at, model, head sha, Regenerate (one per head per 10 minutes) and the empty / queued / running / failed / consent states. |
 | HealthChip | HEALTH, HealthChip, HealthPicker | `HealthChip/HealthChip.stories.jsx` | Project health chip: icon shape + text carry meaning, tone is secondary. |
 | HubCard | STATUS_TONE, HubCard | `HubCard/HubCard.stories.jsx` | Review card for one artifact (or a group): status, size, Open button (new tab), why/questions, link tiles and the per-artifact "Reviewed" checkbox with note. |
@@ -151,4 +152,4 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | VirtualList | VirtualList | `VirtualList/VirtualList.stories.jsx` | Row role per container role. Use 'list' when rows hold interactive controls (listbox options must be presentational). |
 | WidgetGrid | WidgetGrid, compact | `WidgetGrid/WidgetGrid.stories.jsx` | 12-column widget grid. items: [{id,x,y,w,h,node}]. In edit mode widgets drag (handle) and resize (corner) with snap; |
 
-**146 components.**
+**147 components.**

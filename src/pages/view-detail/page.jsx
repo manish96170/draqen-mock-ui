@@ -15,10 +15,11 @@ import { personaById } from '../../personas/index.js';
 import { useT } from '../../i18n/index.jsx';
 import { FilterPane } from './FilterPane.jsx';
 import { DisplayOptions } from './DisplayOptions.jsx';
-import { Results } from './Results.jsx';
+import { ViewResults } from './ViewResults.jsx';
 import { ViewActions } from './ViewActions.jsx';
 import { ViewMenu } from './ViewMenu.jsx';
 import { useViewDraft } from './useViewDraft.js';
+import { useViewScope } from './useViewScope.js';
 
 export default function ViewDetailPage({ params }) {
   const t = useT();
@@ -28,6 +29,7 @@ export default function ViewDetailPage({ params }) {
   const persona = personaById(useSelector((s) => s.settings.persona));
   const me = useSelector(sel.members.selectAll).find((m) => m.id === persona.memberId);
   const draft = useViewDraft(view, fields, vd.commitView, persona.label);
+  const { scope, multiTeam } = useViewScope(draft.d.filter, draft.d.display || {});
   const targets = useShareTargets();
   const [mode, setMode] = useState('builder');
   const [tab, setTab] = useState('results');
@@ -43,10 +45,10 @@ export default function ViewDetailPage({ params }) {
       <TabPanel id="results" value={tab}>
         <div style={{ display: 'grid', gap: 12 }}>
           {canEdit ? <FilterPane mode={mode} onMode={setMode} fields={fields} filter={draft.d.filter} query={draft.d.query} history={view.versions.map((v) => v.snapshot?.query).filter(Boolean).slice(0, 2)} onChange={draft.patch} /> : null}
-          <Results filter={draft.d.filter} display={draft.d.display} names={names} />
+          <ViewResults filter={draft.d.filter} display={draft.d.display} names={names} entity={view.entity} scope={scope} multiTeam={multiTeam} />
         </div>
       </TabPanel>
-      <TabPanel id="display" value={tab}><DisplayOptions display={draft.d.display} readOnly={!canEdit} onChange={(display) => draft.patch({ display })} /></TabPanel>
+      <TabPanel id="display" value={tab}><DisplayOptions display={draft.d.display} multiTeam={multiTeam} readOnly={!canEdit} onChange={(display) => draft.patch({ display })} /></TabPanel>
       <TabPanel id="versions" value={tab}><VersionList versions={view.versions} canRestore={canEdit} onRestore={draft.restore} /></TabPanel>
       <ShareDialog open={share} onClose={() => setShare(false)} item={view} targets={targets} readOnly={!canEdit} onSave={(p) => vd.saveView({ id: view.id, ...p })} title="Share view" />
     </DetailPage>
