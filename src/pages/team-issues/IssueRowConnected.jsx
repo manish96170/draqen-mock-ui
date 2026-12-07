@@ -8,6 +8,7 @@ import { PriorityIcon } from '../../ui-kit/PriorityIcon/index.jsx';
 import { Avatar } from '../../ui-kit/Avatar/index.jsx';
 import { personaById } from '../../personas/index.js';
 import { NOW, DAY } from '../../data/prng.js';
+import { useRowExtras } from '../../gitlinks/RowExtras.jsx';
 
 const cycleTag = (c) => (c ? `C${c.number}` : '');
 const ago = (iso) => { const d = Math.max(0, Math.round((NOW - Date.parse(iso)) / DAY)); return d < 1 ? 'today' : d < 30 ? `${d}d` : `${Math.round(d / 30)}mo`; };
@@ -16,6 +17,7 @@ const ago = (iso) => { const d = Math.max(0, Math.round((NOW - Date.parse(iso)) 
 export const IssueRowConnected = memo(function IssueRowConnected({ id, statuses, members, labels, projects, cycles, show, selected, active, onSelect, onOpen, onUpdate, openKind, onPickerClose, onMenu }) {
   const issue = useSelector((s) => s.issues.entities[id]);
   const [armed, setArmed] = useState(false);
+  const { prCount, onPrs, releaseOf } = useRowExtras(issue?.key);
   const me = useSelector((s) => personaById(s.settings.persona).memberId);
   const view = useMemo(() => issue && ({ ...issue, labels: (issue.labelIds || []).map((l) => labels.find((x) => x.id === l)).filter(Boolean) }), [issue, labels]);
   if (!view) return null;
@@ -26,7 +28,8 @@ export const IssueRowConnected = memo(function IssueRowConnected({ id, statuses,
   const ctxMenu = (e) => { e.preventDefault(); const kb = e.button === 0 && !e.clientX && !e.clientY; onMenu(id, kb ? { rect: e.currentTarget.getBoundingClientRect() } : { x: e.clientX, y: e.clientY }); };
   const closing = (kind) => (o) => { if (!o && openKind === kind) onPickerClose(); };
   return (
-    <IssueRow issue={view} selected={selected} active={active} onSelect={onSelect} onOpen={onOpen} updated={ago(issue.updatedAt)} created={ago(issue.createdAt)} onPointerEnter={arm} onFocus={arm} onContextMenu={ctxMenu} show={show}
+    <IssueRow issue={view} selected={selected} active={active} onSelect={onSelect} onOpen={onOpen} updated={ago(issue.updatedAt)} created={ago(issue.createdAt)} onPointerEnter={arm} onFocus={arm} onContextMenu={ctxMenu} show={show} prCount={prCount} onPrs={onPrs}
+      extras={{ creator: members.find((m) => m.id === issue.creatorId)?.name, release: releaseOf[id], links: (issue.relations || []).length, timeInStatus: ago(issue.updatedAt) }}
       project={projects.find((p) => p.id === issue.projectId)?.name} cycle={cycleTag(cycles.find((c) => c.id === issue.cycleId))} onChip={(kind) => onMenu(id, { rect: document.querySelector(`[data-issue-id="${id}"] .dq-irow__chip`)?.getBoundingClientRect() || { x: 200, y: 200 } }, kind === 'project' ? 'issue.project' : 'issue.cycle')}
       more={<IconButton size="sm" icon="more" label={`Actions for ${issue.key}`} aria-haspopup="menu" onClick={(e) => onMenu(id, { rect: e.currentTarget.getBoundingClientRect() })} />}
       swipe={{ start: { label: 'Assign me', onAction: () => onUpdate(id, { assigneeId: me }) }, end: { label: 'Done', onAction: () => { const done = statuses.find((x) => x.category === 'completed'); if (done) onUpdate(id, { statusId: done.id }); } } }}

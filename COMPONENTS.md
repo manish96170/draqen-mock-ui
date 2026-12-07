@@ -83,6 +83,7 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | PermissionMatrix | stateOf, PermissionMatrix | `PermissionMatrix/PermissionMatrix.stories.jsx` | Summary of a group's children for one column. |
 | Picker | Picker | `Picker/Picker.stories.jsx` |  |
 | Popover | Popover | `Popover/Popover.stories.jsx` | Anchored popover. `trigger` is one element (ref + aria props are merged in). |
+| PrChip | PrChip | `PrChip/PrChip.stories.jsx` | Linked pull request count (F08b section 8): a small button with the number; omitted when the count is zero. |
 | PrefRow | PrefRow | `PrefRow/PrefRow.stories.jsx` | One preference: label + select or switch + inherited/overridden/locked source. Store-free. |
 | PresenceBar | presenceColor, usePresence, PresenceBar, PresenceCursors | `PresenceBar/PresenceBar.stories.jsx` | MOCK collaboration presence over BroadcastChannel (other tabs of this origin). `bots` = simulated remote editors for single-tab review. |
 | PreviewLinks | safePreviews, PreviewLinks | `PreviewLinks/PreviewLinks.stories.jsx` | Only https links are shown (F29 RULE-41); the host is the visible text and links are never fetched by Draqen. |
@@ -156,4 +157,4 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | VirtualList | VirtualList | `VirtualList/VirtualList.stories.jsx` | Row role per container role. Use 'list' when rows hold interactive controls (listbox options must be presentational). |
 | WidgetGrid | WidgetGrid, compact | `WidgetGrid/WidgetGrid.stories.jsx` | 12-column widget grid. items: [{id,x,y,w,h,node}]. In edit mode widgets drag (handle) and resize (corner) with snap; |
 
-**151 components.**
+**152 components.**

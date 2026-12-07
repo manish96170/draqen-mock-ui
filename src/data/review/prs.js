@@ -7,7 +7,7 @@ export const REPOS = [
   { id: 'rp-1', provider: 'gitlab', name: 'acme/checkout', team: 't-eng', codeAccess: true, allowedMethods: ['squash', 'merge'] },
   { id: 'rp-2', provider: 'gitlab', name: 'acme/portal', team: 't-sup', codeAccess: true },
   { id: 'rp-3', provider: 'github', name: 'acme/mobile', team: 't-eng', codeAccess: true, aiAllowed: false, providerRole: 'read' },
-  { id: 'rp-4', provider: 'github', name: 'acme/design-system', team: 't-dsn', codeAccess: false, aiAllowed: false, attrsFetchedAt: null, queueOnly: true },
+  { id: 'rp-4', provider: 'github', name: 'acme/design-system', team: 't-dsn', visibility: 'private', access: ['m-1', 'm-5', 'm-10'], codeAccess: false, aiAllowed: false, attrsFetchedAt: null, queueOnly: true },
   { id: 'rp-5', provider: 'bitbucket', name: 'acme/legacy-erp', team: 't-ops', codeAccess: true, mergeFromDraqen: false, hook: 'polling' },
 ].map((r) => ({ ...REPO_DEFAULTS, ...r }));
 const CHECKS = {
@@ -47,6 +47,7 @@ const ROWS = [
   ['rp-3', 'Mobile: biometric unlock', 'ENG-33', 'm-1', 'open', { 'm-3': 'approved', 'm-2': 'approved' }, 'ok', [26, 8, 26, 8], 'h', 't-eng', { labels: ['mobile', 'security'], age: 6, stack: ['st-2', 1] }],
   ['rp-3', 'Mobile: biometric settings screen', 'ENG-35', 'm-12', 'open', { 'm-4': 'pending' }, 'ok', [32, 7, 32, 7], 't', 't-eng', { labels: ['mobile', 'ux'], age: 5, stack: ['st-2', 2] }],
   ['rp-1', 'Checkout: surface netepay decline reasons', 'ENG-37', 'm-4', 'open', { 'm-2': 'pending' }, 'ok', [37, 5, 15, 4], 't', 't-eng', { labels: ['customer', 'bug'], age: 2, agent: ['m-4', 'draqen', null] }],
+  ['rp-4', 'Tokens: mirror checkout colours in the design system', 'ENG-1', 'm-10', 'open', { 'm-5': 'pending' }, 'ok', [14, 2, 14, 2], 'l', 't-dsn', { labels: ['ux'], age: 1 }],
 ];
 const AGENT = ([onBehalfOf, name, model]) => ({ name, model, onBehalfOf });
 

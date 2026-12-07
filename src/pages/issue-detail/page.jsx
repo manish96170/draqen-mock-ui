@@ -26,7 +26,7 @@ import { useT } from '../../i18n/index.jsx';
 import { useComments } from './useComments.js';
 import { SubIssues } from './SubIssues.jsx';
 import { AttachmentsTab, WorklogTab } from './ExtraTabs.jsx';
-import { PrLinks } from './PrLinks.jsx';
+import { PrLinks } from '../../gitlinks/PrLinks.jsx';
 import { Hierarchy } from './Hierarchy.jsx';
 import { usePrsForIssue } from '../../store/useReviews.js';
 

@@ -29,6 +29,7 @@ import { ViewTabs } from './ViewTabs.jsx';
 import { useInsights } from '../../insights/useInsights.jsx';
 import { useTeamScope } from '../../insights/useTeamScope.js';
 import { useGroupTotal } from '../../groupboard/useGroupTotal.jsx';
+import { RowExtrasProvider } from '../../gitlinks/RowExtras.jsx';
 import { useFacets } from '../../facets/useFacets.jsx';
 
 export default function TeamIssuesPage({ params, query: urlQuery }) {
@@ -82,18 +83,20 @@ export default function TeamIssuesPage({ params, query: urlQuery }) {
   if (!team) return <EmptyState icon="warning" title="Team not found" />;
   const onColumn = (a, s) => { if (a === 'hide' || a === 'show') dispatch(personalActions.hideColumn({ team: team.key, id: s.id, on: a === 'hide' })); else if (a === 'collapse') setColCollapsed((c) => (c.includes(s.id) ? c.filter((x) => x !== s.id) : [...c, s.id])); else if (a === 'select') selection.addMany(rows.filter((r) => r.k === 'i' && entities[r.id]?.statusId === s.id).map((r) => r.id)); else if (a === 'wip') dispatch(personalActions.setWip({ id: s.id, n: Number(window.prompt(`WIP limit for ${s.name} (0 clears)`, personal.wip[s.id] || 0)) || 0 })); };
   return (
+    <RowExtrasProvider releases={releases} releaseIds={ctx.releases} props={personal.display.props}>
     <ListPage title={team.name} subtitle={<><span className="dq-tabular">{total}</span> {t.term('issue', true).toLowerCase()} {ms > 0 && <Chip tone="neutral">{ms.toFixed(1)}ms worker</Chip>}</>}
       actions={<QuickCreate teamId={team.id} />} tabs={<ViewTabs teamKey={team.key} value={urlQuery.view || 'all'} onChange={(v) => nav(`/team/${team.key}/issues${v === 'all' ? '' : `?view=${v}`}`)} />}
       toolbar={<ListToolbar state={state} refs={refs} filterOpen={filterOpen} onFilterOpen={setFilterOpen} display={personal.display} onDisplay={onDisplay} dd={dd} team={team} view={urlQuery.view} releases={releases} hiddenGroups={hidden.length} onShowHidden={() => dispatch(personalActions.clearHiddenGroups())} insights={ins.toolbar} facets={facets.toolbar} see={state.see} onRemoveSee={state.removeSee} />}
       banner={<BulkBar selection={selection} refs={refs} onApply={(ids, p) => ids.forEach((id) => update(id, p, { silent: true }))} onDelete={(ids) => { run('issue.delete', ids); selection.clear(); }} />}
       peek={peek ? <PeekIssue id={peek} refs={refs} onClose={() => setPeek(null)} onUpdate={update} /> : (facets.pane(onSee) || ins.pane)}>
       {board ? <BoardView groupBy={state.query.groupBy} renderTotal={gt.render} rows={rows} refs={refs} onOpen={(id) => setPeek(id)} onUpdate={(id, p) => update(id, p)} onMenu={menu.open} hidden={personal.hiddenColumns[team.key] || {}} wip={personal.wip} collapsed={colCollapsed} canCreate={can('issue.create')} onColumnAdd={(s) => h.create({ statusId: s.id })} onColumnAction={onColumn} /> : (
-        <IssueListView rows={rows} loading={loading} density={density} refs={refs} selection={selection} active={active} setActive={setActive} listRef={listRef} show={Object.fromEntries(['labels', 'project', 'cycle', 'due', 'assignee', 'updated', 'created'].map((k) => [k, personal.display.props.includes(k)]))}
+        <IssueListView rows={rows} loading={loading} density={density} refs={refs} selection={selection} active={active} setActive={setActive} listRef={listRef} show={Object.fromEntries(['labels', 'project', 'cycle', 'due', 'assignee', 'updated', 'created', 'creator', 'release', 'links', 'timeInStatus', 'prs'].map((k) => [k, personal.display.props.includes(k)]))}
           onOpen={(id) => nav(`/issue/${entities[id].key}`)} onUpdate={(id, p) => update(id, p)} picker={picker} setPicker={setPicker} onToggleGroup={state.toggleGroup} onMenu={menu.open}
           canCreate={can('issue.create')} onGroupAdd={h.onGroupAdd} onGroupAction={h.onGroupAction} renderTotal={gt.render}
           emptyTitle={t('list.empty.title')} emptyDesc={t('list.empty.desc')} emptyAction={<Button onClick={() => state.setFilter([])}>Clear filters</Button>} />
       )}
       <GatePromptDialog {...gate} />
     </ListPage>
+    </RowExtrasProvider>
   );
 }

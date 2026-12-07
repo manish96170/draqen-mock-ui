@@ -82,6 +82,7 @@ export { PermissionGate } from './PermissionGate/index.jsx';
 export { stateOf, PermissionMatrix } from './PermissionMatrix/index.jsx';
 export { Picker } from './Picker/index.jsx';
 export { Popover } from './Popover/index.jsx';
+export { PrChip } from './PrChip/index.jsx';
 export { PrefRow } from './PrefRow/index.jsx';
 export { presenceColor, usePresence, PresenceBar, PresenceCursors } from './PresenceBar/index.jsx';
 export { safePreviews, PreviewLinks } from './PreviewLinks/index.jsx';

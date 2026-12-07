@@ -12,7 +12,7 @@ export const groupingChoices = ({ layout, multiTeam } = {}) => GROUPINGS.filter(
 export const ORDERINGS = [['updatedAt', 'Updated'], ['createdAt', 'Created'], ['priority', 'Priority'], ['title', 'Title'], ['key', 'Number'], ['manual', 'Manual']];
 export const COMPLETED = [['all', 'All'], ['1d', 'Past day'], ['7d', 'Past week'], ['30d', 'Past month'], ['current_cycle', 'Current cycle'], ['none', 'None']];
 export const NESTED = [['all', 'All'], ['matching', 'Matching only'], ['hide', 'Hide']];
-export const PILLS = [['project', 'Project'], ['cycle', 'Cycle'], ['labels', 'Labels'], ['due', 'Due date'], ['assignee', 'Assignee'], ['created', 'Created'], ['updated', 'Updated']];
+export const PILLS = [['project', 'Project'], ['cycle', 'Cycle'], ['labels', 'Labels'], ['due', 'Due date'], ['assignee', 'Assignee'], ['created', 'Created'], ['updated', 'Updated'], ['creator', 'Creator'], ['release', 'Release'], ['links', 'Links'], ['timeInStatus', 'Time in status'], ['prs', 'Pull requests']];
 
 const Row = ({ label, children }) => <div className="dq-disp__row"><span className="dq-disp__label">{label}</span><div className="dq-disp__ctl">{children}</div></div>;
 const opts = (l) => l.map(([id, label]) => ({ id, label }));
