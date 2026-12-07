@@ -46,6 +46,7 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | Dropzone | Dropzone | `Dropzone/Dropzone.stories.jsx` | Attachments drop zone: drag/drop, click to browse, paste. Lists chosen files as removable chips. |
 | EmptyState | EmptyState | `EmptyState/EmptyState.stories.jsx` |  |
 | EntitlementLock | EntitlementLock | `EntitlementLock/EntitlementLock.stories.jsx` | Shows children when `feature` is in the plan; otherwise a lock card naming the required plan. |
+| FacetPanel | FacetPanel | `FacetPanel/FacetPanel.stories.jsx` | Facet breakdown of a view (F07b): one tab per facet, rows with name and count, "See issues" on hover and on keyboard focus. |
 | FilterBuilder | FilterBuilder | `FilterBuilder/FilterBuilder.stories.jsx` | Basic filter builder: add field -> operator -> values. Emits leaves {id, field, op:'in'|'nin', value:[ids]}. |
 | FilterChips | FilterChips | `FilterChips/FilterChips.stories.jsx` | Active filter chips: "Field is A, B" with remove. `filters`: [{id,fieldLabel,opLabel,valueLabel}] |
 | FormField | FormField | `FormField/FormField.stories.jsx` | Label + control + hint + error wiring (aria-describedby / aria-invalid). A new error is announced once, politely, via the shared live region. |
@@ -150,4 +151,4 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | VirtualList | VirtualList | `VirtualList/VirtualList.stories.jsx` | Row role per container role. Use 'list' when rows hold interactive controls (listbox options must be presentational). |
 | WidgetGrid | WidgetGrid, compact | `WidgetGrid/WidgetGrid.stories.jsx` | 12-column widget grid. items: [{id,x,y,w,h,node}]. In edit mode widgets drag (handle) and resize (corner) with snap; |
 
-**145 components.**
+**146 components.**

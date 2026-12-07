@@ -45,6 +45,7 @@ export { Drawer } from './Drawer/index.jsx';
 export { Dropzone } from './Dropzone/index.jsx';
 export { EmptyState } from './EmptyState/index.jsx';
 export { EntitlementLock } from './EntitlementLock/index.jsx';
+export { FacetPanel } from './FacetPanel/index.jsx';
 export { FilterBuilder } from './FilterBuilder/index.jsx';
 export { FilterChips } from './FilterChips/index.jsx';
 export { FormField } from './FormField/index.jsx';

@@ -2,7 +2,7 @@
  * View insights aggregation (spec issue-list-surfaces 6), computed locally over the issues the view shows (the viewer's own result set, so numbers equal the list).
  * Lead time, cycle time and time in status are mock approximations: the seed has no status history, so they use created and updated dates.
  */
-export const MEASURES = [['count', 'Issue count'], ['cycle_time', 'Cycle time (days)'], ['lead_time', 'Lead time (days)'], ['age', 'Issue age (days)'], ['time_in_status', 'Time in status (days)']];
+export const MEASURES = [['count', 'Issue count'], ['cycle_time', 'Cycle time (days)'], ['lead_time', 'Lead time (days)'], ['age', 'Issue age (days)'], ['time_in_status', 'Time in status (days)'], ['effort', 'Effort (sum of estimates)']];
 export const SLICES = [['status', 'Status'], ['statusType', 'Status type'], ['assignee', 'Assignee'], ['creator', 'Creator'], ['priority', 'Priority'], ['label', 'Label'], ['project', 'Project'], ['cycle', 'Cycle'], ['type', 'Issue type'],
   ['created', 'Created date'], ['completed', 'Completed date'], ['due', 'Due date']];
 export const DATE_SLICES = ['created', 'completed', 'due'];
@@ -36,6 +36,7 @@ export function keysOf(i, axis, lk) {
 const days = (a, b) => Math.max(0, (Date.parse(b) - Date.parse(a)) / DAY);
 function measureOf(i, m, now) {
   if (m === 'count') return 1;
+  if (m === 'effort') return i.estimate || 0;
   if (m === 'age') return days(i.createdAt, new Date(now).toISOString());
   if (m === 'time_in_status') return days(i.updatedAt, new Date(now).toISOString());
   if (i.statusCategory !== 'completed') return null;
@@ -58,7 +59,7 @@ export function computeInsights(issues, { measure = 'count', slice = 'status', s
       c.sum += v; c.n += 1;
     }
   }
-  const val = (sum, n) => (measure === 'count' ? sum : n ? round(sum / n) : 0);
+  const val = (sum, n) => (measure === 'count' || measure === 'effort' ? sum : n ? round(sum / n) : 0);
   let segList = segment === 'none' ? [] : [...segTotals.values()].filter((s) => !(hideEmptySegment && s.key === '_none'));
   const segCapped = cap(segList, MAX_SEGMENTS, (s) => s.v);
   const other = new Set(segCapped.find((s) => s.other)?.other.map((s) => s.key) || []);

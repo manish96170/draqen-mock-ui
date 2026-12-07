@@ -5,7 +5,7 @@ import { useHostConfig } from '../../shell/hostConfig.js';
 
 const InsightsPane = lazy(() => import('./InsightsPane.jsx'));
 /** View insights toggle (Shift+I) and the lazy side panel. Hidden entirely unless the host flag `issueInsights` is on (default on in the mock; DevToolbar switch). */
-export function useInsights({ rows, entities, viewKey, active }) {
+export function useInsights({ rows, entities, viewKey, active, facets, onSee }) {
   const dispatch = useDispatch();
   const open = useSelector((s) => s.personal.insights.open);
   const [host] = useHostConfig();
@@ -14,6 +14,6 @@ export function useInsights({ rows, entities, viewKey, active }) {
   const toggle = () => on && dispatch(personalActions.setInsights({ open: !open }));
   return {
     toggle, toolbar: on ? { open, toggle } : null,
-    pane: on && open && !active ? <Suspense fallback={null}><InsightsPane issues={issues} viewKey={viewKey} onClose={() => dispatch(personalActions.setInsights({ open: false }))} /></Suspense> : null,
+    pane: on && open && !active ? <Suspense fallback={null}><InsightsPane issues={issues} viewKey={viewKey} facets={facets?.insightsPlacement ? facets : null} onSee={onSee} onClose={() => dispatch(personalActions.setInsights({ open: false }))} /></Suspense> : null,
   };
 }
