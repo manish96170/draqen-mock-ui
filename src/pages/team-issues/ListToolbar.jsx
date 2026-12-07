@@ -6,29 +6,19 @@ import { FilterBuilder } from '../../ui-kit/FilterBuilder/index.jsx';
 import { DisplayOptions } from '../../ui-kit/DisplayOptions/index.jsx';
 import { Tooltip } from '../../ui-kit/Tooltip/index.jsx';
 import { Chip } from '../../ui-kit/Chip/index.jsx';
-import { PRIORITIES } from '../../ui-kit/PriorityIcon/index.jsx';
+import { filterFields } from './filterFields.js';
 import { useT } from '../../i18n/index.jsx';
 import { rankValues, mergeValue, readRecent, pushRecent } from '../../store/quickFilter.js';
 import { DisplayDefaultFooter, SetDefaultDialog } from './DisplayDefault.jsx';
 
-export function ListToolbar({ state, refs, filterOpen, onFilterOpen, display, onDisplay, hiddenGroups, onShowHidden, insights, facets, see = [], onRemoveSee, dd, team, view }) {
+export function ListToolbar({ state, refs, filterOpen, onFilterOpen, display, onDisplay, hiddenGroups, onShowHidden, insights, facets, see = [], onRemoveSee, dd, team, view, releases }) {
   const t = useT();
   const { prefs, patch, filter, setFilter, search, setSearch } = state;
-  const fields = [
-    { id: 'status', label: 'Status', options: refs.statuses.map((s) => ({ id: s.id, label: s.name })) },
-    { id: 'assignee', label: 'Assignee', options: [{ id: '', label: 'Unassigned' }, ...refs.members.map((m) => ({ id: m.id, label: m.name }))] },
-    { id: 'priority', label: 'Priority', options: PRIORITIES.map((p, i) => ({ id: String(i), label: p })) },
-    { id: 'label', label: 'Label', options: refs.labels.map((l) => ({ id: l.id, label: l.name })) },
-    { id: 'type', label: 'Type', options: refs.types.map((x) => ({ id: x.id, label: x.name })) },
-    { id: 'team', label: 'Team', options: refs.teams.map((x) => ({ id: x.id, label: x.name })) },
-    { id: 'creator', label: 'Creator', options: refs.allMembers.map((m) => ({ id: m.id, label: m.name })) },
-    { id: 'project', label: 'Project', options: refs.projects.map((x) => ({ id: x.id, label: x.name })) },
-    { id: 'cycle', label: 'Cycle', options: refs.cycles.map((x) => ({ id: x.id, label: x.name })) },
-  ].map((f) => (f.id === 'label' ? { ...f, multi: true } : f));
+  const fields = useMemo(() => filterFields(refs, releases), [refs, releases]);
   const quick = useMemo(() => ({
-    search: (q) => rankValues(fields.map((f) => ({ field: f.id, label: f.label, multi: f.multi, options: f.options })), q, readRecent()),
+    search: (q) => rankValues(fields.filter((f) => !f.noQuick).map((f) => ({ field: f.id, label: f.label, multi: f.multi, options: f.options })), q, readRecent()),
     onPick: (item) => { pushRecent(item.field, item.id); setFilter((cur) => mergeValue(cur, item)); },
-  }), [refs]); // eslint-disable-line react-hooks/exhaustive-deps
+  }), [fields]); // eslint-disable-line react-hooks/exhaustive-deps
   const value = { ...display, groupBy: prefs.layout === 'board' ? state.boardBy : prefs.groupBy, sortField: prefs.sortField, sortDir: prefs.sortDir };
   const change = ({ ...p }) => {
     const own = {}, shared = {};

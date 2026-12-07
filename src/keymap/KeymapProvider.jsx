@@ -35,7 +35,7 @@ export function KeymapProvider({ children, onHint, disabled }) {
     const k = eventKey(e);
     if (!k) return;
     const target = e.composedPath?.()[0] || e.target;
-    if ((k === 'enter' || k === 'space') && target?.tagName === 'BUTTON' && target.closest?.('[role=dialog]')) return; // a button inside a popover or dialog keeps its own Enter and Space
+    if ((k === 'enter' || k === 'space') && target?.tagName === 'BUTTON') return; // a focused button keeps its own Enter and Space (list.open must not swallow them)
     const inField = isEditable(target);
     const seq = pending.current ? `${pending.current} ${k}` : k;
     const hit = resolve(seq);

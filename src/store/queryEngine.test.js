@@ -51,3 +51,39 @@ describe('queryEngine', () => {
     expect(empty.rows.filter((r) => r.k === 'g').map((r) => [r.title, r.count])).toEqual([['S1', 1], ['S2', 1], ['S3', 0]]);
   });
 });
+
+describe('filter keys of F07c', () => {
+  const mk = (id, extra = {}) => ({ id, key: id, number: 1, title: id, teamId: 't', statusId: 's', statusCategory: 'started', priority: 0, typeId: 'x', createdAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:00.000Z', ...extra });
+  const A = mk('a', { relations: [{ type: 'blocked_by', id: 'b' }] }), B = mk('b', { relations: [{ type: 'blocks', id: 'a' }] });
+  const G = mk('g', { relations: [{ type: 'blocked_by', id: 'gone' }, { type: 'relates', id: 'c' }] }), C = mk('c', { archivedAt: '2026-02-01', relations: [{ type: 'relates', id: 'g' }] });
+  const list = [A, B, G, C];
+  const ids = (rows) => rows.rows.filter((r) => r.k === 'i').map((r) => r.id).sort();
+  const run = (leaf, ctx) => ids(runQuery(list, { filter: { op: 'and', children: [leaf] }, includeArchived: true, ctx }));
+  it('blocked_by some, none and blocking', () => {
+    expect(run({ field: 'blocked_by', op: 'some', value: [] })).toEqual(['a']);
+    expect(run({ field: 'blocking', op: 'some', value: [] })).toEqual(['b']);
+    expect(run({ field: 'blocked_by', op: 'none', value: [] })).toEqual(['b', 'c', 'g']);
+  });
+  it('a far end the viewer cannot read (missing or archived) never matches', () => {
+    expect(run({ field: 'blocked_by', op: 'some', value: [] })).not.toContain('g');
+    expect(run({ field: 'related_to', op: 'some', value: [] })).toEqual(['c']);
+    expect(run({ field: 'related_to', op: 'none', value: [] })).toContain('g');
+  });
+  it('null true is none, null false is some', () => {
+    expect(run({ field: 'blocked_by', op: 'null', value: true })).toEqual(run({ field: 'blocked_by', op: 'none', value: [] }));
+    expect(run({ field: 'blocked_by', op: 'null', value: false })).toEqual(['a']);
+  });
+  it('auto_closed reads closedOrigin; a missing origin is false', () => {
+    const l = [mk('x', { closedOrigin: 'auto_close' }), mk('y', { closedOrigin: 'user' }), mk('z')];
+    const r = (v) => ids(runQuery(l, { filter: { op: 'and', children: [{ field: 'auto_closed', op: 'in', value: [v] }] } }));
+    expect(r('true')).toEqual(['x']); expect(r('false')).toEqual(['y', 'z']);
+  });
+  it('added_to_cycle and release use the context', () => {
+    const start = Date.parse('2026-11-18T00:00:00Z');
+    const l = [mk('p', { cycleId: 'c1', cycleAddedAt: new Date(start + 86400000).toISOString() }), mk('q', { cycleId: 'c1', cycleAddedAt: new Date(start + 86400000 + 1000).toISOString() }), mk('n')];
+    const r = (v) => ids(runQuery(l, { filter: { op: 'and', children: [{ field: 'added_to_cycle', op: 'in', value: [v] }] }, ctx: { cycleStarts: { c1: start } } }));
+    expect(r('planned')).toEqual(['p']); expect(r('added_later')).toEqual(['q']);
+    const rel = ids(runQuery(l, { filter: { op: 'and', children: [{ field: 'release', op: 'in', value: ['r1'] }] }, ctx: { releases: { r1: ['q'] } } }));
+    expect(rel).toEqual(['q']);
+  });
+});

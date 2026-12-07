@@ -14,7 +14,7 @@ const BUILTIN = { active: [{ field: 'statusCategory', op: 'in', value: ['started
  * `extra` = {display, hidden: ['status:st-1'], emptyKeys, currentCycleId, saved}: display options, hidden groups and the saved view of a pinned tab.
  */
 export function useListState(teamId, view, extra = {}) {
-  const { display = {}, hidden = [], emptyKeys, currentCycleId, saved, parents, dd } = extra;
+  const { display = {}, hidden = [], emptyKeys, currentCycleId, saved, parents, dd, ctx } = extra;
   const [stored, setPrefs] = useState(() => ({ layout: 'list', groupBy: 'status', sortField: 'updatedAt', sortDir: 'desc', ...read() }));
   const [filter, setFilter] = useState([]);
   const { see, add: addSeeChip, remove: removeSee, leaves: seeLeaves } = useSeeChips();
@@ -27,9 +27,9 @@ export function useListState(teamId, view, extra = {}) {
   const boardBy = effectiveGroup(prefs.boardGroup || 'status', { layout: prefs.layout }, 'status');
   const query = useMemo(() => ({
     teamId, search, groupBy: board ? boardBy : prefs.groupBy, parents: boardBy === 'parent' && board ? parents : undefined, sort: { field: prefs.sortField, dir: prefs.sortDir }, collapsed: board ? [] : collapsed,
-    hideSubIssues: display.nested === 'hide' && !(board && boardBy === 'parent'), filter: { op: 'and', children: [...viewFilter, ...filter, ...seeLeaves] }, completedWindow: display.completedWindow, showTriage: display.showTriage, now: NOW, currentCycleId,
+    hideSubIssues: display.nested === 'hide' && !(board && boardBy === 'parent'), filter: { op: 'and', children: [...viewFilter, ...filter, ...seeLeaves] }, completedWindow: display.completedWindow, showTriage: display.showTriage, now: NOW, currentCycleId, ctx,
     hiddenGroups: board ? [] : hidden, groupOrderDir: display.groupOrderDir, emptyKeys: display.showEmptyGroups && (board || prefs.groupBy === 'status') ? emptyKeys : undefined,
-  }), [teamId, search, prefs, boardBy, parents, collapsed, filter, see, view, saved, display.nested, display.completedWindow, display.showTriage, display.groupOrderDir, display.showEmptyGroups, hidden, emptyKeys, currentCycleId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }), [teamId, search, prefs, boardBy, parents, collapsed, filter, see, view, saved, display.nested, display.completedWindow, display.showTriage, display.groupOrderDir, display.showEmptyGroups, hidden, emptyKeys, currentCycleId, ctx]); // eslint-disable-line react-hooks/exhaustive-deps
   const toggleGroup = (key) => setCollapsed((c) => (c.includes(key) ? c.filter((x) => x !== key) : [...c, key]));
   const baseFilter = useMemo(() => ({ op: 'and', children: [...viewFilter, ...filter] }), [view, saved, filter]); // eslint-disable-line react-hooks/exhaustive-deps
   return { boardBy, baseFilter, see, addSeeChip, removeSee, prefs, patch, filter, setFilter, search, setSearch, query, toggleGroup, setCollapsed };
