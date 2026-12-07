@@ -27,7 +27,7 @@ import { QuickCreate } from './QuickCreate.jsx';
 import { PeekIssue } from './PeekIssue.jsx';
 import { ViewTabs } from './ViewTabs.jsx';
 import { useInsights } from './useInsights.jsx';
-import { useFacets } from './useFacets.jsx';
+import { useFacets } from '../../facets/useFacets.jsx';
 
 export default function TeamIssuesPage({ params, query: urlQuery }) {
   const t = useT();

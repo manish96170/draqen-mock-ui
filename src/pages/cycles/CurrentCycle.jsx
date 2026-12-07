@@ -13,6 +13,7 @@ import { PriorityIcon } from '../../ui-kit/PriorityIcon/index.jsx';
 import { Avatar } from '../../ui-kit/Avatar/index.jsx';
 import { EmptyState } from '../../ui-kit/EmptyState/index.jsx';
 import { daysLeft } from '../../planning/cycleStats.js';
+import { FacetedIssues } from '../../facets/FacetedIssues.jsx';
 import { useNavigate } from '../../router/index.jsx';
 import { useT } from '../../i18n/index.jsx';
 
@@ -40,7 +41,7 @@ export function CurrentCycle({ cycle, undoable, list, stats, refs, onComplete, o
         <Stack dir="col" gap="2" align="stretch" grow><span>Capacity vs estimate</span><CapacityBar label="Team capacity" committed={stats.points} capacity={stats.capacity} /></Stack>
         <PermissionGate perm="planning.edit"><Button variant="primary" icon="check" onClick={onComplete}>Complete {t.term('cycle').toLowerCase()}</Button></PermissionGate>
       </Stack>
-      <Stack dir="col" align="stretch" height="440px"><DataTable label={t.term('issue', true)} columns={columns} rows={list} onRowOpen={(r) => nav(`/issue/${r.key}`)} empty={<EmptyState icon="list" title="Nothing in this cycle" />} /></Stack>
+      <FacetedIssues issues={list}>{(f) => <Stack dir="col" align="stretch" height="440px"><DataTable label={t.term('issue', true)} columns={columns} rows={f.apply(list)} onRowOpen={(r) => nav(`/issue/${r.key}`)} empty={<EmptyState icon="list" title="Nothing in this cycle" />} /></Stack>}</FacetedIssues>
     </Stack>
   );
 }

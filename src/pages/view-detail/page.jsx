@@ -15,7 +15,7 @@ import { personaById } from '../../personas/index.js';
 import { useT } from '../../i18n/index.jsx';
 import { FilterPane } from './FilterPane.jsx';
 import { DisplayOptions } from './DisplayOptions.jsx';
-import { Results } from './Results.jsx';
+import { ViewResults } from './ViewResults.jsx';
 import { ViewActions } from './ViewActions.jsx';
 import { ViewMenu } from './ViewMenu.jsx';
 import { useViewDraft } from './useViewDraft.js';
@@ -43,7 +43,7 @@ export default function ViewDetailPage({ params }) {
       <TabPanel id="results" value={tab}>
         <div style={{ display: 'grid', gap: 12 }}>
           {canEdit ? <FilterPane mode={mode} onMode={setMode} fields={fields} filter={draft.d.filter} query={draft.d.query} history={view.versions.map((v) => v.snapshot?.query).filter(Boolean).slice(0, 2)} onChange={draft.patch} /> : null}
-          <Results filter={draft.d.filter} display={draft.d.display} names={names} />
+          <ViewResults filter={draft.d.filter} display={draft.d.display} names={names} entity={view.entity} />
         </div>
       </TabPanel>
       <TabPanel id="display" value={tab}><DisplayOptions display={draft.d.display} readOnly={!canEdit} onChange={(display) => draft.patch({ display })} /></TabPanel>
