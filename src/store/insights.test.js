@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { computeInsights, keysOf, toCsv, toMarkdownTable, MAX_BUCKETS, MAX_SEGMENTS } from './insights.js';
+import { computeInsights, keysOf, toCsv, toMarkdownTable, footerLines, TIME_MEASURES, MAX_BUCKETS, MAX_SEGMENTS } from './insights.js';
 
 const lk = { statuses: { s1: { name: 'Todo' }, s2: { name: 'Done' } }, members: { m1: 'Ada', m2: 'Linus' }, labels: { l1: 'bug', l2: 'ux' }, projects: {}, cycles: {}, types: {} };
 const mk = (id, o = {}) => ({ id, statusId: 's1', statusCategory: 'unstarted', priority: 2, assigneeId: 'm1', labelIds: [], createdAt: '2026-11-02T10:00:00Z', updatedAt: '2026-11-12T10:00:00Z', ...o });
@@ -47,4 +47,17 @@ describe('insights', () => {
     const r = computeInsights([mk('a', { estimate: 3 }), mk('b', { estimate: 5 }), mk('c')], { measure: 'effort', slice: 'status' }, lk);
     expect(r.buckets[0].value).toBe(8);
   });
+  it('effort reports the unestimated issues in the footer', () => {
+    const r = computeInsights([mk('a', { estimate: 3 }), mk('b'), mk('c', { estimate: null })], { measure: 'effort', slice: 'status' }, lk);
+    expect(r.footers.unestimated).toBe(2); expect(footerLines(r)).toEqual(['2 unestimated']);
+    expect(footerLines(computeInsights([mk('a', { estimate: 1 })], { measure: 'effort' }, lk))).toEqual([]);
+  });
+  it('triage time uses entered and triaged timestamps, excludes pending issues and counts them', () => {
+    const t = (id, e, d, o = {}) => mk(id, { triageEnteredAt: e, triagedAt: d, ...o });
+    const list = [t('a', '2026-11-02T00:00:00Z', '2026-11-04T00:00:00Z'), t('b', '2026-11-02T00:00:00Z', '2026-11-03T00:00:00Z'), t('c', '2026-11-05T00:00:00Z', null, { statusCategory: 'triage' }), mk('d')];
+    const r = computeInsights(list, { measure: 'triage_time', slice: 'status' }, lk);
+    expect(r.buckets).toHaveLength(1); expect(r.buckets[0].value).toBe(1.5);
+    expect(r.footers.stillInTriage).toBe(1); expect(footerLines(r)).toEqual(['1 still in triage']); expect(r.total).toBe(4);
+  });
+  it('lists the time measures that can be a scatterplot', () => expect(TIME_MEASURES).toEqual(['cycle_time', 'lead_time', 'age', 'time_in_status', 'triage_time']));
 });

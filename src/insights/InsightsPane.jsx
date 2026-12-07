@@ -18,7 +18,7 @@ import { FacetPanel } from '../ui-kit/FacetPanel/index.jsx';
 import { FACETS, computeFacet, presentValues } from '../store/facets.js';
 import { chipsFor } from '../store/clickToFilter.js';
 import { WORKSPACE } from '../data/seed/people.js';
-import { computeInsights, MEASURES, SLICES, SEGMENTS, toCsv, toMarkdownTable } from '../store/insights.js';
+import { computeInsights, MEASURES, SLICES, SEGMENTS, toCsv, toMarkdownTable, footerLines } from '../store/insights.js';
 import { copyText } from '../actions/clipboard.js';
 import { NOW } from '../data/prng.js';
 
@@ -62,7 +62,7 @@ export default function InsightsPane({ issues, viewKey, onClose, facets, onSee, 
         <label>Segment<Select aria-label="Segment" value={ins.segment} onChange={(v) => set({ segment: v })} options={opts(SEGMENTS, [{ id: 'none', label: 'No value' }])} /></label>
         <Checkbox checked={!!ins.hideEmpty} onChange={(v) => set({ hideEmpty: v })} label="Hide empty segment" />
         {data.truncated.slices && <p role="status">Showing the top 199 slices and Other.</p>}
-        <InsightsChart data={data} onPick={onPick} caption={`${MEASURES.find(([k]) => k === ins.measure)[1]} by ${SLICES.find(([k]) => k === ins.slice)[1]}`} />
+        <InsightsChart data={data} onPick={onPick} footer={footerLines(data)} caption={`${MEASURES.find(([k]) => k === ins.measure)[1]} by ${SLICES.find(([k]) => k === ins.slice)[1]}`} />
         {facets && onSee && <FacetPanel facets={FACETS} results={facetResults} onSee={onSee} />}
         <Button variant={dirty ? 'primary' : 'default'} disabled={!dirty} onClick={() => { set({ savedFor: { ...ins.savedFor, [viewKey]: spec } }); note('Insight saved with the view'); }}>Save current insight</Button>
       </Stack>

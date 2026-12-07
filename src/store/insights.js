@@ -2,7 +2,9 @@
  * View insights aggregation (spec issue-list-surfaces 6), computed locally over the issues the view shows (the viewer's own result set, so numbers equal the list).
  * Lead time, cycle time and time in status are mock approximations: the seed has no status history, so they use created and updated dates.
  */
-export const MEASURES = [['count', 'Issue count'], ['cycle_time', 'Cycle time (days)'], ['lead_time', 'Lead time (days)'], ['age', 'Issue age (days)'], ['time_in_status', 'Time in status (days)'], ['effort', 'Effort (sum of estimates)']];
+export const MEASURES = [['count', 'Issue count'], ['cycle_time', 'Cycle time (days)'], ['lead_time', 'Lead time (days)'], ['age', 'Issue age (days)'], ['time_in_status', 'Time in status (days)'], ['effort', 'Effort (sum of estimates)'], ['triage_time', 'Triage time (days)']];
+/** Measures with a duration value: they can be drawn as a scatterplot with percentiles (F08c 4.1). */
+export const TIME_MEASURES = ['cycle_time', 'lead_time', 'age', 'time_in_status', 'triage_time'];
 export const SLICES = [['status', 'Status'], ['statusType', 'Status type'], ['assignee', 'Assignee'], ['creator', 'Creator'], ['priority', 'Priority'], ['label', 'Label'], ['project', 'Project'], ['cycle', 'Cycle'], ['type', 'Issue type'],
   ['created', 'Created date'], ['completed', 'Completed date'], ['due', 'Due date']];
 export const DATE_SLICES = ['created', 'completed', 'due'];
@@ -41,6 +43,7 @@ function measureOf(i, m, now) {
   if (m === 'effort') return i.estimate || 0;
   if (m === 'age') return days(i.createdAt, new Date(now).toISOString());
   if (m === 'time_in_status') return days(i.updatedAt, new Date(now).toISOString());
+  if (m === 'triage_time') return i.triageEnteredAt && i.triagedAt ? days(i.triageEnteredAt, i.triagedAt) : null;
   if (i.statusCategory !== 'completed') return null;
   return m === 'lead_time' ? days(i.createdAt, i.updatedAt) : Math.max(0, days(i.createdAt, i.updatedAt) - 1);
 }
@@ -73,7 +76,9 @@ export function computeInsights(issues, { measure = 'count', slice = 'status', s
   };
   const sorted = [...cells.values()].map(bucketOf).toSorted((a, b) => (DATE_SLICES.includes(slice) ? a.key.localeCompare(b.key) : b.value - a.value));
   const buckets = cap(sorted, MAX_BUCKETS, (b) => b.value).map((b) => (b.other ? { key: '_other', label: 'Other', otherN: b.other.length, value: val(b.other.reduce((n, x) => n + x.sum, 0), b.other.reduce((n, x) => n + x.n, 0)) } : b));
-  return { total: issues.length, buckets, segments: segList, truncated: { slices: sorted.length > MAX_BUCKETS, segments: segTotals.size > MAX_SEGMENTS } };
+  const footers = { unestimated: measure === 'effort' ? issues.filter((i) => i.estimate == null).length : 0, stillInTriage: measure === 'triage_time' ? issues.filter((i) => i.triageEnteredAt && !i.triagedAt).length : 0 };
+  return { total: issues.length, footers, buckets, segments: segList, truncated: { slices: sorted.length > MAX_BUCKETS, segments: segTotals.size > MAX_SEGMENTS } };
 }
 export const toCsv = (data) => [['Slice', 'Value', ...data.segments.map((s) => s.label)], ...data.buckets.map((b) => [b.label, b.value, ...data.segments.map((s) => b.by?.[s.key] || 0)])].map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
 export const toMarkdownTable = (data) => { const head = ['Slice', 'Value', ...data.segments.map((s) => s.label)]; return [`| ${head.join(' | ')} |`, `|${head.map(() => '---').join('|')}|`, ...data.buckets.map((b) => `| ${[b.label, b.value, ...data.segments.map((s) => b.by?.[s.key] || 0)].join(' | ')} |`)].join('\n'); };
+export const footerLines = (data) => [data.footers?.unestimated > 0 && `${data.footers.unestimated} unestimated`, data.footers?.stillInTriage > 0 && `${data.footers.stillInTriage} still in triage`].filter(Boolean);
