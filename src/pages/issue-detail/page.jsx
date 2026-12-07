@@ -25,12 +25,14 @@ import { useIssueCommands } from '../../actions/useIssueCommands.js';
 import { useT } from '../../i18n/index.jsx';
 import { useComments } from './useComments.js';
 import { SubIssues } from './SubIssues.jsx';
-import { AttachmentsTab, WorklogTab } from './ExtraTabs.jsx';
+import { AttachmentsTab } from './ExtraTabs.jsx';
+import { WorklogTab } from './WorklogTab.jsx';
 import { PrLinks } from '../../gitlinks/PrLinks.jsx';
+import { IssueTimer } from '../../timers/IssueTimer.jsx';
 import { Hierarchy } from './Hierarchy.jsx';
 import { usePrsForIssue } from '../../store/useReviews.js';
 
-export default function IssueDetailPage({ params }) {
+export default function IssueDetailPage({ params, query = {} }) {
   const t = useT();
   const nav = useNavigate();
   const { can } = useCapabilities();
@@ -42,7 +44,7 @@ export default function IssueDetailPage({ params }) {
   const { comments, add } = useComments(id);
   const { update, gate } = useIssueActions();
   const prCount = usePrsForIssue(issue?.key).length;
-  const [tab, setTab] = useState('activity');
+  const [tab, setTab] = useState(query.tab === 'work' ? 'work' : 'activity');
   const [side, setSide] = useState(true);
   const [desc, setDesc] = useState(null);
   const names = useMemo(() => Object.fromEntries(refs.allMembers.map((m) => [m.id, m.name])), [refs.allMembers]);
@@ -65,7 +67,7 @@ export default function IssueDetailPage({ params }) {
       <DetailPage crumbs={<Breadcrumbs items={[{ label: team.name, href: `#/team/${team.key}/issues` }, { label: issue.key }]} />}
         title={<Input variant="title" aria-label="Title" defaultValue={issue.title} key={issue.id} readOnly={ro}
           onBlur={(e) => e.target.value.trim() && e.target.value !== issue.title && update(id, { title: e.target.value.trim() })} />}
-        actions={<><IconButton icon="panel" label="Toggle details (Mod+I)" active={side} onClick={() => setSide(!side)} />
+        actions={<><IssueTimer issue={issue} /><IconButton icon="panel" label="Toggle details (Mod+I)" active={side} onClick={() => setSide(!side)} />
           <IconButton icon="more" label="Issue options" aria-haspopup="menu" onClick={(e) => openMenu({ ids: [id], surface: 'detail', anchor: { rect: e.currentTarget.getBoundingClientRect() } })} /></>}
         meta={<>{issue.resolution && <Chip tone="success" icon="check">Resolved</Chip>}<span>Created {issue.createdAt.slice(0, 10)}</span></>}
         tabs={<Tabs label="Issue sections" value={tab} onChange={setTab} tabs={[{ id: 'activity', label: t('issue.activity'), count: comments.length }, { id: 'subs', label: t('issue.subissues'), count: counts.subs },
@@ -84,7 +86,7 @@ export default function IssueDetailPage({ params }) {
         <TabPanel id="subs" value={tab}><SubIssues parentId={issue.id} statuses={refs.allStatuses} /></TabPanel>
         <TabPanel id="prs" value={tab}><PrLinks issueKey={issue.key} /></TabPanel>
         <TabPanel id="files" value={tab}><AttachmentsTab issueId={issue.id} /></TabPanel>
-        <TabPanel id="work" value={tab}><WorklogTab issueId={issue.id} names={names} /></TabPanel>
+        <TabPanel id="work" value={tab}><WorklogTab issueId={issue.id} names={names} focusId={query.worklog} /></TabPanel>
       </DetailPage>
       <GatePromptDialog {...gate} />
     </div>

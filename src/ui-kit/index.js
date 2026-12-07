@@ -145,6 +145,7 @@ export { Tabs, TabPanel } from './Tabs/index.jsx';
 export { TextConditions } from './TextConditions/index.jsx';
 export { Textarea } from './Textarea/index.jsx';
 export { Timeline } from './Timeline/index.jsx';
+export { TimerButton } from './TimerButton/index.jsx';
 export { useToast, ToastProvider } from './Toast/index.jsx';
 export { Tooltip } from './Tooltip/index.jsx';
 export { TreeView } from './TreeView/index.jsx';

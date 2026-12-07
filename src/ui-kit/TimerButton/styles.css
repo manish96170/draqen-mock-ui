@@ -1,0 +1,3 @@
+.dq-timerbtn { display:inline-flex; align-items:center; gap:var(--dq-space-3); }
+.dq-timerbtn__time { font-size:var(--dq-f13); font-weight:600; min-width:4.5em; }
+.dq-timerbtn.is-paused .dq-timerbtn__time { color:var(--dq-text-secondary); }

@@ -10,6 +10,7 @@ import { HelpMenu } from './HelpMenu.jsx';
 import { ModeToggle } from './ModeToggle.jsx';
 import { ConnectedSyncStatus } from './SystemChrome.jsx';
 import { useCrumbs } from './useCrumbs.js';
+import { ActiveTimersChip } from '../timers/ActiveTimersChip.jsx';
 
 const RealtimeChip = lazy(() => import('../realtime/Chip.jsx').then((m) => ({ default: m.RealtimeChip })));
 
@@ -26,6 +27,7 @@ export function TopBar({ onCommand, onHelp, customer }) {
       </div>
       <Breadcrumbs items={crumbs} />
       <span className="dq-topbar__spacer" />
+      {!customer && <ActiveTimersChip />}
       {!customer && <Suspense fallback={null}><RealtimeChip /></Suspense>}
       {!customer && <ConnectedSyncStatus />}
       <Button size="sm" icon="search" kbd="⌘K" onClick={onCommand} aria-label={t('common.search')}>{t('common.search')}</Button>

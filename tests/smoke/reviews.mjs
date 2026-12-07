@@ -55,7 +55,7 @@ const open = async (opts, path) => { const o = await openApp(browser, base, opts
   await visit(page, '/review/pr-12');
   const tabs2 = await page.locator('[role=tab]').allInnerTexts();
   check('Design team (list mode) has Overview only', tabs2.length === 1, tabs2);
-  await visit(page, '/review/pr-26');
+  await visit(page, '/review/pr-99');
   check('Unknown PR shows not found', /not found/i.test(await text(page)));
   await visit(page, '/issue/ENG-1');
   await page.getByRole('tab', { name: /Pull requests/ }).click(); await page.waitForTimeout(200);

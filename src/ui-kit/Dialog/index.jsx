@@ -8,16 +8,16 @@ import { useKitLabels } from '../_core/labels.jsx';
 
 /**
  * Modal dialog: focus trap, Esc, scrim click, aria-modal.
- * @param {{open:boolean,onClose:()=>void,title:string,description?:string,footer?:any,size?:'sm'|'md'|'lg',children?:any,closeLabel?:string}} props
+ * @param {{open:boolean,onClose:()=>void,title:string,description?:string,footer?:any,size?:'sm'|'md'|'lg',children?:any,closeLabel?:string,dismissible?:boolean}} props (`dismissible={false}`: no close button, Esc or scrim click; the user must choose an option in the footer)
  */
-export function Dialog({ open, onClose, title, description, footer, size = 'md', children, closeLabel, bare, className = '' }) {
+export function Dialog({ open, onClose, title, description, footer, size = 'md', children, closeLabel, bare, className = '', dismissible = true }) {
   const L = useKitLabels();
   closeLabel ??= L.close;
   const root = useLayerRoot();
   const tid = useId();
   useReturnFocus(open, root);
   const { refs, context } = useFloating({ open, onOpenChange: (o) => !o && onClose() });
-  const { getFloatingProps } = useInteractions([useDismiss(context, { outsidePress: true }), useRole(context, { role: 'dialog' })]);
+  const { getFloatingProps } = useInteractions([useDismiss(context, { enabled: dismissible, outsidePress: true }), useRole(context, { role: 'dialog' })]);
   if (!open) return null;
   return (
     <FloatingPortal root={root}>
@@ -27,7 +27,7 @@ export function Dialog({ open, onClose, title, description, footer, size = 'md',
             {!bare && (
               <header className="dq-dialog__head">
                 <h2 id={tid} className="dq-dialog__title">{title}</h2>
-                <IconButton icon="x" label={closeLabel} size="sm" onClick={onClose} />
+                {dismissible && <IconButton icon="x" label={closeLabel} size="sm" onClick={onClose} />}
               </header>
             )}
             {description && <p className="dq-dialog__desc">{description}</p>}
