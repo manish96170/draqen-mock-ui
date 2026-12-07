@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
+import { useGroupTotal } from '../../groupboard/useGroupTotal.jsx';
 import { GroupBoard } from '../../groupboard/GroupBoard.jsx';
 import { EmptyState } from '../../ui-kit/EmptyState/index.jsx';
 import { useIssueQuery } from '../../store/useIssueQuery.js';
@@ -18,6 +19,8 @@ export function ResultsBoard({ filter, display, multiTeam }) {
   const parents = useMemo(() => (groupBy === 'parent' ? parentLabels(Object.values(ent).filter(Boolean), ent) : undefined), [groupBy, ent]);
   const query = useMemo(() => ({ filter: filter.length ? { op: 'and', children: filter } : null, groupBy, parents, sort: { field: display.sort, dir: 'desc' }, hideSubIssues: !display.showSub }), [filter, display, groupBy, parents]);
   const { rows } = useIssueQuery(query);
+  const teamIds = useMemo(() => rows.filter((r) => r.k === 'i').map((r) => ent[r.id]?.teamId), [rows, ent]);
+  const gt = useGroupTotal(teamIds);
   if (!rows.length) return <EmptyState icon="filter" title="No matches" description="Adjust the filter." />;
-  return <div style={{ minHeight: 320 }}><GroupBoard rows={rows} refs={refs} label={`View board by ${groupBy}`} onOpen={(id) => nav(`/issue/${ent[id].key}`)} /></div>;
+  return <div style={{ minHeight: 320 }}><GroupBoard renderTotal={gt.render} rows={rows} refs={refs} label={`View board by ${groupBy}`} onOpen={(id) => nav(`/issue/${ent[id].key}`)} /></div>;
 }

@@ -10,7 +10,7 @@ import { IssueRowConnected } from './IssueRowConnected.jsx';
 import { GroupActions, groupMenuItems } from './GroupActions.jsx';
 
 /** Virtualised grouped issue list; rows come from the query worker. */
-export function IssueListView({ rows, loading, density, refs, selection, active, setActive, onOpen, onUpdate, picker, setPicker, onToggleGroup, listRef, emptyAction, emptyTitle, emptyDesc, show, onMenu, canCreate, onGroupAdd, onGroupAction }) {
+export function IssueListView({ rows, loading, density, refs, selection, active, setActive, onOpen, onUpdate, picker, setPicker, onToggleGroup, listRef, emptyAction, emptyTitle, emptyDesc, show, onMenu, canCreate, onGroupAdd, onGroupAction, renderTotal }) {
   const rowH = density === 'comfortable' ? 40 : 32;
   const own = useRef(null);
   const ref = listRef || own;
@@ -30,7 +30,7 @@ export function IssueListView({ rows, loading, density, refs, selection, active,
         if (r.k === 'g') {
           return (
             <ContextMenu label={`${r.title} group`} items={groupMenuItems(r, onGroupAction)}>
-              <GroupHeaderRow title={r.title} count={r.count} collapsed={r.collapsed} icon={r.field === 'status' ? <StatusIcon category={r.category} /> : null} onToggle={() => onToggleGroup(r.key)}
+              <GroupHeaderRow title={r.title} count={r.count} total={renderTotal?.(r)} collapsed={r.collapsed} icon={r.field === 'status' ? <StatusIcon category={r.category} /> : null} onToggle={() => onToggleGroup(r.key)}
                 actions={<GroupActions row={r} canCreate={canCreate} onAdd={onGroupAdd} onAction={onGroupAction} />} />
             </ContextMenu>
           );

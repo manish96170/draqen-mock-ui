@@ -1,3 +1,5 @@
+import { sumEstimate } from './groupTotal.js';
+
 /** Pure local query engine: filter AST + search + sort + group -> flat row list. Runs in the worker (and sync in tests). */
 
 const PRIO_RANK = [5, 1, 2, 3, 4];
@@ -84,15 +86,16 @@ export function runQuery(issues, q = {}, meta = {}) {
   const g = groupInfo(q.groupBy, meta, q, list);
   if (!g) return { rows: list.map((i) => ({ k: 'i', id: i.id })), total: list.length };
   const groups = new Map();
-  for (const i of list) { const k = g.key(i); (groups.get(k) || groups.set(k, []).get(k)).push(i.id); }
+  for (const i of list) { const k = g.key(i); (groups.get(k) || groups.set(k, []).get(k)).push(i); }
   for (const k of q.emptyKeys || []) if (!groups.has(k)) groups.set(k, []);
   const dir = q.groupOrderDir === 'desc' ? -1 : 1;
   const keys = [...groups.keys()].filter((k) => !(q.hiddenGroups || []).includes(`${q.groupBy}:${k}`)).sort((a, b) => dir * (g.order(a) - g.order(b) || String(g.title(a)).localeCompare(String(g.title(b)))));
   const collapsed = new Set(q.collapsed || []);
   const rows = [];
   for (const k of keys) {
-    const ids = groups.get(k);
-    rows.push({ k: 'g', key: `${q.groupBy}:${k}`, value: k, title: g.title(k), category: g.category?.(k), count: ids.length, field: q.groupBy, collapsed: collapsed.has(`${q.groupBy}:${k}`), ...(g.readOnly?.(k) ? { readOnly: true } : {}) });
+    const members = groups.get(k);
+    const ids = members.map((i) => i.id);
+    rows.push({ k: 'g', key: `${q.groupBy}:${k}`, value: k, title: g.title(k), category: g.category?.(k), count: ids.length, ...sumEstimate(members), field: q.groupBy, collapsed: collapsed.has(`${q.groupBy}:${k}`), ...(g.readOnly?.(k) ? { readOnly: true } : {}) });
     if (!collapsed.has(`${q.groupBy}:${k}`)) for (const id of ids) rows.push({ k: 'i', id });
   }
   return { rows, total: list.length };

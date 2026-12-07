@@ -25,7 +25,7 @@ export const SEED = {
   hiddenGroups: {},
   hiddenColumns: {},
   wip: {},
-  display: { completedWindow: 'all', showTriage: false, nested: 'all', groupOrderDir: 'asc', props: ['project', 'cycle', 'labels', 'due', 'assignee', 'updated'], showEmptyGroups: false },
+  display: { completedWindow: 'all', showTriage: false, nested: 'all', groupOrderDir: 'asc', groupTotal: 'count', props: ['project', 'cycle', 'labels', 'due', 'assignee', 'updated'], showEmptyGroups: false },
   facets: { open: false },
   insights: { open: false, measure: 'count', slice: 'status', segment: 'none', savedFor: {} },
 };

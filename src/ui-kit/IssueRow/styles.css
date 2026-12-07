@@ -8,6 +8,9 @@
 .dq-irow__sub { font-size:var(--dq-f12); color:var(--dq-text-secondary); }
 .dq-irow__labels { display:flex; gap:var(--dq-space-2); flex:none; } .dq-irow__due { width:44px; font-size:var(--dq-f12); color:var(--dq-text-secondary); text-align:end; }
 .dq-irow__upd { width:48px; font-size:var(--dq-f12); color:var(--dq-text-tertiary); text-align:end; }
+.dq-irow--group .dq-irow__gbtn:has(+ .dq-irow__gtotal) { width:auto; flex:none; }
+.dq-irow__gfill { flex:1; align-self:stretch; cursor:pointer; }
+.dq-irow__gtotal { display:inline-flex; flex:none; }
 .dq-irow--group { background:var(--dq-bg-sunken); position:relative; padding-inline-start:var(--dq-space-4); }
 .dq-irow__gbtn { display:flex; align-items:center; gap:var(--dq-gap); border:0; background:none; cursor:pointer; width:100%; height:100%; }
 .dq-irow__chev[data-collapsed="true"] { transform:rotate(-90deg); } .dq-irow__gcount { color:var(--dq-text-secondary); }

@@ -26,7 +26,7 @@ export function GroupBoard({ rows, refs, onOpen, label = 'Board', renderTotal })
   const columns = cols.map(({ row, items }) => ({
     id: row.key, label: row.title, items, count: items.length,
     title: <>{row.title}{row.readOnly && <Chip tone="neutral">Read-only</Chip>}</>,
-    total: renderTotal?.(row, items),
+    total: renderTotal?.(row),
   }));
   const onMove = (id, to) => {
     const col = cols.find((c) => c.row.key === to);

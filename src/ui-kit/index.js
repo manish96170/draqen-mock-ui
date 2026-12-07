@@ -50,6 +50,7 @@ export { FilterBuilder } from './FilterBuilder/index.jsx';
 export { FilterChips } from './FilterChips/index.jsx';
 export { FormField } from './FormField/index.jsx';
 export { GatePromptDialog } from './GatePromptDialog/index.jsx';
+export { GroupTotal } from './GroupTotal/index.jsx';
 export { GuideStatus } from './GuideStatus/index.jsx';
 export { HEALTH, HealthChip, HealthPicker } from './HealthChip/index.jsx';
 export { STATUS_TONE, HubCard } from './HubCard/index.jsx';

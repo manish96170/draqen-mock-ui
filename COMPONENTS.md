@@ -51,6 +51,7 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | FilterChips | FilterChips | `FilterChips/FilterChips.stories.jsx` | Active filter chips: "Field is A, B" with remove. `filters`: [{id,fieldLabel,opLabel,valueLabel}] |
 | FormField | FormField | `FormField/FormField.stories.jsx` | Label + control + hint + error wiring (aria-describedby / aria-invalid). A new error is announced once, politely, via the shared live region. |
 | GatePromptDialog | GatePromptDialog | `GatePromptDialog/GatePromptDialog.stories.jsx` | Workflow gate prompt (`gate_failed`): asks for the missing field, then retries the transition. |
+| GroupTotal | GroupTotal | `GroupTotal/GroupTotal.stories.jsx` | The number beside a group header or board column (F08b section 6): a button that switches between the issue count and the estimate sum. |
 | GuideStatus | GuideStatus | `GuideStatus/GuideStatus.stories.jsx` | Guide tab header: status, generated-at, model, head sha, Regenerate (one per head per 10 minutes) and the empty / queued / running / failed / consent states. |
 | HealthChip | HEALTH, HealthChip, HealthPicker | `HealthChip/HealthChip.stories.jsx` | Project health chip: icon shape + text carry meaning, tone is secondary. |
 | HubCard | STATUS_TONE, HubCard | `HubCard/HubCard.stories.jsx` | Review card for one artifact (or a group): status, size, Open button (new tab), why/questions, link tiles and the per-artifact "Reviewed" checkbox with note. |
@@ -151,4 +152,4 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | VirtualList | VirtualList | `VirtualList/VirtualList.stories.jsx` | Row role per container role. Use 'list' when rows hold interactive controls (listbox options must be presentational). |
 | WidgetGrid | WidgetGrid, compact | `WidgetGrid/WidgetGrid.stories.jsx` | 12-column widget grid. items: [{id,x,y,w,h,node}]. In edit mode widgets drag (handle) and resize (corner) with snap; |
 
-**146 components.**
+**147 components.**
