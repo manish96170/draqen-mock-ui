@@ -18,6 +18,7 @@ export { Breadcrumbs } from './Breadcrumbs/index.jsx';
 export { Button } from './Button/index.jsx';
 export { CapacityBar } from './CapacityBar/index.jsx';
 export { Chart, Kpi, SeriesChart } from './Chart/index.jsx';
+export { ChartTypeSwitch } from './ChartTypeSwitch/index.jsx';
 export { Checkbox } from './Checkbox/index.jsx';
 export { Checklist } from './Checklist/index.jsx';
 export { ChecksList } from './ChecksList/index.jsx';
@@ -109,6 +110,8 @@ export { preloadRichTextEditor, RichTextEditor } from './RichTextEditor/index.js
 export { sortAreas, areaNodes, RiskScore } from './RiskScore/index.jsx';
 export { RowListEditor } from './RowListEditor/index.jsx';
 export { RuleBlock } from './RuleBlock/index.jsx';
+export { ScatterChart } from './ScatterChart/index.jsx';
+export { ScopeSeriesChart } from './ScopeSeriesChart/index.jsx';
 export { SearchBar } from './SearchBar/index.jsx';
 export { Highlight, SearchResultRow } from './SearchResultRow/index.jsx';
 export { SectionCard } from './SectionCard/index.jsx';

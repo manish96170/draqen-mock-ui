@@ -22,7 +22,18 @@ function relationMatch(i, l, ctx) {
   return l.op === 'some' || (l.op === 'null' && l.value === false) ? some : !some;
 }
 
+/** Date axes of the insights click-to-filter chips (F08c 7): created and completed are instants (the mock's completion time is `updatedAt`), due is a calendar date. */
+const DATE_FIELD = { created_date: (i) => i.createdAt, completed_date: (i) => (i.statusCategory === 'completed' ? i.updatedAt : null), due_date: (i) => i.dueDate };
+function dateMatch(i, l) {
+  const v = DATE_FIELD[l.field](i);
+  if (l.op === 'null') return v == null;
+  if (v == null) return false;
+  const [from, to] = l.value;
+  return typeof from === 'string' ? v.slice(0, 10) >= from && v.slice(0, 10) < to : Date.parse(v) >= from && Date.parse(v) < to;
+}
+
 function leafMatch(i, l, ctx) {
+  if (DATE_FIELD[l.field]) return dateMatch(i, l);
   if (RELATION_KEYS[l.field]) return relationMatch(i, l, ctx);
   let hit;
   if (l.field === 'label') hit = (i.labelIds || []).some((x) => l.value.includes(x));

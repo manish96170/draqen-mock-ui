@@ -29,7 +29,7 @@ export const SEED = {
   teamDefaults: {},
   displayOver: {},
   facets: { open: false },
-  insights: { open: false, measure: 'count', slice: 'status', segment: 'none', savedFor: {} },
+  insights: { open: false, chart: 'bar', step: 'week', measure: 'count', slice: 'status', segment: 'none', savedFor: {} },
 };
 const uid = (p, list) => `${p}-${list.reduce((n, x) => Math.max(n, Number(String(x.id).split('-').pop()) || 0), 0) + 1}`;
 const folderOf = (s, id) => s.favorites.filter((f) => f.folderId === id);

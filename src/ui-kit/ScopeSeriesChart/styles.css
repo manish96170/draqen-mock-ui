@@ -1,0 +1,4 @@
+.dq-series__line { stroke-linejoin:round; }
+.dq-series__end { font-size:9px; fill:var(--dq-text-secondary); }
+.dq-series__c0 { color:#5E6AD2; } .dq-series__c1 { color:#0DA5C2; } .dq-series__c2 { color:#30A46C; }
+.dq-series__c3 { color:#D9960B; } .dq-series__c4 { color:#8E4EC6; } .dq-series__c5 { color:#E5484D; }

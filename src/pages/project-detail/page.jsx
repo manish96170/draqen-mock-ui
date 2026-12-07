@@ -47,7 +47,7 @@ export default function ProjectDetailPage({ params }) {
       tabs={<Tabs label="Project sections" value={tab} onChange={setTab} tabs={tabs} />} sidebarOpen={side}
       sidebar={<ProjectSidebar p={p} members={plan.members} teams={plan.teams} edit={edit} patch={patch} />}>
       <TabPanel id="overview" value={tab}><Overview p={p} stats={stats} people={people} edit={edit} patch={patch} /></TabPanel>
-      <TabPanel id="issues" value={tab}><FacetedIssues issues={issues}>{(f) => <ProjectIssues issues={f.apply(issues)} />}</FacetedIssues></TabPanel>
+      <TabPanel id="issues" value={tab}><FacetedIssues issues={issues} insights={{ kind: 'project', id: p.id, name: p.name, viewKey: `project:${p.id}` }}>{(f) => <ProjectIssues issues={f.apply(issues)} />}</FacetedIssues></TabPanel>
       <TabPanel id="updates" value={tab}><UpdateFeed updates={p.updates} people={plan.members} onPost={edit ? (u) => patch({ health: u.health, updates: [{ id: `up-${Date.now()}`, authorId: 'm-5', at: new Date().toISOString(), ...u }, ...p.updates] }) : undefined} /></TabPanel>
       <TabPanel id="docs" value={tab}><DocsTab p={p} /></TabPanel>
       <TabPanel id="deps" value={tab}><Dependencies p={p} projects={plan.projects} deps={plan.deps} edit={edit} act={plan.act} /></TabPanel>

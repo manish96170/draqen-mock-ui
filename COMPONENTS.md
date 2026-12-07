@@ -19,6 +19,7 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | Button | Button | `Button/Button.stories.jsx` |  |
 | CapacityBar | CapacityBar | `CapacityBar/CapacityBar.stories.jsx` | Committed vs capacity (points). Over capacity is flagged with an icon and text, not colour alone. |
 | Chart | Chart, Kpi, SeriesChart | `Chart/Chart.stories.jsx` | SVG chart. type: bar | line | area | donut. data: [{id,label,value}]. Segments are focusable buttons; `onSelect(datum)` drives drill-down. |
+| ChartTypeSwitch | ChartTypeSwitch | `ChartTypeSwitch/ChartTypeSwitch.stories.jsx` | Chart type buttons (Bar, Scatter, Burn-up, Flow). An option with a `reason` (a full sentence) is disabled and the reason is shown once as text under the buttons (and linked with aria-describedby). |
 | Checkbox | Checkbox | `Checkbox/Checkbox.stories.jsx` |  |
 | Checklist | Checklist | `Checklist/Checklist.stories.jsx` | Onboarding checklist. Each item: done state, optional action. |
 | ChecksList | ChecksList | `ChecksList/ChecksList.stories.jsx` | CI checks: `compact` renders one summary chip; otherwise the list with state icons (shape + text, never colour alone). |
@@ -110,6 +111,8 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | RiskScore | sortAreas, areaNodes, RiskScore | `RiskScore/RiskScore.stories.jsx` | Areas ordered by level descending; ties keep the supplied order (F29 RULE-39). |
 | RowListEditor | RowListEditor | `RowListEditor/RowListEditor.stories.jsx` | Editable list of single-line rows (sub-issue titles at create). Enter adds a row, Backspace on an empty row removes it. |
 | RuleBlock | RuleBlock | `RuleBlock/RuleBlock.stories.jsx` | One block of the rule editor (When / If / Then / Else / Delay). |
+| ScatterChart | ScatterChart | `ScatterChart/ScatterChart.stories.jsx` | Scatterplot of a time measure with percentile markers (F08c 9). Points sit in one band per slice; the shape follows the segment (plus colour), the percentile markers |
+| ScopeSeriesChart | ScopeSeriesChart | `ScopeSeriesChart/ScopeSeriesChart.stories.jsx` | Time series of a scope (F08c 9): burn-up lines (scope, started, completed) or cumulative flow (stacked areas by status category), with the table as the accessible equivalent. |
 | SearchBar | SearchBar | `SearchBar/SearchBar.stories.jsx` | Search input with inline ` |
 | SearchResultRow | Highlight, SearchResultRow | `SearchResultRow/SearchResultRow.stories.jsx` | Wraps case-insensitive matches of `terms` in <mark>. |
 | SectionCard | SectionCard | `SectionCard/SectionCard.stories.jsx` |  |
@@ -153,4 +156,4 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | VirtualList | VirtualList | `VirtualList/VirtualList.stories.jsx` | Row role per container role. Use 'list' when rows hold interactive controls (listbox options must be presentational). |
 | WidgetGrid | WidgetGrid, compact | `WidgetGrid/WidgetGrid.stories.jsx` | 12-column widget grid. items: [{id,x,y,w,h,node}]. In edit mode widgets drag (handle) and resize (corner) with snap; |
 
-**148 components.**
+**151 components.**

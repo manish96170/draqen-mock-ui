@@ -13,6 +13,7 @@
 @import './Button/styles.css';
 @import './CapacityBar/styles.css';
 @import './Chart/styles.css';
+@import './ChartTypeSwitch/styles.css';
 @import './Checkbox/styles.css';
 @import './Checklist/styles.css';
 @import './ChecksList/styles.css';
@@ -95,6 +96,8 @@
 @import './RiskScore/styles.css';
 @import './RowListEditor/styles.css';
 @import './RuleBlock/styles.css';
+@import './ScatterChart/styles.css';
+@import './ScopeSeriesChart/styles.css';
 @import './SearchBar/styles.css';
 @import './SearchResultRow/styles.css';
 @import './SectionCard/styles.css';

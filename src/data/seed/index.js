@@ -5,7 +5,7 @@ import { genIssues } from './issues.js';
 import { addLinks } from './links.js';
 import { genProjectsCycles, genSupport, genContent } from './extras.js';
 
-export const SEED_VERSION = 4;
+export const SEED_VERSION = 5;
 
 /** Build the whole fake dataset. Deterministic for (seed, issueCount). */
 export function generateSeed({ seed = 42, issueCount = 300 } = {}) {

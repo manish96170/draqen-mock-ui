@@ -1,10 +1,10 @@
 import { useSelector } from 'react-redux';
-import { PeekPanel } from '../../ui-kit/PeekPanel/index.jsx';
-import { IconButton } from '../../ui-kit/IconButton/index.jsx';
-import { SafeHtml } from '../../ui-kit/_core/SafeHtml.jsx';
-import { IssueProperties } from '../../ui-kit/IssueProperties/index.jsx';
-import { useNavigate } from '../../router/index.jsx';
-import { useIssueMenu } from '../../actions/IssueActionsProvider.jsx';
+import { PeekPanel } from '../ui-kit/PeekPanel/index.jsx';
+import { IconButton } from '../ui-kit/IconButton/index.jsx';
+import { SafeHtml } from '../ui-kit/_core/SafeHtml.jsx';
+import { IssueProperties } from '../ui-kit/IssueProperties/index.jsx';
+import { useNavigate } from '../router/index.jsx';
+import { useIssueMenu } from '../actions/IssueActionsProvider.jsx';
 
 /** Peek panel: summary + inline-editable properties for the focused issue; the header More button opens the issue menu. */
 export function PeekIssue({ id, refs, onClose, onUpdate }) {

@@ -1,6 +1,7 @@
 import { NOW, DAY, iso } from '../prng.js';
 import { TEAMS, MEMBERS, LABELS } from './people.js';
 import { STATUSES } from './workflow.js';
+import { addTriage } from './triage.js';
 
 const VERBS = ['Fix', 'Improve', 'Add', 'Refactor', 'Investigate', 'Remove', 'Migrate', 'Document', 'Optimise', 'Redesign', 'Support', 'Automate'];
 const OBJECTS = ['checkout flow', 'login redirect', 'CSV export', 'webhook retries', 'sidebar layout', 'notification digest', 'search index', 'SLA timers',
@@ -48,5 +49,5 @@ export function genIssues(rng, n, refs) {
   const subs = {};
   for (const x of out) if (x.parentId) { (subs[x.parentId] ||= []).push(x); }
   for (const x of out) { const s = subs[x.id] || []; x.subCount = s.length; x.subDone = s.filter((y) => y.statusCategory === 'completed').length; }
-  return out;
+  return addTriage(out);
 }
