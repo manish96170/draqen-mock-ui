@@ -2,6 +2,7 @@ import { lazy, Suspense, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { personalActions } from '../store/index.js';
 import { selectLookups, sel } from '../store/selectors.js';
+import { presentValues } from '../store/facets.js';
 import { matchAst } from '../store/queryEngine.js';
 import { useToast } from '../ui-kit/Toast/index.jsx';
 import { useHostConfig } from '../shell/hostConfig.js';
@@ -12,7 +13,6 @@ const FacetSide = lazy(() => import('./FacetSide.jsx'));
  * so a chosen value's count equals the list size when it is the only chip. Mock: computed locally over the team's issues (the local-complete source of the spec).
  * Placement hiding is a host setting, never a permission: `side` (view side panel) and `insights` (Insights panel) default to on.
  */
-const PRESENT = { assignee: (i) => [i.assigneeId], project: (i) => [i.projectId], cycle: (i) => [i.cycleId], label: (i) => i.labelIds || [], status: (i) => [i.statusId], team: (i) => [i.teamId] };
 export function useFacets({ teamId, baseFilter, entities, issues: given, addSee, ctx }) {
   const toast = useToast();
   const dispatch = useDispatch();
@@ -25,7 +25,7 @@ export function useFacets({ teamId, baseFilter, entities, issues: given, addSee,
   const issues = useMemo(() => given || Object.values(entities).filter((i) => i && i.teamId === teamId && !i.archivedAt && matchAst(i, baseFilter, { ...ctx, issue: (id) => entities[id] })), [given, entities, teamId, baseFilter, ctx]);
   const side = host.facetsSidePanel !== false;
   const onSee = (facet, key, label) => {
-    const present = key === 'none' ? [...new Set(issues.flatMap(PRESENT[facet] || (() => [])).filter(Boolean))] : [];
+    const present = key === 'none' ? presentValues(issues, facet) : [];
     if (!addSee({ facet, key, present, label })) toast.push({ title: 'At most 5 "See issues" chips', kind: 'warning' });
   };
   return {

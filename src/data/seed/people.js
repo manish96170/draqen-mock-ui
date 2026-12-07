@@ -1,4 +1,4 @@
-export const WORKSPACE = { id: 'ws-1', name: 'Acme Robotics', key: 'ACME', accent: null, defaultLang: 'en' };
+export const WORKSPACE = { id: 'ws-1', name: 'Acme Robotics', key: 'ACME', accent: null, defaultLang: 'en', timezone: 'UTC' };
 
 export const TEAMS = [
   { id: 't-eng', key: 'ENG', name: 'Engineering', color: '#5E6AD2', workflowId: 'wf-software' },

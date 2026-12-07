@@ -17,7 +17,7 @@ export function useListState(teamId, view, extra = {}) {
   const { display = {}, hidden = [], emptyKeys, currentCycleId, saved, parents, dd, ctx } = extra;
   const [stored, setPrefs] = useState(() => ({ layout: 'list', groupBy: 'status', sortField: 'updatedAt', sortDir: 'desc', ...read() }));
   const [filter, setFilter] = useState([]);
-  const { see, add: addSeeChip, remove: removeSee, leaves: seeLeaves } = useSeeChips();
+  const { see, add: addSeeChip, addMany: addSeeChips, remove: removeSee, leaves: seeLeaves } = useSeeChips();
   const [search, setSearch] = useState('');
   const [collapsed, setCollapsed] = useState([]);
   const prefs = useMemo(() => applyDefault(stored, dd?.def?.prefs, dd?.over), [stored, dd?.def, dd?.over]);
@@ -32,5 +32,5 @@ export function useListState(teamId, view, extra = {}) {
   }), [teamId, search, prefs, boardBy, parents, collapsed, filter, see, view, saved, display.nested, display.completedWindow, display.showTriage, display.groupOrderDir, display.showEmptyGroups, hidden, emptyKeys, currentCycleId, ctx]); // eslint-disable-line react-hooks/exhaustive-deps
   const toggleGroup = (key) => setCollapsed((c) => (c.includes(key) ? c.filter((x) => x !== key) : [...c, key]));
   const baseFilter = useMemo(() => ({ op: 'and', children: [...viewFilter, ...filter] }), [view, saved, filter]); // eslint-disable-line react-hooks/exhaustive-deps
-  return { boardBy, baseFilter, see, addSeeChip, removeSee, prefs, patch, filter, setFilter, search, setSearch, query, toggleGroup, setCollapsed };
+  return { boardBy, baseFilter, see, addSeeChip, addSeeChips, removeSee, prefs, patch, filter, setFilter, search, setSearch, query, toggleGroup, setCollapsed };
 }

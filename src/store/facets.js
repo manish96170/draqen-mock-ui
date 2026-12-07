@@ -1,5 +1,7 @@
 import { keysOf } from './insights.js';
 
+const DATE_FACETS = ['created_date', 'completed_date', 'due_date'];
+
 /**
  * Facet counts of a view (spec F07b): per-value counts of the issues the viewer already sees, so numbers equal the list.
  * Order: count desc, label asc, key asc. At most `limit` values, the rest are summed into Other (distinct issues). No value is its own row.
@@ -7,7 +9,10 @@ import { keysOf } from './insights.js';
 export const FACETS = [['assignee', 'Assignees'], ['label', 'Labels'], ['priority', 'Priority'], ['project', 'Projects'], ['team', 'Teams'], ['status', 'Status'], ['cycle', 'Cycle']];
 export const FACET_LIMIT = 50;
 export const MAX_SEE_CHIPS = 5;
-const FIELD = { assignee: 'assignee', label: 'label', priority: 'priority', project: 'project', team: 'team', status: 'status', cycle: 'cycle' };
+const FIELD = { assignee: 'assignee', label: 'label', priority: 'priority', project: 'project', team: 'team', status: 'status', cycle: 'cycle', statusType: 'statusCategory', creator: 'creator', type: 'type' };
+const PRESENT = { assignee: (i) => [i.assigneeId], creator: (i) => [i.creatorId], project: (i) => [i.projectId], cycle: (i) => [i.cycleId], label: (i) => i.labelIds || [], status: (i) => [i.statusId], statusType: (i) => [i.statusCategory], type: (i) => [i.typeId], priority: (i) => [String(i.priority)], team: (i) => [i.teamId] };
+/** Values present among `issues` for a facet: the "No value" chip is `nin` of all of them. */
+export const presentValues = (issues, facet) => [...new Set(issues.flatMap(PRESENT[facet] || (() => [])).filter(Boolean))];
 
 const keys = (i, facet, lk) => (facet === 'team' ? [{ key: i.teamId || '_none', label: i.teamId ? lk.teams?.[i.teamId] || i.teamId : 'No value' }] : keysOf(i, facet, lk));
 
@@ -32,7 +37,8 @@ export function computeFacet(issues, facet, lk, limit = FACET_LIMIT) {
 }
 
 /** The filter leaf a "See issues" chip adds. "No value" has no filter leaf in the mock engine for multi-valued facets, so it is `nin` of every present value. */
-export function seeLeaf(facet, key, present = []) {
+export function seeLeaf(facet, key, present = [], range) {
+  if (DATE_FACETS.includes(facet)) return key === 'none' ? { field: facet, op: 'null', value: true, transient: true } : { field: facet, op: 'between', value: [range.from, range.to], transient: true };
   if (key === 'none') return { field: FIELD[facet], op: 'nin', value: present, transient: true };
   return { field: FIELD[facet], op: 'in', value: [key], transient: true };
 }

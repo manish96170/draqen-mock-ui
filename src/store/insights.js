@@ -13,7 +13,9 @@ const DAY = 86400000;
 const PRIO = ['No priority', 'Urgent', 'High', 'Medium', 'Low'];
 const CAT = { triage: 'Triage', backlog: 'Backlog', unstarted: 'Todo', started: 'In progress', completed: 'Done', canceled: 'Canceled' };
 
-const weekOf = (iso) => { const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
+const localDate = (iso, tz) => (iso.length === 10 || !tz || tz === 'UTC' ? iso.slice(0, 10) : new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso)));
+/** Monday of the week of an ISO timestamp or date, as a calendar date in `tz` (the workspace time zone; UTC when absent). */
+export const weekOf = (iso, tz) => { const d = new Date(`${localDate(iso, tz)}T00:00:00Z`); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
 /** Keys (and labels) of an issue on one axis; label slices fan out, an empty value is "No value". */
 export function keysOf(i, axis, lk) {
   const one = (k, label) => [{ key: k || '_none', label: k ? label : 'No value' }];
@@ -27,8 +29,8 @@ export function keysOf(i, axis, lk) {
     case 'project': return one(i.projectId, lk.projects[i.projectId]);
     case 'cycle': return one(i.cycleId, lk.cycles[i.cycleId]);
     case 'type': return one(i.typeId, lk.types[i.typeId]);
-    case 'created': return one(i.createdAt && weekOf(i.createdAt), i.createdAt && `Week of ${weekOf(i.createdAt)}`);
-    case 'completed': return i.statusCategory === 'completed' ? one(weekOf(i.updatedAt), `Week of ${weekOf(i.updatedAt)}`) : [];
+    case 'created': return one(i.createdAt && weekOf(i.createdAt, lk.timezone), i.createdAt && `Week of ${weekOf(i.createdAt, lk.timezone)}`);
+    case 'completed': return i.statusCategory === 'completed' ? one(weekOf(i.updatedAt, lk.timezone), `Week of ${weekOf(i.updatedAt, lk.timezone)}`) : [];
     case 'due': return one(i.dueDate && weekOf(i.dueDate), i.dueDate && `Week of ${weekOf(i.dueDate)}`);
     default: return [];
   }
@@ -63,14 +65,14 @@ export function computeInsights(issues, { measure = 'count', slice = 'status', s
   let segList = segment === 'none' ? [] : [...segTotals.values()].filter((s) => !(hideEmptySegment && s.key === '_none'));
   const segCapped = cap(segList, MAX_SEGMENTS, (s) => s.v);
   const other = new Set(segCapped.find((s) => s.other)?.other.map((s) => s.key) || []);
-  segList = segCapped.map(({ key, label }) => ({ key, label }));
+  segList = segCapped.map(({ key, label, other: o }) => (o ? { key, label, otherN: o.length } : { key, label }));
   const bucketOf = (c) => {
     const by = {};
     for (const [k, b] of Object.entries(c.by)) { const key = other.has(k) ? '_other' : k; const t = by[key] || (by[key] = { sum: 0, n: 0 }); t.sum += b.sum; t.n += b.n; }
     return { key: c.key, label: c.label, value: val(c.sum, c.n), by: segment === 'none' ? undefined : Object.fromEntries(Object.entries(by).map(([k, t]) => [k, val(t.sum, t.n)])), sum: c.sum, n: c.n };
   };
   const sorted = [...cells.values()].map(bucketOf).toSorted((a, b) => (DATE_SLICES.includes(slice) ? a.key.localeCompare(b.key) : b.value - a.value));
-  const buckets = cap(sorted, MAX_BUCKETS, (b) => b.value).map((b) => (b.other ? { key: '_other', label: 'Other', value: val(b.other.reduce((n, x) => n + x.sum, 0), b.other.reduce((n, x) => n + x.n, 0)) } : b));
+  const buckets = cap(sorted, MAX_BUCKETS, (b) => b.value).map((b) => (b.other ? { key: '_other', label: 'Other', otherN: b.other.length, value: val(b.other.reduce((n, x) => n + x.sum, 0), b.other.reduce((n, x) => n + x.n, 0)) } : b));
   return { total: issues.length, buckets, segments: segList, truncated: { slices: sorted.length > MAX_BUCKETS, segments: segTotals.size > MAX_SEGMENTS } };
 }
 export const toCsv = (data) => [['Slice', 'Value', ...data.segments.map((s) => s.label)], ...data.buckets.map((b) => [b.label, b.value, ...data.segments.map((s) => b.by?.[s.key] || 0)])].map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');

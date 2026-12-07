@@ -9,3 +9,10 @@ rect.dq-ichart__s1, rect.dq-ichart__s4 { stroke:var(--dq-bg-raised); stroke-widt
 .dq-ichart__table { width:100%; border-collapse:collapse; font-size:var(--dq-f12); }
 .dq-ichart__table th, .dq-ichart__table td { padding:var(--dq-space-2) var(--dq-space-3); text-align:end; border-bottom:1px solid var(--dq-border-subtle); }
 .dq-ichart__table th:first-child { text-align:start; font-weight:500; }
+.dq-ichart__pick { cursor:pointer; }
+.dq-ichart__pick:focus-visible, .dq-ichart__pick:hover { outline:2px solid var(--dq-focus-ring); outline-offset:1px; }
+text.dq-ichart__pick { text-decoration:underline; }
+.dq-ichart__cell { background:none; border:0; padding:2px 4px; font:inherit; color:inherit; cursor:pointer; border-radius:var(--dq-radius-sm, 4px); }
+.dq-ichart__cell:hover { background:var(--dq-bg-hover, rgba(127,127,127,.15)); }
+.dq-ichart__cell[aria-disabled="true"] { cursor:default; opacity:.7; }
+.dq-ichart__table tfoot td { text-align:start; color:var(--dq-text-secondary); }
