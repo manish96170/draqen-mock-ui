@@ -38,7 +38,7 @@ export { CATEGORIES, visibleFiles, treeNodes, DiffFileTree } from './DiffFileTre
 export { DiffToolbar } from './DiffToolbar/index.jsx';
 export { diffLines, DiffView } from './DiffView/index.jsx';
 export { DiffViewer } from './DiffViewer/index.jsx';
-export { GROUPINGS, ORDERINGS, COMPLETED, NESTED, PILLS, DisplayOptions } from './DisplayOptions/index.jsx';
+export { GROUPINGS, groupingChoices, ORDERINGS, COMPLETED, NESTED, PILLS, DisplayOptions } from './DisplayOptions/index.jsx';
 export { DocTree } from './DocTree/index.jsx';
 export { DraftPublishBar } from './DraftPublishBar/index.jsx';
 export { Drawer } from './Drawer/index.jsx';

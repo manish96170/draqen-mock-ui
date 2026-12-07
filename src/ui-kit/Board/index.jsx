@@ -34,7 +34,7 @@ export function Board({ columns, renderCard, onMove, perColumn = 60, label = 'Bo
           <section key={col.id} className={`dq-board__col ${over === col.id ? 'is-over' : ''}`} aria-label={col.label || col.id}
             onDragOver={(e) => { e.preventDefault(); setOver(col.id); }} onDragLeave={() => setOver(null)}
             onDrop={(e) => { e.preventDefault(); setOver(null); const id = e.dataTransfer.getData('text/plain'); if (id) moved(col.items.find((x) => x.id === id) || columns.flatMap((c) => c.items).find((x) => x.id === id) || { id }, col); }}>
-            <header className="dq-board__head">{col.title}<span className="dq-board__count">{col.count ?? col.items.length}</span></header>
+            <header className="dq-board__head">{col.title}{col.total ?? <span className="dq-board__count">{col.count ?? col.items.length}</span>}</header>
             <div className="dq-board__cards">
               {col.items.slice(0, n).map((it) => (
                 <div key={it.id} data-card-id={it.id} draggable onDragStart={(e) => e.dataTransfer.setData('text/plain', it.id)} onKeyDown={(e) => keyMove(e, col, it)}>{renderCard(it)}</div>

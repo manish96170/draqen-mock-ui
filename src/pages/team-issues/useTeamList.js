@@ -4,6 +4,7 @@ import { sel } from '../../store/selectors.js';
 import { useVD } from '../../store/viewsDashboards.js';
 import { useIssueQuery } from '../../store/useIssueQuery.js';
 import { useListState } from './useListState.js';
+import { parentLabels } from '../../store/groupDrop.js';
 import { useSelection } from './useSelection.js';
 
 /** Everything the team issues page reads: personal display state, the list state and its query result, the selection. */
@@ -14,7 +15,9 @@ export function useTeamList(team, refs, view) {
   const saved = views.find((v) => v.id === view);
   const hidden = useMemo(() => Object.keys(personal.hiddenGroups), [personal.hiddenGroups]);
   const emptyKeys = useMemo(() => refs.statuses.map((s) => s.id), [refs.statuses]);
-  const state = useListState(team?.id, view, { display: personal.display, hidden, emptyKeys, currentCycleId: cycles.find((c) => c.state === 'current')?.id, saved });
+  const entities = useSelector((st) => st.issues.entities);
+  const parents = useMemo(() => parentLabels(Object.values(entities).filter((i) => i && i.teamId === team?.id), entities), [entities, team?.id]);
+  const state = useListState(team?.id, view, { display: personal.display, hidden, emptyKeys, currentCycleId: cycles.find((c) => c.state === 'current')?.id, saved, parents });
   const result = useIssueQuery(state.query);
   const issueIds = useMemo(() => result.rows.filter((r) => r.k === 'i').map((r) => r.id), [result.rows]);
   const selection = useSelection(issueIds);

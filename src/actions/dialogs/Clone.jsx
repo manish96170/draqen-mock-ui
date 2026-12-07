@@ -50,7 +50,7 @@ export function CloneDialog({ rt, onClose, issue, data }) {
 /** Move to team (spec 4.9): preview of key, status mapping and cleared fields, then move the issue with its descendants. Bulk moves each selected issue. */
 export function MoveTeamDialog({ d, rt, onClose, targets, data }) {
   const teams = data.teams.filter((t) => rt.teamIds.includes(t.id) && !targets.every((i) => i.teamId === t.id));
-  const [teamId, setTeamId] = useState(teams[0]?.id);
+  const [teamId, setTeamId] = useState(teams.find((t) => t.id === d.teamId)?.id ?? teams[0]?.id);
   const target = teams.find((t) => t.id === teamId);
   let all = data.issues;
   const plans = target ? targets.map((i) => { const p = movePreview(i, target, { statuses: data.statuses, all }); all = [...all, ...p.patches.map((x) => ({ id: `tmp-${x.id}`, teamId: target.id, number: x.patch.number }))]; return p; }) : [];

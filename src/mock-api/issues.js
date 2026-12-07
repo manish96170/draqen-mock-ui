@@ -13,7 +13,7 @@ const replace = (coll, row) => {
 function checkGate(issue, patch) {
   if (!patch.statusId) return;
   const status = mem.statuses.find((s) => s.id === patch.statusId);
-  const team = mem.teams.find((t) => t.id === issue.teamId);
+  const team = mem.teams.find((t) => t.id === (patch.teamId || issue.teamId));
   if (!status || status.workflowId !== team.workflowId) throw new ApiError('validation_failed', 'Status is not part of this team workflow');
   const gate = mem.workflows.find((w) => w.id === team.workflowId)?.gates.find((g) => g.toCategory === status.category);
   if (!gate) return;

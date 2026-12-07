@@ -39,7 +39,7 @@ Regenerate with `npm run kit:index`. Add a component by creating `src/ui-kit/<Na
 | DiffToolbar | DiffToolbar | `DiffToolbar/DiffToolbar.stories.jsx` | Files-tab toolbar (F29 9.1): unified / split (`Mod+B`), structural highlighting, hide test / generated / reviewed, commit filter and the `+A -D [ |
 | DiffView | diffLines, DiffView | `DiffView/DiffView.stories.jsx` | Line diff of two strings (LCS). Used for workflow/blueprint publish review. |
 | DiffViewer | DiffViewer | `DiffViewer/DiffViewer.stories.jsx` | Code diff for one file (extends the string-level `DiffView`): file header, hunks, unified/split, thread slots after the commented line, |
-| DisplayOptions | GROUPINGS, ORDERINGS, COMPLETED, NESTED, PILLS, DisplayOptions | `DisplayOptions/DisplayOptions.stories.jsx` | Display options (spec issue-list-surfaces 5): grouping and its order, ordering, completed issues, triage, nested sub-issues, empty groups and the display property pills. |
+| DisplayOptions | GROUPINGS, groupingChoices, ORDERINGS, COMPLETED, NESTED, PILLS, DisplayOptions | `DisplayOptions/DisplayOptions.stories.jsx` | Grouping choices for a layout and scope: Parent issue only with the board, Team only when the scope spans several teams (F08b section 3). |
 | DocTree | DocTree | `DocTree/DocTree.stories.jsx` | Grouped, searchable list of documents (hash links, no router dependency). |
 | DraftPublishBar | DraftPublishBar | `DraftPublishBar/DraftPublishBar.stories.jsx` | Sticky draft/publish bar for admin config (workflows, blueprints, rules). |
 | Drawer | Drawer | `Drawer/Drawer.stories.jsx` | Modal side sheet (end edge) or bottom sheet (`placement="bottom"`, used for filters on phones). |

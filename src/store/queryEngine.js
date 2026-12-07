@@ -39,7 +39,19 @@ function completedOk(i, q) {
   return Date.parse(i.updatedAt) >= (q.now ?? Date.now()) - WINDOW_DAYS[w] * 86400000;
 }
 
-function groupInfo(by, meta) {
+export const PARENT_CAP = 200;
+/** Parent grouping (F08b RULE-1): one column per readable parent with a matching child, at most `cap` then "Other parents" (read-only); no parent or an unreadable parent -> No parent. */
+function parentInfo(list, q) {
+  const names = q.parents || {};
+  const n = new Map();
+  for (const i of list) if (i.parentId && names[i.parentId]) n.set(i.parentId, (n.get(i.parentId) || 0) + 1);
+  const keep = new Set([...n].sort((a, b) => b[1] - a[1] || String(names[a[0]]).localeCompare(String(names[b[0]])) || a[0].localeCompare(b[0])).slice(0, q.parentCap ?? PARENT_CAP).map(([id]) => id));
+  const key = (i) => (i.parentId && names[i.parentId] ? (keep.has(i.parentId) ? i.parentId : OTHER_PARENTS) : '');
+  return { key, title: (k) => (k === OTHER_PARENTS ? 'Other parents' : k ? names[k] : 'No parent'), order: (k) => (k === OTHER_PARENTS ? 2 : k ? 0 : 1), readOnly: (k) => k === OTHER_PARENTS };
+}
+export const OTHER_PARENTS = '_other';
+
+function groupInfo(by, meta, q, list) {
   const st = meta.statuses || {}, mem = meta.members || {};
   switch (by) {
     case 'status': return { key: (i) => i.statusId, title: (k) => st[k]?.name || k, order: (k) => st[k]?.order ?? 99, category: (k) => st[k]?.category };
@@ -49,25 +61,27 @@ function groupInfo(by, meta) {
     case 'priority': return { key: (i) => String(i.priority), title: (k) => ['No priority', 'Urgent', 'High', 'Medium', 'Low'][Number(k)], order: (k) => PRIO_RANK[Number(k)] };
     case 'type': return { key: (i) => i.typeId, title: (k) => (meta.types || {})[k] || k, order: () => 0 };
     case 'project': return { key: (i) => i.projectId || '', title: (k) => (meta.projects || {})[k] || 'No project', order: (k) => (k ? 0 : 1) };
+    case 'team': return { key: (i) => i.teamId, title: (k) => (meta.teams || {})[k] || k, order: () => 0 };
+    case 'parent': return parentInfo(list, q);
     default: return null;
   }
 }
 
 /**
  * @param {any[]} issues
- * @param {{includeArchived?:boolean, showTriage?:boolean, completedWindow?:string, now?:number, currentCycleId?:string, emptyKeys?:string[], hiddenGroups?:string[], groupOrderDir?:'asc'|'desc', filter?:any, search?:string, sort?:{field:string,dir:'asc'|'desc'}, groupBy?:string, collapsed?:string[], teamId?:string, hideSubIssues?:boolean}} q
+ * @param {{includeArchived?:boolean, showTriage?:boolean, completedWindow?:string, now?:number, currentCycleId?:string, emptyKeys?:string[], hiddenGroups?:string[], groupOrderDir?:'asc'|'desc', filter?:any, search?:string, sort?:{field:string,dir:'asc'|'desc'}, groupBy?:string, collapsed?:string[], teamId?:string, hideSubIssues?:boolean, parents?:Record<string,string>, parentCap?:number}} q
  * @param {any} meta lookups for group titles/order
  */
 export function runQuery(issues, q = {}, meta = {}) {
   const needle = (q.search || '').trim().toLowerCase();
-  let list = issues.filter((i) => (!q.teamId || i.teamId === q.teamId) && (!q.hideSubIssues || !i.parentId) && matchAst(i, q.filter)
+  let list = issues.filter((i) => (!q.teamId || i.teamId === q.teamId) && (q.groupBy === 'parent' || !q.hideSubIssues || !i.parentId) && matchAst(i, q.filter)
     && (q.includeArchived || !i.archivedAt) && (q.showTriage !== false || i.statusCategory !== 'triage') && completedOk(i, q)
     && (!needle || i.title.toLowerCase().includes(needle) || i.key.toLowerCase().includes(needle)));
   const sort = q.sort || { field: 'updatedAt', dir: 'desc' };
   const cmp = CMP[sort.field] || CMP.updatedAt;
   const sign = sort.dir === 'asc' ? 1 : -1;
   list = list.toSorted((a, b) => sign * cmp(a, b));
-  const g = groupInfo(q.groupBy, meta);
+  const g = groupInfo(q.groupBy, meta, q, list);
   if (!g) return { rows: list.map((i) => ({ k: 'i', id: i.id })), total: list.length };
   const groups = new Map();
   for (const i of list) { const k = g.key(i); (groups.get(k) || groups.set(k, []).get(k)).push(i.id); }
@@ -78,7 +92,7 @@ export function runQuery(issues, q = {}, meta = {}) {
   const rows = [];
   for (const k of keys) {
     const ids = groups.get(k);
-    rows.push({ k: 'g', key: `${q.groupBy}:${k}`, value: k, title: g.title(k), category: g.category?.(k), count: ids.length, field: q.groupBy, collapsed: collapsed.has(`${q.groupBy}:${k}`) });
+    rows.push({ k: 'g', key: `${q.groupBy}:${k}`, value: k, title: g.title(k), category: g.category?.(k), count: ids.length, field: q.groupBy, collapsed: collapsed.has(`${q.groupBy}:${k}`), ...(g.readOnly?.(k) ? { readOnly: true } : {}) });
     if (!collapsed.has(`${q.groupBy}:${k}`)) for (const id of ids) rows.push({ k: 'i', id });
   }
   return { rows, total: list.length };
