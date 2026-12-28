@@ -5,27 +5,27 @@
   "tagline": "A self-hostable issue and project tracker: Linear speed, Jira workflow power, one deployment for many companies."
  },
  "stats": {
-  "routes": 114,
+  "routes": 116,
   "personas": 12,
-  "components": 145,
+  "components": 153,
   "diagramsArch": 13,
   "diagramsFlows": 16,
   "diagramsJobs": 11,
-  "featureDocs": 32,
-  "adrs": 15,
+  "featureDocs": 36,
+  "adrs": 16,
   "spikeBriefs": 12,
-  "spikeReports": 11,
-  "tables": 376,
-  "columns": 5356,
-  "atoms": 450,
-  "events": 848,
-  "entitlements": 96,
-  "workUnits": 1206,
-  "sessionDays": 1414.5,
-  "criticalPathUnits": 15,
-  "criticalPathDays": 22,
+  "spikeReports": 12,
+  "tables": 381,
+  "columns": 5394,
+  "atoms": 452,
+  "events": 854,
+  "entitlements": 99,
+  "workUnits": 1259,
+  "sessionDays": 1468,
+  "criticalPathUnits": 19,
+  "criticalPathDays": 28.5,
   "diagrams": 40,
-  "artifacts": 269,
+  "artifacts": 282,
   "cards": 49
  },
  "steps": [
@@ -48,7 +48,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "56 KB",
-     "size": 56946,
+     "size": 57614,
      "open": {
       "label": "Open",
       "url": "/#/diagram/PLAN-FOR-REVIEW",
@@ -59,7 +59,7 @@
        "title": "Draqen: plan for independent design review",
        "url": "/#/diagram/PLAN-FOR-REVIEW",
        "hint": "PLAN-FOR-REVIEW.md",
-       "size": 56946,
+       "size": 57614,
        "status": "draft",
        "statusNote": ""
       }
@@ -107,19 +107,19 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "4 items · 51 KB",
-     "size": 52552,
+     "meta": "4 items · 99 KB",
+     "size": 101743,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/repo--HANDOFF",
-      "title": "Draqen HANDOFF (rewritten Nov 20 2026 for a fresh session with zero…"
+      "title": "Draqen HANDOFF (section 0 refreshed Dec 7 2026 for a fresh session…"
      },
      "tiles": [
       {
-       "title": "Draqen HANDOFF (rewritten Nov 20 2026 for a fresh session with zero…",
+       "title": "Draqen HANDOFF (section 0 refreshed Dec 7 2026 for a fresh session…",
        "url": "/#/diagram/repo--HANDOFF",
        "hint": "repo: HANDOFF.md",
-       "size": 45918,
+       "size": 94504,
        "status": "draft",
        "statusNote": ""
       },
@@ -143,7 +143,7 @@
        "title": "Draqen",
        "url": "/#/diagram/repo--README",
        "hint": "repo: README.md",
-       "size": 1516,
+       "size": 2121,
        "status": "draft",
        "statusNote": ""
       }
@@ -161,8 +161,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "6 items · 64 KB",
-     "size": 65571,
+     "meta": "6 items · 78 KB",
+     "size": 80247,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/00-vision",
@@ -173,7 +173,7 @@
        "title": "Vision",
        "url": "/#/diagram/00-vision",
        "hint": "00-vision.md",
-       "size": 1593,
+       "size": 6884,
        "status": "draft",
        "statusNote": ""
       },
@@ -181,7 +181,7 @@
        "title": "Feature catalog",
        "url": "/#/diagram/02-feature-catalog",
        "hint": "02-feature-catalog.md",
-       "size": 16262,
+       "size": 18978,
        "status": "draft",
        "statusNote": ""
       },
@@ -189,7 +189,7 @@
        "title": "Phases (rewritten Nov 16 after discovery rounds 1-13)",
        "url": "/#/diagram/04-phases",
        "hint": "04-phases.md",
-       "size": 4125,
+       "size": 7081,
        "status": "draft",
        "statusNote": ""
       },
@@ -197,7 +197,7 @@
        "title": "Discovery questions log",
        "url": "/#/diagram/14-discovery-questions",
        "hint": "14-discovery-questions.md",
-       "size": 23589,
+       "size": 23717,
        "status": "draft",
        "statusNote": ""
       },
@@ -205,7 +205,7 @@
        "title": "Editions and plans (proposal for discussion)",
        "url": "/#/diagram/16-editions-and-plans",
        "hint": "16-editions-and-plans.md",
-       "size": 17170,
+       "size": 19187,
        "status": "draft",
        "statusNote": ""
       },
@@ -213,7 +213,7 @@
        "title": "Draqen docs index (Nov 17)",
        "url": "/#/diagram/README-docs-index",
        "hint": "README-docs-index.md",
-       "size": 2832,
+       "size": 4400,
        "status": "draft",
        "statusNote": ""
       }
@@ -231,8 +231,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "4 items · 10 KB",
-     "size": 9946,
+     "meta": "4 items · 13 KB",
+     "size": 13307,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/01-benchmarks",
@@ -243,7 +243,7 @@
        "title": "What we take from each tool",
        "url": "/#/diagram/01-benchmarks",
        "hint": "01-benchmarks.md",
-       "size": 1279,
+       "size": 1794,
        "status": "draft",
        "statusNote": ""
       },
@@ -251,7 +251,7 @@
        "title": "Competitor analysis: adopt vs build",
        "url": "/#/diagram/06-competitor-analysis",
        "hint": "06-competitor-analysis.md",
-       "size": 4180,
+       "size": 4887,
        "status": "draft",
        "statusNote": ""
       },
@@ -259,7 +259,7 @@
        "title": "Linear deep dive (from official docs)",
        "url": "/#/diagram/07-linear-deep-dive",
        "hint": "07-linear-deep-dive.md",
-       "size": 2122,
+       "size": 4261,
        "status": "draft",
        "statusNote": ""
       },
@@ -337,8 +337,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "45 KB",
-     "size": 45572,
+     "meta": "52 KB",
+     "size": 53235,
      "open": {
       "label": "Open",
       "url": "/#/diagram/mock--REVIEW",
@@ -349,7 +349,7 @@
        "title": "Draqen mock UI: QA / integration review",
        "url": "/#/diagram/mock--REVIEW",
        "hint": "mock: REVIEW.md",
-       "size": 45572,
+       "size": 53235,
        "status": "draft",
        "statusNote": ""
       }
@@ -368,8 +368,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "2 items · 24 KB",
-     "size": 25063,
+     "meta": "2 items · 26 KB",
+     "size": 26856,
      "open": {
       "label": "Open first item",
       "url": "/catalog/",
@@ -387,7 +387,7 @@
        "title": "UI kit components (generated)",
        "url": "/#/diagram/mock--COMPONENTS",
        "hint": "mock: COMPONENTS.md",
-       "size": 25063,
+       "size": 26856,
        "status": "draft",
        "statusNote": ""
       }
@@ -405,8 +405,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "6 items · 386 KB",
-     "size": 394953,
+     "meta": "6 items · 390 KB",
+     "size": 398919,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/design-system",
@@ -417,7 +417,7 @@
        "title": "Draqen design system (src/ui-kit) (draft v0.1)",
        "url": "/#/diagram/design-system",
        "hint": "design-system.md",
-       "size": 170370,
+       "size": 170915,
        "status": "draft",
        "statusNote": "draft for review. Related: ADR-003 (Shadow DOM web component), ADR-007 (TipTap schema), ADR-009 (i18n), ADR-012 (sync engine, smoothness rul"
       },
@@ -425,7 +425,7 @@
        "title": "Keyboard shortcuts (Linear-compatible defaults)",
        "url": "/#/diagram/08-keyboard-shortcuts",
        "hint": "08-keyboard-shortcuts.md",
-       "size": 34688,
+       "size": 35601,
        "status": "draft",
        "statusNote": ""
       },
@@ -441,7 +441,7 @@
        "title": "UI pages inventory",
        "url": "/#/diagram/13-ui-pages-inventory",
        "hint": "13-ui-pages-inventory.md",
-       "size": 17830,
+       "size": 19621,
        "status": "draft",
        "statusNote": ""
       },
@@ -449,7 +449,7 @@
        "title": "Linear settings parity analysis (Nov 23, 2026)",
        "url": "/#/diagram/review--linear-settings-parity",
        "hint": "Linear settings, workspace and help menu parity",
-       "size": 54338,
+       "size": 55055,
        "status": "draft",
        "statusNote": ""
       },
@@ -475,8 +475,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "27 items · 254 KB",
-     "size": 259843,
+     "meta": "28 items · 275 KB",
+     "size": 281597,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/ui--admin-access",
@@ -503,7 +503,7 @@
        "title": "UI: Admin / Import & export, sync, audit log, retention, translation…",
        "url": "/#/diagram/ui--admin-data",
        "hint": "ui/admin-data.md",
-       "size": 8097,
+       "size": 8171,
        "status": "draft",
        "statusNote": ""
       },
@@ -519,7 +519,15 @@
        "title": "UI: Admin / Integrations (Git, Slack, Teams, Email, Webhooks, API…",
        "url": "/#/diagram/ui--admin-integrations",
        "hint": "ui/admin-integrations.md",
-       "size": 8652,
+       "size": 8978,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "UI: Admin / Issue security levels (draft, page spec)",
+       "url": "/#/diagram/ui--admin-security-levels",
+       "hint": "ui/admin-security-levels.md",
+       "size": 5490,
        "status": "draft",
        "statusNote": ""
       },
@@ -551,7 +559,7 @@
        "title": "UI: Admin / Workspace, terminology, blueprints, branding, regional…",
        "url": "/#/diagram/ui--admin-workspace",
        "hint": "ui/admin-workspace.md",
-       "size": 18363,
+       "size": 19246,
        "status": "draft",
        "statusNote": ""
       },
@@ -575,7 +583,7 @@
        "title": "UI: Dashboards and reports (reviewed)",
        "url": "/#/diagram/ui--dashboards",
        "hint": "ui/dashboards.md",
-       "size": 4173,
+       "size": 4464,
        "status": "draft",
        "statusNote": ""
       },
@@ -583,7 +591,7 @@
        "title": "UI: Data access (shared by all page specs)",
        "url": "/#/diagram/ui--data-access",
        "hint": "ui/data-access.md",
-       "size": 2073,
+       "size": 2115,
        "status": "draft",
        "statusNote": "shared reference. Each page spec links here and lists only what differs on that page."
       },
@@ -615,7 +623,7 @@
        "title": "UI: Issue detail (peek panel and full page) (reviewed)",
        "url": "/#/diagram/ui--issue-detail",
        "hint": "ui/issue-detail.md",
-       "size": 8979,
+       "size": 9405,
        "status": "draft",
        "statusNote": ""
       },
@@ -623,7 +631,7 @@
        "title": "UI: issue list surroundings (sidebar, tabs, chips, group header, bulk…",
        "url": "/#/diagram/ui--issue-list-surfaces",
        "hint": "ui/issue-list-surfaces.md",
-       "size": 21376,
+       "size": 22764,
        "status": "draft",
        "statusNote": "PROPOSAL awaiting owner (batch 33, Dec 2 2026) unless a row cites an existing owner decision. Companion of ui/issue-context-menu.md (the men"
       },
@@ -647,7 +655,7 @@
        "title": "UI: Planning: Projects, Cycles, Roadmap, Releases (reviewed)",
        "url": "/#/diagram/ui--planning",
        "hint": "ui/planning.md",
-       "size": 9795,
+       "size": 22002,
        "status": "draft",
        "statusNote": ""
       },
@@ -663,7 +671,7 @@
        "title": "UI design set: scope, first-release slice, assumptions, spec template",
        "url": "/#/diagram/ui--README-ui-set",
        "hint": "ui/README-ui-set.md",
-       "size": 11839,
+       "size": 12383,
        "status": "draft",
        "statusNote": "set-level page (added Nov 20, owner decisions N2 and N21 in features/DECISIONS-ANSWERED.md batch 12; front page and page tiers added Nov 22,"
       },
@@ -687,7 +695,7 @@
        "title": "UI: App shell and navigation (reviewed)",
        "url": "/#/diagram/ui--shell",
        "hint": "ui/shell.md",
-       "size": 11517,
+       "size": 11600,
        "status": "reviewed",
        "statusNote": "reviewed (shell); only minor open items in section 8. Related: ADR-003, ADR-006, 08-keyboard-shortcuts.md, 15-performance-budget.md."
       },
@@ -713,8 +721,8 @@
      ],
      "status": "reviewed",
      "statusNote": "",
-     "meta": "4 items · 97 KB",
-     "size": 99268,
+     "meta": "4 items · 106 KB",
+     "size": 109005,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/mock--REVIEW",
@@ -725,7 +733,7 @@
        "title": "Draqen mock UI: QA / integration review",
        "url": "/#/diagram/mock--REVIEW",
        "hint": "mock: REVIEW.md",
-       "size": 45572,
+       "size": 53235,
        "status": "draft",
        "statusNote": ""
       },
@@ -741,7 +749,7 @@
        "title": "F29 mock coverage",
        "url": "/#/diagram/features--F29-mock-coverage",
        "hint": "features/F29-mock-coverage.md",
-       "size": 12815,
+       "size": 13514,
        "status": "draft",
        "statusNote": ""
       },
@@ -749,7 +757,7 @@
        "title": "Draqen mock UI (design-review prototype)",
        "url": "/#/diagram/mock--README",
        "hint": "mock: README.md",
-       "size": 13910,
+       "size": 15285,
        "status": "draft",
        "statusNote": ""
       }
@@ -776,7 +784,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "13 items · 120 KB",
-     "size": 122676,
+     "size": 122686,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/diagrams--A01-system-context",
@@ -811,7 +819,7 @@
        "title": "A04 Frontend architecture",
        "url": "/#/diagram/diagrams--A04-frontend-architecture",
        "hint": "diagrams/A04-frontend-architecture.md",
-       "size": 5863,
+       "size": 5873,
        "status": "draft",
        "statusNote": ""
       },
@@ -901,8 +909,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "16 items · 128 KB",
-     "size": 131357,
+     "meta": "17 items · 184 KB",
+     "size": 188475,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/adr--001-addendum-neon",
@@ -937,7 +945,7 @@
        "title": "ADR-003: UI stack and embedding",
        "url": "/#/diagram/adr--003-ui-embedding",
        "hint": "adr/003-ui-embedding.md",
-       "size": 9763,
+       "size": 10192,
        "status": "draft",
        "statusNote": "Accepted (Nov 20, owner: \"take your picks\"; it was binding since the Nov 17 build decisions and is now written down with its alternatives; t"
       },
@@ -945,15 +953,15 @@
        "title": "ADR-004: Webhook delivery queue and background jobs",
        "url": "/#/diagram/adr--004-queue-and-jobs",
        "hint": "adr/004-queue-and-jobs.md",
-       "size": 1299,
-       "status": "pending",
-       "statusNote": "Proposed"
+       "size": 1812,
+       "status": "draft",
+       "statusNote": "Accepted (owner, Dec 7 2026, features/DECISIONS-ANSWERED.md B50-3; earlier note below kept for history)"
       },
       {
        "title": "ADR-005: Deployment, free tiers, easy updates",
        "url": "/#/diagram/adr--005-deployment",
        "hint": "adr/005-deployment.md",
-       "size": 2744,
+       "size": 3046,
        "status": "pending",
        "statusNote": "Proposed"
       },
@@ -961,7 +969,7 @@
        "title": "ADR-006: Authentication and routing inside the Shadow DOM component",
        "url": "/#/diagram/adr--006-auth-and-routing",
        "hint": "adr/006-auth-and-routing.md",
-       "size": 5457,
+       "size": 5753,
        "status": "pending",
        "statusNote": "Proposed"
       },
@@ -985,7 +993,7 @@
        "title": "ADR-009: Languages and translation with a protected glossary",
        "url": "/#/diagram/adr--009-i18n-translation",
        "hint": "adr/009-i18n-translation.md",
-       "size": 4006,
+       "size": 4328,
        "status": "pending",
        "statusNote": "Proposed"
       },
@@ -993,7 +1001,7 @@
        "title": "ADR-010: API style = REST + OpenAPI with Linear's conventions",
        "url": "/#/diagram/adr--010-api-style",
        "hint": "adr/010-api-style.md",
-       "size": 2629,
+       "size": 3178,
        "status": "draft",
        "statusNote": "Accepted (Nov 16). Requirement: \"same as Linear\"; Linear's API is GraphQL, and the owner chose to keep REST and copy Linear's rules (paginat"
       },
@@ -1009,7 +1017,7 @@
        "title": "ADR-012: Local-first UI sync engine (the \"smoother than Linear\"…",
        "url": "/#/diagram/adr--012-ui-sync-engine",
        "hint": "adr/012-ui-sync-engine.md",
-       "size": 28844,
+       "size": 28960,
        "status": "draft",
        "statusNote": "Accepted (Nov 20, owner: \"take your picks\" on the Goldfish follow-up; first accepted by direction Nov 17: \"very smooth UI like Linear or smo"
       },
@@ -1017,25 +1025,33 @@
        "title": "ADR-013: Multi-company deployment and tenancy tiers (pooled, schema…",
        "url": "/#/diagram/adr--013-multi-company-tenancy-tiers",
        "hint": "adr/013-multi-company-tenancy-tiers.md",
-       "size": 10756,
-       "status": "pending",
-       "statusNote": "Proposed (Nov 20, owner request; needs owner review of section 8 before F00/F25 units start)"
+       "size": 12131,
+       "status": "draft",
+       "statusNote": "Accepted (Dec 5 2026, batch 46 B46-9) on the conditions of spikes/reports/S9-local-report.md (recommendation): (1) the replica identity DDL "
       },
       {
        "title": "ADR-014: Cloud portability through ports and adapters (AWS, GCP, OCI…",
        "url": "/#/diagram/adr--014-cloud-portability-ports-and-adapters",
        "hint": "adr/014-cloud-portability-ports-and-adapters.md",
-       "size": 5143,
-       "status": "pending",
-       "statusNote": "Proposed (Nov 20 2026), owner review pending. Details, audit and units: portability.md; diagrams diagrams/A12-portability.md; units features"
+       "size": 5653,
+       "status": "draft",
+       "statusNote": "Accepted (Dec 5 2026, batch 46 B46-9) after the local part of S9 (adds the per-engine logical_replication and row_filter capability, PG >= 1"
       },
       {
        "title": "ADR-015: Work hierarchy (Initiative, Project, Epic, Issue, Sub-issue)",
        "url": "/#/diagram/adr--015-work-hierarchy",
        "hint": "adr/015-work-hierarchy.md",
-       "size": 22990,
+       "size": 68629,
        "status": "pending",
-       "statusNote": "Proposed: the owner approved the direction on Nov 24 2026; the refinements below (R3 copy-once, R7 same-team rule, R8 move behaviour, R4 epi"
+       "statusNote": "Proposed (the status word is not changed by the Stage 1 review of Dec 4 2026; the ADR as a whole has no single owner acceptance line, but se"
+      },
+      {
+       "title": "ADR-016: UI component foundation (React Aria Components + plain CSS)…",
+       "url": "/#/diagram/adr--016-ui-component-foundation",
+       "hint": "adr/016-ui-component-foundation.md",
+       "size": 7067,
+       "status": "pending",
+       "statusNote": "Accepted for decisions 1 to 4 (owner, Dec 9 2026, batch 56). The mount-mode policy in section 5 is Accepted, pending device tests: the cross"
       }
      ]
     },
@@ -1051,8 +1067,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "6 items · 240 KB",
-     "size": 245727,
+     "meta": "6 items · 241 KB",
+     "size": 246840,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/03-architecture",
@@ -1071,7 +1087,7 @@
        "title": "API conventions (REST, Linear-style rules)",
        "url": "/#/diagram/12-api-conventions",
        "hint": "12-api-conventions.md",
-       "size": 27340,
+       "size": 28440,
        "status": "draft",
        "statusNote": ""
       },
@@ -1079,7 +1095,7 @@
        "title": "Repository layout (draqen-api and draqen-ui)",
        "url": "/#/diagram/repo-layout",
        "hint": "repo-layout.md",
-       "size": 11440,
+       "size": 11468,
        "status": "draft",
        "statusNote": ""
       },
@@ -1087,7 +1103,7 @@
        "title": "Reuse architecture: shared building blocks, duplication rules, and…",
        "url": "/#/diagram/reuse-architecture",
        "hint": "reuse-architecture.md",
-       "size": 81259,
+       "size": 81269,
        "status": "draft",
        "statusNote": "proposal v1 for the integrator. Scope: reduce code volume by making every admin/work page a composition of shared blocks and every backend f"
       },
@@ -1103,7 +1119,7 @@
        "title": "Cloud portability: ports, adapters, deployment shapes (AWS, GCP, OCI…",
        "url": "/#/diagram/portability",
        "hint": "portability.md",
-       "size": 57114,
+       "size": 57089,
        "status": "pending",
        "statusNote": "proposal for owner review (Nov 20 2026). Decision record: adr/014-cloud-portability-ports-and-adapters.md. Diagrams: diagrams/A12-portabilit"
       }
@@ -1390,7 +1406,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "5 items · 115 KB",
-     "size": 117455,
+     "size": 117956,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/jobs-and-schedulers",
@@ -1409,7 +1425,7 @@
        "title": "Automation: Rules and Loops",
        "url": "/#/diagram/09-automation-rules-and-loops",
        "hint": "09-automation-rules-and-loops.md",
-       "size": 2758,
+       "size": 3259,
        "status": "draft",
        "statusNote": ""
       },
@@ -1487,8 +1503,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "32 items · 284 KB",
-     "size": 291131,
+     "meta": "32 items · 286 KB",
+     "size": 293299,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/db--er--00-overview",
@@ -1499,7 +1515,7 @@
        "title": "Draqen database: overview",
        "url": "/#/diagram/db--er--00-overview",
        "hint": "db/er/00-overview.md",
-       "size": 15109,
+       "size": 14901,
        "status": "draft",
        "statusNote": ""
       },
@@ -1635,7 +1651,7 @@
        "title": "Planning, views, content: Projects",
        "url": "/#/diagram/db--er--04-planning-views-content-projects",
        "hint": "db/er/04-planning-views-content-projects.md",
-       "size": 11301,
+       "size": 13402,
        "status": "draft",
        "statusNote": ""
       },
@@ -1731,7 +1747,7 @@
        "title": "Automation, integrations, platform: Queue, outbox, sync id, idempotency",
        "url": "/#/diagram/db--er--06-automation-integrations-platform-queue-outbox",
        "hint": "db/er/06-automation-integrations-platform-queue-outbox.md",
-       "size": 5928,
+       "size": 6203,
        "status": "draft",
        "statusNote": ""
       },
@@ -1765,8 +1781,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "7 items · 940 KB",
-     "size": 962379,
+     "meta": "7 items · 950 KB",
+     "size": 972901,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/db--tables--01-identity-access",
@@ -1785,7 +1801,7 @@
        "title": "Issues core: table reference (34 tables)",
        "url": "/#/diagram/db--tables--02-issues-core",
        "hint": "db/tables/02-issues-core.md",
-       "size": 102616,
+       "size": 102643,
        "status": "draft",
        "statusNote": ""
       },
@@ -1798,10 +1814,10 @@
        "statusNote": ""
       },
       {
-       "title": "Planning, views, content: table reference (80 tables)",
+       "title": "Planning, views, content: table reference (84 tables)",
        "url": "/#/diagram/db--tables--04-planning-views-content",
        "hint": "db/tables/04-planning-views-content.md",
-       "size": 200542,
+       "size": 210285,
        "status": "draft",
        "statusNote": ""
       },
@@ -1814,10 +1830,10 @@
        "statusNote": ""
       },
       {
-       "title": "Automation, integrations, platform: table reference (140 tables)",
+       "title": "Automation, integrations, platform: table reference (141 tables)",
        "url": "/#/diagram/db--tables--06-automation-integrations-platform",
        "hint": "db/tables/06-automation-integrations-platform.md",
-       "size": 319279,
+       "size": 319963,
        "status": "draft",
        "statusNote": ""
       },
@@ -1825,7 +1841,7 @@
        "title": "Relationships",
        "url": "/#/diagram/db--relationships",
        "hint": "db/relationships.md",
-       "size": 20409,
+       "size": 20477,
        "status": "draft",
        "statusNote": ""
       }
@@ -1844,7 +1860,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "4 items · 50 KB",
-     "size": 51374,
+     "size": 51375,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/db--EXTRACT-REPORT",
@@ -1871,7 +1887,7 @@
        "title": "Draqen database: diagrams and explorer",
        "url": "/#/diagram/db--README",
        "hint": "db/README.md",
-       "size": 14644,
+       "size": 14645,
        "status": "draft",
        "statusNote": ""
       },
@@ -1897,8 +1913,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "11 items · 1.7 MB",
-     "size": 1824086,
+     "meta": "11 items · 1.8 MB",
+     "size": 1887251,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/data-model--00-conventions",
@@ -1917,7 +1933,7 @@
        "title": "Data model v0.5 / 01: Identity and access",
        "url": "/#/diagram/data-model--01-identity-access",
        "hint": "data-model/01-identity-access.md",
-       "size": 294680,
+       "size": 305868,
        "status": "draft",
        "statusNote": ""
       },
@@ -1925,7 +1941,7 @@
        "title": "Data model v0.4 (interview patches Nov 17, on top of the Nov 16…",
        "url": "/#/diagram/data-model--02-issues-core",
        "hint": "data-model/02-issues-core.md",
-       "size": 234998,
+       "size": 237761,
        "status": "draft",
        "statusNote": ""
       },
@@ -1933,7 +1949,7 @@
        "title": "Data model v0.4 (interview patch P03, Nov 17): workflows, fields…",
        "url": "/#/diagram/data-model--03-workflow-fields-config",
        "hint": "data-model/03-workflow-fields-config.md",
-       "size": 232483,
+       "size": 234520,
        "status": "draft",
        "statusNote": ""
       },
@@ -1941,7 +1957,7 @@
        "title": "Data model v0.4 / 04: planning, views, dashboards, analytics…",
        "url": "/#/diagram/data-model--04-planning-views-content",
        "hint": "data-model/04-planning-views-content.md",
-       "size": 351360,
+       "size": 391203,
        "status": "draft",
        "statusNote": ""
       },
@@ -1949,7 +1965,7 @@
        "title": "Data model v0.4: service desk (05-service-desk.md)",
        "url": "/#/diagram/data-model--05-service-desk",
        "hint": "data-model/05-service-desk.md",
-       "size": 212032,
+       "size": 213058,
        "status": "draft",
        "statusNote": ""
       },
@@ -1957,7 +1973,7 @@
        "title": "Data model v0.4: 06 automation, integrations, platform",
        "url": "/#/diagram/data-model--06-automation-integrations-platform",
        "hint": "data-model/06-automation-integrations-platform.md",
-       "size": 412245,
+       "size": 417294,
        "status": "draft",
        "statusNote": ""
       },
@@ -1973,7 +1989,7 @@
        "title": "Decisions register (all open D- items)",
        "url": "/#/diagram/data-model--98-decisions-register",
        "hint": "data-model/98-decisions-register.md",
-       "size": 27523,
+       "size": 28255,
        "status": "draft",
        "statusNote": ""
       },
@@ -1989,7 +2005,7 @@
        "title": "Data model (draft v0.1)",
        "url": "/#/diagram/11-data-model",
        "hint": "11-data-model.md",
-       "size": 29261,
+       "size": 29788,
        "status": "pending",
        "statusNote": "Proposed. Postgres 16+. Feature IDs refer to 02-feature-catalog.md. Phase tag: P1 = Phase 1 (MVP), P2 = later (tables can be created when th"
       }
@@ -2008,7 +2024,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "8 items · 1.6 MB",
-     "size": 1643824,
+     "size": 1654942,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/catalogs--permissions.merged",
@@ -2019,7 +2035,7 @@
        "title": "Permission atom catalogue (merged, generated)",
        "url": "/#/diagram/catalogs--permissions.merged",
        "hint": "catalogs/permissions.merged.md",
-       "size": 140713,
+       "size": 141814,
        "status": "draft",
        "statusNote": ""
       },
@@ -2027,7 +2043,7 @@
        "title": "Domain event catalogue (merged, generated)",
        "url": "/#/diagram/catalogs--events.merged",
        "hint": "catalogs/events.merged.md",
-       "size": 261477,
+       "size": 263939,
        "status": "draft",
        "statusNote": ""
       },
@@ -2035,7 +2051,7 @@
        "title": "Catalogue merge report",
        "url": "/#/diagram/catalogs--MERGE-REPORT",
        "hint": "catalogs/MERGE-REPORT.md",
-       "size": 34382,
+       "size": 35464,
        "status": "draft",
        "statusNote": ""
       },
@@ -2059,7 +2075,7 @@
        "title": "Catalogue: domain events and outbox (v0.1)",
        "url": "/#/diagram/catalogs--events",
        "hint": "catalogs/events.md",
-       "size": 207241,
+       "size": 207286,
        "status": "draft",
        "statusNote": "draft for review. Binding for every domain file (data-model/00-conventions.md section 4: event types are <entity>.<verb> in the past tense)."
       },
@@ -2067,7 +2083,7 @@
        "title": "permissions.merged.yaml",
        "url": "/files/permissions.merged.yaml",
        "hint": "machine-readable",
-       "size": 233199,
+       "size": 234818,
        "status": "draft",
        "kind": "file"
       },
@@ -2075,7 +2091,7 @@
        "title": "events.merged.yaml",
        "url": "/files/events.merged.yaml",
        "hint": "machine-readable",
-       "size": 537306,
+       "size": 542115,
        "status": "draft",
        "kind": "file"
       }
@@ -2198,7 +2214,7 @@
      "status": "draft",
      "statusNote": "",
      "meta": "5 items · 44 KB",
-     "size": 44606,
+     "size": 44902,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/diagrams--A06-security-layers",
@@ -2217,7 +2233,7 @@
        "title": "ADR-006: Authentication and routing inside the Shadow DOM component",
        "url": "/#/diagram/adr--006-auth-and-routing",
        "hint": "adr/006-auth-and-routing.md",
-       "size": 5457,
+       "size": 5753,
        "status": "pending",
        "statusNote": "Proposed"
       },
@@ -2259,8 +2275,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "6 items · 847 KB",
-     "size": 867484,
+     "meta": "6 items · 852 KB",
+     "size": 872715,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/features--S1-issue-security-levels",
@@ -2279,7 +2295,7 @@
        "title": "F01 Authentication, auth realms and sessions (feature doc v2)",
        "url": "/#/diagram/features--F01-auth-realms-sessions",
        "hint": "features/F01-auth-realms-sessions.md",
-       "size": 149285,
+       "size": 149374,
        "status": "draft",
        "statusNote": "ready to build. Owner modules: internal/auth (+ sub-packages), cmd/authorizer, UI src/features/auth/, src/features/admin-access/realms/, src"
       },
@@ -2287,7 +2303,7 @@
        "title": "F02 Members, roles and access",
        "url": "/#/diagram/features--F02-members-roles-access",
        "hint": "features/F02-members-roles-access.md",
-       "size": 225917,
+       "size": 228617,
        "status": "draft",
        "statusNote": "draft (conventions v2)"
       },
@@ -2295,7 +2311,7 @@
        "title": "F22 Audit log, retention, importance cleanup and issue security…",
        "url": "/#/diagram/features--F22-audit-retention-security-levels",
        "hint": "features/F22-audit-retention-security-levels.md",
-       "size": 113712,
+       "size": 115055,
        "status": "draft",
        "statusNote": "ready to build. Conventions: features/_CONVENTIONS-v2.md. Sources: data-model/06 12 (audit), 14 (retention), data-model/02 3.28 (security le"
       },
@@ -2303,7 +2319,7 @@
        "title": "F25 Billing, plans, entitlements, usage, licence, instance admin console",
        "url": "/#/diagram/features--F25-billing-plans-instance-admin",
        "hint": "features/F25-billing-plans-instance-admin.md",
-       "size": 175515,
+       "size": 175960,
        "status": "draft",
        "statusNote": "draft v2 (Nov 17). Conventions: features/_CONVENTIONS-v2.md. Owner modules: internal/billing, internal/entitlements (data-backed resolver), "
       },
@@ -2311,7 +2327,7 @@
        "title": "F29 Code reviews (Linear Diffs equivalent): Reviews list, in-app diff…",
        "url": "/#/diagram/features--F29-code-reviews",
        "hint": "features/F29-code-reviews.md",
-       "size": 189993,
+       "size": 190647,
        "status": "draft",
        "statusNote": "draft (v2 conventions). Phase 3-4, priority P1 (levels A, B) and P2 (level C). Stream 9 (integrations) for the backend, UI stream for pages."
       }
@@ -2337,8 +2353,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "5 items · 2.0 MB",
-     "size": 2081661,
+     "meta": "5 items · 2.1 MB",
+     "size": 2252366,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/19-build-order",
@@ -2349,7 +2365,7 @@
        "title": "19. Global build order (generated)",
        "url": "/#/diagram/19-build-order",
        "hint": "19-build-order.md",
-       "size": 28537,
+       "size": 29689,
        "status": "draft",
        "statusNote": ""
       },
@@ -2373,7 +2389,7 @@
        "title": "work-units.csv",
        "url": "/files/work-units.csv",
        "hint": "all units, spreadsheet",
-       "size": 606738,
+       "size": 670392,
        "status": "draft",
        "kind": "file"
       },
@@ -2381,7 +2397,7 @@
        "title": "work-units.json",
        "url": "/files/work-units.json",
        "hint": "machine-readable",
-       "size": 1437745,
+       "size": 1543644,
        "status": "draft",
        "kind": "file"
       }
@@ -2399,8 +2415,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "4 items · 109 KB",
-     "size": 111799,
+     "meta": "4 items · 126 KB",
+     "size": 128788,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/build--SKIP-LIST",
@@ -2411,7 +2427,7 @@
        "title": "Skip list: what is skipped, deferred or held back from the plan",
        "url": "/#/diagram/build--SKIP-LIST",
        "hint": "build/SKIP-LIST.md",
-       "size": 60103,
+       "size": 75412,
        "status": "draft",
        "statusNote": "living tracker, started Nov 23 2026 (owner request, features/DECISIONS-ANSWERED.md batch 23). Planning docs only."
       },
@@ -2419,7 +2435,7 @@
        "title": "Sequence: waves, batches, critical path, and what each skipped item…",
        "url": "/#/diagram/build--SEQUENCE",
        "hint": "build/SEQUENCE.md",
-       "size": 11568,
+       "size": 13248,
        "status": "draft",
        "statusNote": "living tracker, started Nov 23 2026 (owner request, features/DECISIONS-ANSWERED.md batch 23). Companion: [SKIP-LIST.md](SKIP-LIST.md) (what "
       },
@@ -2453,8 +2469,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "35 items · 4.9 MB",
-     "size": 5129110,
+     "meta": "45 items · 5.3 MB",
+     "size": 5559035,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/features--F00-platform-kit",
@@ -2465,7 +2481,7 @@
        "title": "F00 Platform kit: the Go backend foundation",
        "url": "/#/diagram/features--F00-platform-kit",
        "hint": "features/F00-platform-kit.md",
-       "size": 300587,
+       "size": 353966,
        "status": "draft",
        "statusNote": "draft for review (conventions v2). Module internal/platform/... plus cmd/{server,lambda,worker,scheduler}, tools/{gen,lint}, cmd/dq. This is"
       },
@@ -2473,7 +2489,7 @@
        "title": "F01 Authentication, auth realms and sessions (feature doc v2)",
        "url": "/#/diagram/features--F01-auth-realms-sessions",
        "hint": "features/F01-auth-realms-sessions.md",
-       "size": 149285,
+       "size": 149374,
        "status": "draft",
        "statusNote": "ready to build. Owner modules: internal/auth (+ sub-packages), cmd/authorizer, UI src/features/auth/, src/features/admin-access/realms/, src"
       },
@@ -2481,7 +2497,7 @@
        "title": "F02 Members, roles and access",
        "url": "/#/diagram/features--F02-members-roles-access",
        "hint": "features/F02-members-roles-access.md",
-       "size": 225917,
+       "size": 228617,
        "status": "draft",
        "statusNote": "draft (conventions v2)"
       },
@@ -2489,7 +2505,7 @@
        "title": "F03 Workspace, teams, blueprints, settings framework, draft/publish…",
        "url": "/#/diagram/features--F03-workspace-teams-blueprints",
        "hint": "features/F03-workspace-teams-blueprints.md",
-       "size": 151816,
+       "size": 153646,
        "status": "draft",
        "statusNote": "draft (v2 conventions). Phase 1, priority P0 (Wave 0/1 boundary: the settings and draft/publish frameworks are consumed by F-workflow, F-fie"
       },
@@ -2497,7 +2513,7 @@
        "title": "F04 Issues core: issue write model and the create flow",
        "url": "/#/diagram/features--F04-issues-core",
        "hint": "features/F04-issues-core.md",
-       "size": 220331,
+       "size": 223205,
        "status": "draft",
        "statusNote": "draft for review (conventions v2). Module internal/issues (backend) and src/features/issue-create/ (UI). Owner of tables: data-model/02-issu"
       },
@@ -2505,15 +2521,23 @@
        "title": "F05: Issue detail and collaboration (rich text, comments…",
        "url": "/#/diagram/features--F05-issue-detail-collaboration",
        "hint": "features/F05-issue-detail-collaboration.md",
-       "size": 132428,
+       "size": 147217,
        "status": "draft",
        "statusNote": "draft v1 (conventions v2). Sources: ui/issue-detail.md, ADR-007 (rich text), ADR-008 (authz), ADR-009 (translation), ADR-012 (sync/UI), data"
+      },
+      {
+       "title": "F05b Time capture (layer L2 of time tracking): timers, sessions, idle…",
+       "url": "/#/diagram/features--F05b-time-capture-l2",
+       "hint": "features/F05b-time-capture-l2.md",
+       "size": 18828,
+       "status": "draft",
+       "statusNote": "draft (written Dec 7 2026 from owner answers B44-17 and B50-5; docs only, nothing built; outside the first release, first of the new time la"
       },
       {
        "title": "F06a Workflows, statuses and gates (custom fields moved to F06b)",
        "url": "/#/diagram/features--F06-workflow-fields-gates",
        "hint": "features/F06-workflow-fields-gates.md",
-       "size": 166393,
+       "size": 173685,
        "status": "draft",
        "statusNote": "draft for review. Conventions: features/_CONVENTIONS-v2.md. Data model owner: data-model/03-workflow-fields-config.md (sections 3.1-3.18, 4."
       },
@@ -2521,7 +2545,7 @@
        "title": "F06b Custom fields and field configuration",
        "url": "/#/diagram/features--F06b-fields-and-field-config",
        "hint": "features/F06b-fields-and-field-config.md",
-       "size": 6882,
+       "size": 7369,
        "status": "draft",
        "statusNote": "draft for review, split out of F06 in round 3 (DEC-4). Conventions: features/_CONVENTIONS-v2.md. Data model owner: data-model/03-workflow-fi"
       },
@@ -2529,31 +2553,71 @@
        "title": "F07 Filters, query language, search, saved views, command menu…",
        "url": "/#/diagram/features--F07-filters-search-views",
        "hint": "features/F07-filters-search-views.md",
-       "size": 159723,
+       "size": 170576,
        "status": "draft",
        "statusNote": "ready for review. Feature IDs: F2 (filters), F4/F12 (AST + text query language, two-way builder), F5 (search), F9 (saved views), F10 (comman"
+      },
+      {
+       "title": "F07b View facets panel, \"See issues\" chip and host pages (addendum to…",
+       "url": "/#/diagram/features--F07b-view-facets-panel",
+       "hint": "features/F07b-view-facets-panel.md",
+       "size": 25589,
+       "status": "draft",
+       "statusNote": "draft (written Dec 7 2026 from owner answers B49-1, B49-2, B50-10 to B50-14; docs only, nothing built)"
+      },
+      {
+       "title": "F07c New filter keys, quick value filters and the identifier-list…",
+       "url": "/#/diagram/features--F07c-filter-keys-and-quick-filters",
+       "hint": "features/F07c-filter-keys-and-quick-filters.md",
+       "size": 18769,
+       "status": "draft",
+       "statusNote": "draft (written Dec 7 2026 from owner answers B50-15; docs only, nothing built)"
       },
       {
        "title": "F08 Team issues page: list, table, board, timeline, graph layouts",
        "url": "/#/diagram/features--F08-list-board-layouts",
        "hint": "features/F08-list-board-layouts.md",
-       "size": 142688,
+       "size": 144337,
        "status": "draft",
        "statusNote": "draft for review (Nov 17). Follows features/_CONVENTIONS-v2.md. UI-heavy; the backend is small (view data endpoints, reorder, bulk, undo, pe"
+      },
+      {
+       "title": "F08b Display options additions: extra grouping, group total, \"Set as…",
+       "url": "/#/diagram/features--F08b-display-options-additions",
+       "hint": "features/F08b-display-options-additions.md",
+       "size": 19440,
+       "status": "draft",
+       "statusNote": "draft (written Dec 7 2026 from owner answers B50-16 and B50-18; docs only, nothing built)"
+      },
+      {
+       "title": "F08c Insights additions: Effort and Triage time, scatterplot, burn-up…",
+       "url": "/#/diagram/features--F08c-insights-additions",
+       "hint": "features/F08c-insights-additions.md",
+       "size": 19465,
+       "status": "draft",
+       "statusNote": "draft (written Dec 7 2026 from owner answers B50-17, B50-13 and B49-1; docs only, nothing built; everything here ships after the first relea"
       },
       {
        "title": "F09 Triage, My issues, Home, favorites/recents, sidebar layout data",
        "url": "/#/diagram/features--F09-triage-my-issues-home",
        "hint": "features/F09-triage-my-issues-home.md",
-       "size": 117868,
+       "size": 120597,
        "status": "draft",
        "statusNote": "draft for review (conventions v2). Phase: 1 (triage, my issues, favorites, recents, navigation) and 2 (home widgets beyond the five core one"
+      },
+      {
+       "title": "F09b Internal requests: intake, forms, triage rotation, on-call…",
+       "url": "/#/diagram/features--F09b-internal-requests",
+       "hint": "features/F09b-internal-requests.md",
+       "size": 18516,
+       "status": "draft",
+       "statusNote": "draft (written Dec 7 2026 from owner answers B44-16 and B50-4; docs only, nothing built; release placement is not decided (B44-16: \"plan pla"
       },
       {
        "title": "F10 Projects and Roadmap",
        "url": "/#/diagram/features--F10-projects-roadmap",
        "hint": "features/F10-projects-roadmap.md",
-       "size": 133694,
+       "size": 220676,
        "status": "draft",
        "statusNote": "draft (conventions v2)"
       },
@@ -2561,7 +2625,7 @@
        "title": "F11 Cycles, releases, jobs and schedulers (feature doc v2)",
        "url": "/#/diagram/features--F11-cycles-releases",
        "hint": "features/F11-cycles-releases.md",
-       "size": 119732,
+       "size": 123349,
        "status": "draft",
        "statusNote": "ready for build review. Conventions: features/_CONVENTIONS-v2.md. Sources read: data-model/04 sections 4, 6, 7, 8.1, 14a, 15, 17b; data-mode"
       },
@@ -2569,7 +2633,7 @@
        "title": "F12 Documents and collaborative editing (feature doc, v2 conventions)",
        "url": "/#/diagram/features--F12-documents-collab-editing",
        "hint": "features/F12-documents-collab-editing.md",
-       "size": 204400,
+       "size": 205144,
        "status": "draft",
        "statusNote": "draft for review. Owner modules: internal/docs (REST, versions, comments, templates, links, export), internal/collab (WebSocket protocol, co"
       },
@@ -2577,7 +2641,7 @@
        "title": "F13 Knowledge base (KB)",
        "url": "/#/diagram/features--F13-knowledge-base",
        "hint": "features/F13-knowledge-base.md",
-       "size": 161901,
+       "size": 166921,
        "status": "draft",
        "statusNote": "draft (v2 conventions)"
       },
@@ -2585,7 +2649,7 @@
        "title": "F14 Customers (customers, contacts, domains, requests and demand…",
        "url": "/#/diagram/features--F14-customers",
        "hint": "features/F14-customers.md",
-       "size": 195434,
+       "size": 202539,
        "status": "draft",
        "statusNote": "draft for build. Conventions: features/_CONVENTIONS-v2.md. Owner module: internal/customers (module tag desk, stream 7 of 18-parallel-build-"
       },
@@ -2593,7 +2657,7 @@
        "title": "F15 SLA policies, calendars and the clock engine (feature doc v2)",
        "url": "/#/diagram/features--F15-sla-calendars",
        "hint": "features/F15-sla-calendars.md",
-       "size": 159063,
+       "size": 160730,
        "status": "draft",
        "statusNote": "draft for review. Conventions: features/_CONVENTIONS-v2.md. Owners of data: data-model/05-service-desk.md section 4 (all sla_, calendars, ho"
       },
@@ -2601,7 +2665,7 @@
        "title": "F16 Support desk workspace and email channel",
        "url": "/#/diagram/features--F16-support-desk-email",
        "hint": "features/F16-support-desk-email.md",
-       "size": 154410,
+       "size": 156134,
        "status": "draft",
        "statusNote": "draft for build (conventions v2). Modules: internal/desk/ (queue, presence, composer, canned, macros, csat, merge hook, intake) and internal"
       },
@@ -2609,7 +2673,7 @@
        "title": "F17 Notifications, inbox and realtime (hybrid push + poll, sync…",
        "url": "/#/diagram/features--F17-notifications-realtime",
        "hint": "features/F17-notifications-realtime.md",
-       "size": 161272,
+       "size": 161459,
        "status": "draft",
        "statusNote": ""
       },
@@ -2617,7 +2681,7 @@
        "title": "F18 Rules engine (automation rules, Layer 1) and rule builder UI",
        "url": "/#/diagram/features--F18-rules-engine",
        "hint": "features/F18-rules-engine.md",
-       "size": 130498,
+       "size": 133750,
        "status": "draft",
        "statusNote": "draft (v2 conventions)"
       },
@@ -2625,7 +2689,7 @@
        "title": "F19 Webhooks, API keys, Applications, rate limits, OpenAPI",
        "url": "/#/diagram/features--F19-webhooks-api-keys-oauth",
        "hint": "features/F19-webhooks-api-keys-oauth.md",
-       "size": 142463,
+       "size": 143279,
        "status": "draft",
        "statusNote": "draft for review. Related: 12-api-conventions.md sections 1-9, ui/admin-integrations.md sections 5-7, ui/preferences.md, ADR-004, ADR-008, A"
       },
@@ -2633,7 +2697,7 @@
        "title": "F20 Integrations: provider framework, Git, Slack, Microsoft Teams",
        "url": "/#/diagram/features--F20-integrations-git-slack-teams",
        "hint": "features/F20-integrations-git-slack-teams.md",
-       "size": 129646,
+       "size": 133222,
        "status": "draft",
        "statusNote": "draft (v2 conventions). Phase 2-3, priority P1. Stream 9 (automation and integrations) plus UI stream for admin pages and issue-detail panel"
       },
@@ -2641,7 +2705,7 @@
        "title": "F21 Import, sync connectors and export (feature doc v2)",
        "url": "/#/diagram/features--F21-import-sync-export",
        "hint": "features/F21-import-sync-export.md",
-       "size": 236873,
+       "size": 242564,
        "status": "draft",
        "statusNote": "draft, open items listed in sections 14 and 16 (round 3 applied Nov 22, batch 20). Owner module: internal/importer, internal/syncer, interna"
       },
@@ -2649,7 +2713,7 @@
        "title": "F22 Audit log, retention, importance cleanup and issue security…",
        "url": "/#/diagram/features--F22-audit-retention-security-levels",
        "hint": "features/F22-audit-retention-security-levels.md",
-       "size": 113712,
+       "size": 115055,
        "status": "draft",
        "statusNote": "ready to build. Conventions: features/_CONVENTIONS-v2.md. Sources: data-model/06 12 (audit), 14 (retention), data-model/02 3.28 (security le"
       },
@@ -2657,7 +2721,7 @@
        "title": "F23 Dashboards, analytics and reporting (feature doc v2)",
        "url": "/#/diagram/features--F23-dashboards-analytics",
        "hint": "features/F23-dashboards-analytics.md",
-       "size": 162904,
+       "size": 163758,
        "status": "draft",
        "statusNote": "draft for review (Nov 17 2026). Feature IDs: I1-I6, I2/I4 of 02-feature-catalog.md; S1 dashboard contract. Sources: ui/dashboards.md, data-m"
       },
@@ -2665,7 +2729,7 @@
        "title": "F24 Content translation and protected glossary (feature doc…",
        "url": "/#/diagram/features--F24-translation-glossary",
        "hint": "features/F24-translation-glossary.md",
-       "size": 110172,
+       "size": 115318,
        "status": "draft",
        "statusNote": "ready to build. Sources: ADR-009, ui/admin-data.md section 6, data-model/06 section 15 (glossaries, glossary_entries, translation_providers,"
       },
@@ -2673,7 +2737,7 @@
        "title": "F25 Billing, plans, entitlements, usage, licence, instance admin console",
        "url": "/#/diagram/features--F25-billing-plans-instance-admin",
        "hint": "features/F25-billing-plans-instance-admin.md",
-       "size": 175515,
+       "size": 175960,
        "status": "draft",
        "statusNote": "draft v2 (Nov 17). Conventions: features/_CONVENTIONS-v2.md. Owner modules: internal/billing, internal/entitlements (data-backed resolver), "
       },
@@ -2681,7 +2745,7 @@
        "title": "F26 UI shell, <draqen-app> element and local-first sync engine…",
        "url": "/#/diagram/features--F26-ui-shell-sync-engine",
        "hint": "features/F26-ui-shell-sync-engine.md",
-       "size": 197567,
+       "size": 200262,
        "status": "draft",
        "statusNote": "ready for review. Owner: UI foundation (repo draqen-ui, folder src/platform/). Every other UI feature doc builds on the interfaces in sectio"
       },
@@ -2689,7 +2753,7 @@
        "title": "F27: Infrastructure, deployment, CI/CD, DR and observability",
        "url": "/#/diagram/features--F27-infra-deploy-observability",
        "hint": "features/F27-infra-deploy-observability.md",
-       "size": 229899,
+       "size": 237921,
        "status": "draft",
        "statusNote": "draft for review. Follows _CONVENTIONS-v2.md. Code paths are relative to the draqen-api/ repo (ADR-002 layout) unless stated. Prices and pla"
       },
@@ -2697,7 +2761,7 @@
        "title": "F28: SDKs (JS, Python, Go), dq CLI, MCP server, API explorer…",
        "url": "/#/diagram/features--F28-sdks-cli-mcp-explorer",
        "hint": "features/F28-sdks-cli-mcp-explorer.md",
-       "size": 138446,
+       "size": 140487,
        "status": "draft",
        "statusNote": "draft for review (Nov 17, 2026). Follows _CONVENTIONS-v2.md. Sources read: 12-api-conventions.md (sections 1-14), ADR-002, 007, 008, 010, 01"
       },
@@ -2705,7 +2769,7 @@
        "title": "F29 Code reviews (Linear Diffs equivalent): Reviews list, in-app diff…",
        "url": "/#/diagram/features--F29-code-reviews",
        "hint": "features/F29-code-reviews.md",
-       "size": 189993,
+       "size": 190647,
        "status": "draft",
        "statusNote": "draft (v2 conventions). Phase 3-4, priority P1 (levels A, B) and P2 (level C). Stream 9 (integrations) for the backend, UI stream for pages."
       },
@@ -2713,9 +2777,41 @@
        "title": "F30 Archive tiering: cold storage for old closed issues",
        "url": "/#/diagram/features--F30-archive-tiering",
        "hint": "features/F30-archive-tiering.md",
-       "size": 64339,
+       "size": 64665,
        "status": "draft",
        "statusNote": "after first release, draft (out of the first-release table; the decisions of batch 13 stand; round 3 decisions R3B-R1, A1, A2 applied Nov 22"
+      },
+      {
+       "title": "F31 Filter with AI (natural language to filter)",
+       "url": "/#/diagram/features--F31-ai-filter",
+       "hint": "features/F31-ai-filter.md",
+       "size": 15985,
+       "status": "draft",
+       "statusNote": "draft (written Dec 7 2026 from owner answer B50-15, entry H4; docs only, nothing built; after the first release)"
+      },
+      {
+       "title": "F32 Timesheets (layer L3 of time tracking): weekly periods…",
+       "url": "/#/diagram/features--F32-timesheets-l3",
+       "hint": "features/F32-timesheets-l3.md",
+       "size": 17243,
+       "status": "draft",
+       "statusNote": "draft (written Dec 7 2026 from owner answers B44-17 and B50-5; docs only, nothing built; outside the first release, second of the new time l"
+      },
+      {
+       "title": "F33 Cost and billing (layer L4 of time tracking): rates, budgets…",
+       "url": "/#/diagram/features--F33-cost-billing-l4",
+       "hint": "features/F33-cost-billing-l4.md",
+       "size": 17128,
+       "status": "draft",
+       "statusNote": "draft (written Dec 7 2026 from owner answers B44-17 and B50-5; docs only, nothing built; outside the first release, third of the new time la"
+      },
+      {
+       "title": "F34 Resource planning (layer L5 of time tracking): availability…",
+       "url": "/#/diagram/features--F34-resource-planning-l5",
+       "hint": "features/F34-resource-planning-l5.md",
+       "size": 16773,
+       "status": "draft",
+       "statusNote": "draft (written Dec 7 2026 from owner answers B44-17 and B50-5; docs only, nothing built; outside the first release, last of the new time lay"
       },
       {
        "title": "Integration report (feature docs, cross-feature interfaces)",
@@ -2729,7 +2825,7 @@
        "title": "Feature docs index",
        "url": "/#/diagram/features--README",
        "hint": "features/README.md",
-       "size": 2579,
+       "size": 4190,
        "status": "draft",
        "statusNote": ""
       },
@@ -2755,8 +2851,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "3 items · 218 KB",
-     "size": 223241,
+     "meta": "3 items · 230 KB",
+     "size": 235461,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/testing-strategy",
@@ -2767,7 +2863,7 @@
        "title": "Testing strategy (binding for every work unit)",
        "url": "/#/diagram/testing-strategy",
        "hint": "testing-strategy.md",
-       "size": 70120,
+       "size": 79213,
        "status": "draft",
        "statusNote": ""
       },
@@ -2775,7 +2871,7 @@
        "title": "CI/CD, environments and delivery (binding for F1 and every unit)",
        "url": "/#/diagram/ci-cd",
        "hint": "ci-cd.md",
-       "size": 71862,
+       "size": 74979,
        "status": "draft",
        "statusNote": ""
       },
@@ -2783,7 +2879,7 @@
        "title": "Reuse architecture: shared building blocks, duplication rules, and…",
        "url": "/#/diagram/reuse-architecture",
        "hint": "reuse-architecture.md",
-       "size": 81259,
+       "size": 81269,
        "status": "draft",
        "statusNote": "proposal v1 for the integrator. Scope: reduce code volume by making every admin/work page a composition of shared blocks and every backend f"
       }
@@ -2801,8 +2897,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "4 items · 217 KB",
-     "size": 222351,
+     "meta": "4 items · 219 KB",
+     "size": 224368,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/pricing-and-cost-model",
@@ -2829,7 +2925,7 @@
        "title": "Editions and plans (proposal for discussion)",
        "url": "/#/diagram/16-editions-and-plans",
        "hint": "16-editions-and-plans.md",
-       "size": 17170,
+       "size": 19187,
        "status": "draft",
        "statusNote": ""
       },
@@ -3182,7 +3278,7 @@
      "id": "spike-s9",
      "title": "S9 Pooled to silo move with logical replication (row filters), freeze < 5 s",
      "purpose": "H1-H13 of brief: row-filter publication copies only the tenant, replica identity variant works, cut-over write freeze p95 < 5 s at 200 tx/s (10k/100k/1M issues, pool of 5",
-     "why": "NOT RUN",
+     "why": "LOCAL PART RUN (Dec 5 2026, revision 2)",
      "questions": [
       "Are the thresholds sensible, and does the measured result really meet them?",
       "What still needs real AWS or a real browser before the verdict can be trusted? (PLAN 12-14)",
@@ -3190,11 +3286,11 @@
      ],
      "status": "pending",
      "statusNote": "Time box 3 d",
-     "verdict": "NOT RUN",
-     "meta": "27 KB",
-     "size": 28013,
+     "verdict": "PENDING",
+     "meta": "2 items · 69 KB",
+     "size": 70338,
      "open": {
-      "label": "Open",
+      "label": "Open first item",
       "url": "/#/diagram/spikes--S9-tier-move-logical-replication",
       "title": "S9: Tier move with Postgres logical replication, pooled to dedicated…"
      },
@@ -3204,6 +3300,14 @@
        "url": "/#/diagram/spikes--S9-tier-move-logical-replication",
        "hint": "brief",
        "size": 28013,
+       "status": "draft",
+       "statusNote": ""
+      },
+      {
+       "title": "S9 Tier move with logical replication: LOCAL report",
+       "url": "/#/diagram/spikes--reports--S9-local-report",
+       "hint": "report",
+       "size": 42325,
        "status": "draft",
        "statusNote": ""
       }
@@ -3252,8 +3356,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "3 items · 126 KB",
-     "size": 128748,
+     "meta": "3 items · 132 KB",
+     "size": 134687,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/spikes--README",
@@ -3264,7 +3368,7 @@
        "title": "Wave 0 spikes: index, order, gates",
        "url": "/#/diagram/spikes--README",
        "hint": "spikes/README.md",
-       "size": 45562,
+       "size": 47566,
        "status": "draft",
        "statusNote": ""
       },
@@ -3272,7 +3376,7 @@
        "title": "Spike patch log (Nov 19)",
        "url": "/#/diagram/spikes--PATCH-LOG",
        "hint": "spikes/PATCH-LOG.md",
-       "size": 83105,
+       "size": 87040,
        "status": "draft",
        "statusNote": ""
       },
@@ -3298,8 +3402,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "3 items · 85 KB",
-     "size": 87466,
+     "meta": "3 items · 86 KB",
+     "size": 88134,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/PLAN-FOR-REVIEW",
@@ -3310,7 +3414,7 @@
        "title": "Draqen: plan for independent design review",
        "url": "/#/diagram/PLAN-FOR-REVIEW",
        "hint": "section 10 (risks)",
-       "size": 56946,
+       "size": 57614,
        "status": "draft",
        "statusNote": ""
       },
@@ -3352,8 +3456,8 @@
      ],
      "status": "draft",
      "statusNote": "",
-     "meta": "3 items · 274 KB",
-     "size": 280373,
+     "meta": "3 items · 495 KB",
+     "size": 506564,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/features--DECISIONS-ANSWERED",
@@ -3364,7 +3468,7 @@
        "title": "Feature-doc decisions answered by the product owner (running log)",
        "url": "/#/diagram/features--DECISIONS-ANSWERED",
        "hint": "features/DECISIONS-ANSWERED.md",
-       "size": 143582,
+       "size": 368780,
        "status": "draft",
        "statusNote": ""
       },
@@ -3372,15 +3476,15 @@
        "title": "DECISIONS-FDOCS: compiled open decisions from the feature docs",
        "url": "/#/diagram/features--DECISIONS-FDOCS",
        "hint": "features/DECISIONS-FDOCS.md",
-       "size": 109268,
+       "size": 109529,
        "status": "draft",
-       "statusNote": "compiled, read-only digest. Source docs are unchanged."
+       "statusNote": "compiled, read-only digest. Source docs are unchanged. Stage 1 review note: several rows are superseded by later owner decisions (for exampl"
       },
       {
        "title": "Decisions register (all open D- items)",
        "url": "/#/diagram/data-model--98-decisions-register",
        "hint": "data-model/98-decisions-register.md",
-       "size": 27523,
+       "size": 28255,
        "status": "draft",
        "statusNote": ""
       }
@@ -3398,8 +3502,8 @@
      ],
      "status": "pending",
      "statusNote": "",
-     "meta": "4 items · 42 KB",
-     "size": 42749,
+     "meta": "4 items · 43 KB",
+     "size": 44124,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/adr--013-multi-company-tenancy-tiers",
@@ -3410,9 +3514,9 @@
        "title": "ADR-013: Multi-company deployment and tenancy tiers (pooled, schema…",
        "url": "/#/diagram/adr--013-multi-company-tenancy-tiers",
        "hint": "adr/013-multi-company-tenancy-tiers.md",
-       "size": 10756,
-       "status": "pending",
-       "statusNote": "Proposed (Nov 20, owner request; needs owner review of section 8 before F00/F25 units start)"
+       "size": 12131,
+       "status": "draft",
+       "statusNote": "Accepted (Dec 5 2026, batch 46 B46-9) on the conditions of spikes/reports/S9-local-report.md (recommendation): (1) the replica identity DDL "
       },
       {
        "title": "ADR-001 addendum: environments",
@@ -3452,8 +3556,8 @@
      ],
      "status": "unverified",
      "statusNote": "",
-     "meta": "4 items · 553 KB",
-     "size": 566036,
+     "meta": "4 items · 774 KB",
+     "size": 793001,
      "open": {
       "label": "Open first item",
       "url": "/#/diagram/features--DECISIONS-ANSWERED",
@@ -3464,7 +3568,7 @@
        "title": "Feature-doc decisions answered by the product owner (running log)",
        "url": "/#/diagram/features--DECISIONS-ANSWERED",
        "hint": "features/DECISIONS-ANSWERED.md",
-       "size": 143582,
+       "size": 368780,
        "status": "draft",
        "statusNote": ""
       },
@@ -3472,7 +3576,7 @@
        "title": "F25 Billing, plans, entitlements, usage, licence, instance admin console",
        "url": "/#/diagram/features--F25-billing-plans-instance-admin",
        "hint": "features/F25-billing-plans-instance-admin.md",
-       "size": 175515,
+       "size": 175960,
        "status": "draft",
        "statusNote": "draft v2 (Nov 17). Conventions: features/_CONVENTIONS-v2.md. Owner modules: internal/billing, internal/entitlements (data-backed resolver), "
       },
@@ -3480,7 +3584,7 @@
        "title": "F29 Code reviews (Linear Diffs equivalent): Reviews list, in-app diff…",
        "url": "/#/diagram/features--F29-code-reviews",
        "hint": "features/F29-code-reviews.md",
-       "size": 189993,
+       "size": 190647,
        "status": "draft",
        "statusNote": "draft (v2 conventions). Phase 3-4, priority P1 (levels A, B) and P2 (level C). Stream 9 (integrations) for the backend, UI stream for pages."
       },
@@ -3488,7 +3592,7 @@
        "title": "Draqen: plan for independent design review",
        "url": "/#/diagram/PLAN-FOR-REVIEW",
        "hint": "section 12 F (questions)",
-       "size": 56946,
+       "size": 57614,
        "status": "draft",
        "statusNote": ""
       }
@@ -3678,7 +3782,7 @@
    {
     "id": "wu-sync",
     "label": "Build order matches JSON",
-    "value": "1206 / 1206 units",
+    "value": "1259 / 1259 units",
     "tone": "success",
     "source": "19-build-order.md",
     "note": "header total vs generated JSON"
@@ -3686,10 +3790,10 @@
    {
     "id": "db-extract",
     "label": "Tables extracted",
-    "value": "376",
+    "value": "381",
     "tone": "success",
     "source": "db/EXTRACT-REPORT.md",
-    "note": "generated 2026-12-02T09:12:19Z"
+    "note": "generated 2026-12-04T07:28:10Z"
    }
   ],
   "commands": [
@@ -3714,5 +3818,1329 @@
     "cwd": "draqen/draqen-mock-ui"
    }
   ]
+ },
+ "unitStatus": {
+  "totals": {
+   "units": 1259,
+   "built": 192,
+   "in_progress": 24,
+   "not_confirmed": 1043,
+   "partial": 10,
+   "blocked": 1
+  },
+  "features": [
+   {
+    "id": "F00",
+    "units": 112,
+    "built": 87,
+    "inProgress": 0,
+    "notConfirmed": 25,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F01",
+    "units": 36,
+    "built": 0,
+    "inProgress": 0,
+    "notConfirmed": 36,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F02",
+    "units": 38,
+    "built": 4,
+    "inProgress": 0,
+    "notConfirmed": 34,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F03",
+    "units": 36,
+    "built": 1,
+    "inProgress": 1,
+    "notConfirmed": 34,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F04",
+    "units": 49,
+    "built": 3,
+    "inProgress": 2,
+    "notConfirmed": 44,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F05",
+    "units": 32,
+    "built": 3,
+    "inProgress": 1,
+    "notConfirmed": 28,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F06",
+    "units": 34,
+    "built": 8,
+    "inProgress": 6,
+    "notConfirmed": 20,
+    "partial": 4,
+    "blocked": 1
+   },
+   {
+    "id": "F07",
+    "units": 40,
+    "built": 6,
+    "inProgress": 5,
+    "notConfirmed": 29,
+    "partial": 3,
+    "blocked": 0
+   },
+   {
+    "id": "F08",
+    "units": 48,
+    "built": 2,
+    "inProgress": 1,
+    "notConfirmed": 45,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F09",
+    "units": 31,
+    "built": 1,
+    "inProgress": 0,
+    "notConfirmed": 30,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F10",
+    "units": 61,
+    "built": 2,
+    "inProgress": 0,
+    "notConfirmed": 59,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F11",
+    "units": 32,
+    "built": 4,
+    "inProgress": 3,
+    "notConfirmed": 25,
+    "partial": 3,
+    "blocked": 0
+   },
+   {
+    "id": "F12",
+    "units": 42,
+    "built": 3,
+    "inProgress": 0,
+    "notConfirmed": 39,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F13",
+    "units": 30,
+    "built": 5,
+    "inProgress": 3,
+    "notConfirmed": 22,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F14",
+    "units": 44,
+    "built": 10,
+    "inProgress": 1,
+    "notConfirmed": 33,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F15",
+    "units": 32,
+    "built": 1,
+    "inProgress": 0,
+    "notConfirmed": 31,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F16",
+    "units": 32,
+    "built": 0,
+    "inProgress": 0,
+    "notConfirmed": 32,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F17",
+    "units": 36,
+    "built": 0,
+    "inProgress": 0,
+    "notConfirmed": 36,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F18",
+    "units": 29,
+    "built": 3,
+    "inProgress": 0,
+    "notConfirmed": 26,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F19",
+    "units": 39,
+    "built": 1,
+    "inProgress": 0,
+    "notConfirmed": 38,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F20",
+    "units": 38,
+    "built": 2,
+    "inProgress": 0,
+    "notConfirmed": 36,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F21",
+    "units": 34,
+    "built": 0,
+    "inProgress": 0,
+    "notConfirmed": 34,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F22",
+    "units": 36,
+    "built": 0,
+    "inProgress": 0,
+    "notConfirmed": 36,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F23",
+    "units": 29,
+    "built": 0,
+    "inProgress": 0,
+    "notConfirmed": 29,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F24",
+    "units": 30,
+    "built": 10,
+    "inProgress": 0,
+    "notConfirmed": 20,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F25",
+    "units": 54,
+    "built": 6,
+    "inProgress": 0,
+    "notConfirmed": 48,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F26",
+    "units": 47,
+    "built": 13,
+    "inProgress": 1,
+    "notConfirmed": 33,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F27",
+    "units": 70,
+    "built": 15,
+    "inProgress": 0,
+    "notConfirmed": 55,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F28",
+    "units": 47,
+    "built": 1,
+    "inProgress": 0,
+    "notConfirmed": 46,
+    "partial": 0,
+    "blocked": 0
+   },
+   {
+    "id": "F29",
+    "units": 41,
+    "built": 1,
+    "inProgress": 0,
+    "notConfirmed": 40,
+    "partial": 0,
+    "blocked": 0
+   }
+  ],
+  "units": {
+   "U00": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U01": {
+    "feature": "F28",
+    "badge": "done",
+    "note": ""
+   },
+   "U02": {
+    "feature": "F25",
+    "badge": "done",
+    "note": ""
+   },
+   "U03": {
+    "feature": "F25",
+    "badge": "done",
+    "note": ""
+   },
+   "U04": {
+    "feature": "F25",
+    "badge": "done",
+    "note": ""
+   },
+   "U05": {
+    "feature": "F25",
+    "badge": "done",
+    "note": ""
+   },
+   "U06": {
+    "feature": "F25",
+    "badge": "done",
+    "note": ""
+   },
+   "U07": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U08": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U09": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U10": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U11": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U12": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U13": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U14": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U15": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U16": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U17": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U18": {
+    "feature": "F15",
+    "badge": "done",
+    "note": ""
+   },
+   "U19": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U20": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U21": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U22": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U23": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U24": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U25": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U26": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U27": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U28": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U29": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U40": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U41": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U42": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U43": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U48": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U52": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U55": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U56": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U57": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U58": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U59": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U60": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U62": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U63": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U64": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U65": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U66": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U67": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U69": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U72": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U73": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U74": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U75": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U76": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U77": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U79": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U80": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U81": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U82": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U83": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U85": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U87": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U88": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U89": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U90": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U92": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U93": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U95": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U96": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U97": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U98": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U99": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U100": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U103": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U105": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U107": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U108": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U110": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U112": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U113": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U114": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U115": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U116": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U117": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U118": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U119": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "U120": {
+    "feature": "F00",
+    "badge": "done",
+    "note": ""
+   },
+   "F02-01": {
+    "feature": "F02",
+    "badge": "done",
+    "note": ""
+   },
+   "F02-02": {
+    "feature": "F02",
+    "badge": "done",
+    "note": ""
+   },
+   "F02-03": {
+    "feature": "F02",
+    "badge": "done",
+    "note": ""
+   },
+   "F02-48": {
+    "feature": "F02",
+    "badge": "done",
+    "note": ""
+   },
+   "F03-09": {
+    "feature": "F03",
+    "badge": "started",
+    "note": ""
+   },
+   "F03-37": {
+    "feature": "F03",
+    "badge": "done",
+    "note": ""
+   },
+   "F04-U01": {
+    "feature": "F04",
+    "badge": "done",
+    "note": ""
+   },
+   "F04-U03": {
+    "feature": "F04",
+    "badge": "done",
+    "note": ""
+   },
+   "F04-U04": {
+    "feature": "F04",
+    "badge": "started",
+    "note": ""
+   },
+   "F04-U05": {
+    "feature": "F04",
+    "badge": "started",
+    "note": ""
+   },
+   "F04-U50": {
+    "feature": "F04",
+    "badge": "done",
+    "note": ""
+   },
+   "F05-U01": {
+    "feature": "F05",
+    "badge": "done",
+    "note": ""
+   },
+   "F05-U02": {
+    "feature": "F05",
+    "badge": "done",
+    "note": ""
+   },
+   "F05-U03": {
+    "feature": "F05",
+    "badge": "started",
+    "note": ""
+   },
+   "F05-U14": {
+    "feature": "F05",
+    "badge": "done",
+    "note": ""
+   },
+   "F06-01": {
+    "feature": "F06",
+    "badge": "done",
+    "note": ""
+   },
+   "F06-02": {
+    "feature": "F06",
+    "badge": "done",
+    "note": ""
+   },
+   "F06-03": {
+    "feature": "F06",
+    "badge": "done",
+    "note": ""
+   },
+   "F06-04": {
+    "feature": "F06",
+    "badge": "done",
+    "note": ""
+   },
+   "F06-05": {
+    "feature": "F06",
+    "badge": "done",
+    "note": ""
+   },
+   "F06-06": {
+    "feature": "F06",
+    "badge": "started",
+    "note": ""
+   },
+   "F06-08": {
+    "feature": "F06",
+    "badge": "done",
+    "note": ""
+   },
+   "F06-10": {
+    "feature": "F06",
+    "badge": "done",
+    "note": ""
+   },
+   "F06-11": {
+    "feature": "F06",
+    "badge": "partial",
+    "note": "api #247 merged PARTIAL: adapters, boot enqueue hook, sweeper and benchmarks remain"
+   },
+   "F06-12": {
+    "feature": "F06",
+    "badge": "partial",
+    "note": "api #259 merged PARTIAL: 3 read operations mounted, write operations designed only"
+   },
+   "F06-13": {
+    "feature": "F06",
+    "badge": "partial",
+    "note": "api #261 merged PARTIAL: core matrix, cells, validation and publish applier built"
+   },
+   "F06-16": {
+    "feature": "F06",
+    "badge": "blocked",
+    "note": "api #283 merged PARTIAL: adapter built against a consumer-defined Port, not wired at boot"
+   },
+   "F06-17": {
+    "feature": "F06",
+    "badge": "done",
+    "note": ""
+   },
+   "F06-40": {
+    "feature": "F06",
+    "badge": "started",
+    "note": ""
+   },
+   "F07-U01": {
+    "feature": "F07",
+    "badge": "done",
+    "note": ""
+   },
+   "F07-U02": {
+    "feature": "F07",
+    "badge": "done",
+    "note": ""
+   },
+   "F07-U03": {
+    "feature": "F07",
+    "badge": "done",
+    "note": ""
+   },
+   "F07-U04": {
+    "feature": "F07",
+    "badge": "started",
+    "note": ""
+   },
+   "F07-U05": {
+    "feature": "F07",
+    "badge": "partial",
+    "note": "merged PARTIAL (api #299): custom-field GIN and expression-index behaviour waits on the CustomDef port"
+   },
+   "F07-U06": {
+    "feature": "F07",
+    "badge": "started",
+    "note": ""
+   },
+   "F07-U07": {
+    "feature": "F07",
+    "badge": "done",
+    "note": ""
+   },
+   "F07-U08": {
+    "feature": "F07",
+    "badge": "done",
+    "note": ""
+   },
+   "F07-U11": {
+    "feature": "F07",
+    "badge": "partial",
+    "note": "api #292 merged PARTIAL: parseQuery and validateFilter mounted, suggestFilterValues designed only"
+   },
+   "F07-U12": {
+    "feature": "F07",
+    "badge": "partial",
+    "note": "api #306 merged PARTIAL: service core only, no mounted handler, key resolution, comments or perf harness"
+   },
+   "F07-U14": {
+    "feature": "F07",
+    "badge": "started",
+    "note": ""
+   },
+   "F08-U01": {
+    "feature": "F08",
+    "badge": "done",
+    "note": ""
+   },
+   "F08-U03": {
+    "feature": "F08",
+    "badge": "started",
+    "note": ""
+   },
+   "F08-U22": {
+    "feature": "F08",
+    "badge": "done",
+    "note": ""
+   },
+   "F09-01": {
+    "feature": "F09",
+    "badge": "done",
+    "note": ""
+   },
+   "U-F10-02": {
+    "feature": "F10",
+    "badge": "done",
+    "note": ""
+   },
+   "U-F10-92": {
+    "feature": "F10",
+    "badge": "done",
+    "note": ""
+   },
+   "F11-01": {
+    "feature": "F11",
+    "badge": "done",
+    "note": ""
+   },
+   "F11-02": {
+    "feature": "F11",
+    "badge": "done",
+    "note": ""
+   },
+   "F11-03": {
+    "feature": "F11",
+    "badge": "partial",
+    "note": "api #287 merged PARTIAL: previewCycleCompletion mounted, completeCycle designed only"
+   },
+   "F11-09": {
+    "feature": "F11",
+    "badge": "partial",
+    "note": "api #288 merged PARTIAL (see claim note)"
+   },
+   "F11-11": {
+    "feature": "F11",
+    "badge": "done",
+    "note": ""
+   },
+   "F11-12": {
+    "feature": "F11",
+    "badge": "partial",
+    "note": "api #290 merged PARTIAL: rollup consumer built but not registered"
+   },
+   "F11-19": {
+    "feature": "F11",
+    "badge": "done",
+    "note": ""
+   },
+   "F12-U01": {
+    "feature": "F12",
+    "badge": "done",
+    "note": ""
+   },
+   "F12-U02": {
+    "feature": "F12",
+    "badge": "done",
+    "note": ""
+   },
+   "F12-U31": {
+    "feature": "F12",
+    "badge": "done",
+    "note": ""
+   },
+   "KB-01": {
+    "feature": "F13",
+    "badge": "done",
+    "note": ""
+   },
+   "KB-02": {
+    "feature": "F13",
+    "badge": "done",
+    "note": ""
+   },
+   "KB-03": {
+    "feature": "F13",
+    "badge": "started",
+    "note": ""
+   },
+   "KB-04": {
+    "feature": "F13",
+    "badge": "done",
+    "note": ""
+   },
+   "KB-05": {
+    "feature": "F13",
+    "badge": "done",
+    "note": ""
+   },
+   "KB-06": {
+    "feature": "F13",
+    "badge": "done",
+    "note": ""
+   },
+   "KB-07": {
+    "feature": "F13",
+    "badge": "started",
+    "note": ""
+   },
+   "KB-09": {
+    "feature": "F13",
+    "badge": "started",
+    "note": ""
+   },
+   "U-01": {
+    "feature": "F14",
+    "badge": "done",
+    "note": ""
+   },
+   "U-03": {
+    "feature": "F14",
+    "badge": "done",
+    "note": ""
+   },
+   "U-04": {
+    "feature": "F14",
+    "badge": "done",
+    "note": ""
+   },
+   "U-05": {
+    "feature": "F14",
+    "badge": "done",
+    "note": ""
+   },
+   "U-08": {
+    "feature": "F14",
+    "badge": "done",
+    "note": ""
+   },
+   "U-09": {
+    "feature": "F14",
+    "badge": "done",
+    "note": ""
+   },
+   "U-10": {
+    "feature": "F14",
+    "badge": "done",
+    "note": ""
+   },
+   "U-11": {
+    "feature": "F14",
+    "badge": "done",
+    "note": ""
+   },
+   "U-12": {
+    "feature": "F14",
+    "badge": "done",
+    "note": ""
+   },
+   "U-13": {
+    "feature": "F14",
+    "badge": "started",
+    "note": ""
+   },
+   "U-18": {
+    "feature": "F14",
+    "badge": "done",
+    "note": ""
+   },
+   "F18-02": {
+    "feature": "F18",
+    "badge": "done",
+    "note": ""
+   },
+   "F18-03": {
+    "feature": "F18",
+    "badge": "done",
+    "note": ""
+   },
+   "F18-04": {
+    "feature": "F18",
+    "badge": "done",
+    "note": ""
+   },
+   "F19-01": {
+    "feature": "F19",
+    "badge": "done",
+    "note": ""
+   },
+   "F20-U01": {
+    "feature": "F20",
+    "badge": "done",
+    "note": ""
+   },
+   "F20-U05": {
+    "feature": "F20",
+    "badge": "done",
+    "note": ""
+   },
+   "F24-01": {
+    "feature": "F24",
+    "badge": "done",
+    "note": ""
+   },
+   "F24-02": {
+    "feature": "F24",
+    "badge": "done",
+    "note": ""
+   },
+   "F24-03": {
+    "feature": "F24",
+    "badge": "done",
+    "note": ""
+   },
+   "F24-04": {
+    "feature": "F24",
+    "badge": "done",
+    "note": ""
+   },
+   "F24-05": {
+    "feature": "F24",
+    "badge": "done",
+    "note": ""
+   },
+   "F24-06": {
+    "feature": "F24",
+    "badge": "done",
+    "note": ""
+   },
+   "F24-07": {
+    "feature": "F24",
+    "badge": "done",
+    "note": ""
+   },
+   "F24-08": {
+    "feature": "F24",
+    "badge": "done",
+    "note": ""
+   },
+   "F24-09": {
+    "feature": "F24",
+    "badge": "done",
+    "note": ""
+   },
+   "F24-10": {
+    "feature": "F24",
+    "badge": "done",
+    "note": ""
+   },
+   "F26-U07": {
+    "feature": "F26",
+    "badge": "done",
+    "note": ""
+   },
+   "F26-U10": {
+    "feature": "F26",
+    "badge": "done",
+    "note": ""
+   },
+   "F26-U11": {
+    "feature": "F26",
+    "badge": "done",
+    "note": ""
+   },
+   "F26-U12": {
+    "feature": "F26",
+    "badge": "done",
+    "note": ""
+   },
+   "F26-U21": {
+    "feature": "F26",
+    "badge": "done",
+    "note": ""
+   },
+   "F26-U22": {
+    "feature": "F26",
+    "badge": "started",
+    "note": ""
+   },
+   "F26-U23": {
+    "feature": "F26",
+    "badge": "done",
+    "note": ""
+   },
+   "F26-U25": {
+    "feature": "F26",
+    "badge": "done",
+    "note": ""
+   },
+   "F26-U42": {
+    "feature": "F26",
+    "badge": "done",
+    "note": ""
+   },
+   "F26-U44": {
+    "feature": "F26",
+    "badge": "done",
+    "note": ""
+   },
+   "F26-U45": {
+    "feature": "F26",
+    "badge": "done",
+    "note": ""
+   },
+   "F26-U53": {
+    "feature": "F26",
+    "badge": "done",
+    "note": ""
+   },
+   "F26-U54": {
+    "feature": "F26",
+    "badge": "done",
+    "note": ""
+   },
+   "F26-U57": {
+    "feature": "F26",
+    "badge": "done",
+    "note": ""
+   },
+   "I01": {
+    "feature": "F27",
+    "badge": "done",
+    "note": ""
+   },
+   "I02": {
+    "feature": "F27",
+    "badge": "done",
+    "note": ""
+   },
+   "I03": {
+    "feature": "F27",
+    "badge": "done",
+    "note": ""
+   },
+   "I04": {
+    "feature": "F27",
+    "badge": "done",
+    "note": ""
+   },
+   "I05": {
+    "feature": "F27",
+    "badge": "done",
+    "note": ""
+   },
+   "I07": {
+    "feature": "F27",
+    "badge": "done",
+    "note": ""
+   },
+   "I08": {
+    "feature": "F27",
+    "badge": "done",
+    "note": ""
+   },
+   "I10": {
+    "feature": "F27",
+    "badge": "done",
+    "note": ""
+   },
+   "I19": {
+    "feature": "F27",
+    "badge": "done",
+    "note": ""
+   },
+   "I47": {
+    "feature": "F27",
+    "badge": "done",
+    "note": ""
+   },
+   "I48": {
+    "feature": "F27",
+    "badge": "done",
+    "note": ""
+   },
+   "I49": {
+    "feature": "F27",
+    "badge": "done",
+    "note": ""
+   },
+   "I50": {
+    "feature": "F27",
+    "badge": "done",
+    "note": ""
+   },
+   "I51": {
+    "feature": "F27",
+    "badge": "done",
+    "note": ""
+   },
+   "I59": {
+    "feature": "F27",
+    "badge": "done",
+    "note": ""
+   },
+   "F29-U01": {
+    "feature": "F29",
+    "badge": "done",
+    "note": ""
+   }
+  }
  }
 }

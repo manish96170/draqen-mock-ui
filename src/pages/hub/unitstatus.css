@@ -1,0 +1,9 @@
+/* No purple, orange or yellow tokens exist yet: these four badge hues are local to the hub; text always carries the meaning. */
+.dq-unitbadge { --b: var(--dq-neutral-9); background: color-mix(in srgb, var(--b) 18%, var(--dq-bg-surface)); color: color-mix(in srgb, var(--b) 55%, var(--dq-text-primary)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--b) 45%, transparent); font-weight: 600; }
+.dq-unitbadge--done { --b: #8e4ec6; }
+.dq-unitbadge--started { --b: var(--dq-success-9); }
+.dq-unitbadge--partial { --b: #f76b15; }
+.dq-unitbadge--blocked { --b: #e5b800; }
+.dq-unitrows { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.dq-unitrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.dq-unitrow__of { color: var(--dq-text-secondary); }

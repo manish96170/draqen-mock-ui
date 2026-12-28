@@ -37,6 +37,15 @@ describe('hub manifest', () => {
   it('catalogue knows every section the manifest links', () => expect(CATALOG.length).toBeGreaterThan(150));
 });
 
+describe('unit status', () => {
+  it('overlays never exceed the units and totals add up', () => {
+    const u = manifest.unitStatus; if (!u) return;
+    expect(u.totals.built + u.totals.in_progress + u.totals.not_confirmed).toBe(u.totals.units);
+    expect(u.totals.partial).toBeLessThanOrEqual(u.totals.built + u.totals.in_progress);
+    expect(u.totals.units).toBe(manifest.stats.workUnits);
+  });
+});
+
 describe('review export', () => {
   const state = { 'plan-for-review': { done: true, note: 'Looks stale in section 7\nsecond line' } };
   it('markdown lists checked items, notes and the rest', () => {
