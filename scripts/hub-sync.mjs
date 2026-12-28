@@ -7,6 +7,7 @@ import { CARDS_B } from './hub/cards-b.mjs';
 import { spikeCards, spikeReportCount } from './hub/spikes.mjs';
 import { DOCS, absOf, read, exists, listDir, docUrl, titleOf, statusOf, kb } from './hub/docs.mjs';
 import { statsAndHealth, tourSteps } from './hub/stats.mjs';
+import { unitStatus } from './hub/unitstatus.mjs';
 
 const tile = (it) => {
   if (it.rel) {
@@ -53,7 +54,7 @@ const urls = new Set(steps.flatMap((s) => s.cards.flatMap((c) => c.tiles.map((t)
 for (const p of [...personas, ...plans]) urls.add(p.url);
 stats.artifacts = urls.size;
 stats.cards = steps.reduce((n, s) => n + s.cards.length, 0);
-const manifest = { version: 1, product: { name: 'Draqen', tagline: 'A self-hostable issue and project tracker: Linear speed, Jira workflow power, one deployment for many companies.' }, stats, steps, personas, plans, tour: tourSteps(), health };
+const manifest = { version: 1, product: { name: 'Draqen', tagline: 'A self-hostable issue and project tracker: Linear speed, Jira workflow power, one deployment for many companies.' }, stats, steps, personas, plans, tour: tourSteps(), health, unitStatus: unitStatus() };
 const out = path.resolve('src/hub/manifest.json');
 fs.mkdirSync(path.dirname(out), { recursive: true });
 const json = `${JSON.stringify(manifest, null, 1)}\n`;

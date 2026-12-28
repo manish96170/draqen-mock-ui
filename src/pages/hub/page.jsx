@@ -3,6 +3,7 @@ import { HubPage } from '../../templates/index.js';
 import { HubSection } from '../../ui-kit/HubSection/index.jsx';
 import { ReviewStepper } from '../../ui-kit/ReviewStepper/index.jsx';
 import { Banner } from '../../ui-kit/Banner/index.jsx';
+import { UnitStatus } from './UnitStatus.jsx';
 import manifest from '../../hub/manifest.json';
 import { useReview } from './useReview.js';
 import { buildNotesMarkdown, buildReviewerPrompt, download } from './exportNotes.js';
@@ -29,6 +30,7 @@ export default function HubPageRoute() {
           {s.cards.map((c) => <CardView key={c.id} card={c} manifest={manifest} review={review} />)}
         </HubSection>
       ))}
+      {manifest.unitStatus && <HubSection id="unit-status" n="u" title="Unit status" blurb="Build progress per unit, read from the docs status files."><UnitStatus data={manifest.unitStatus} /></HubSection>}
       <HubSection id="health" n="i" title="Docs health" blurb="Latest generator results, read from the reports. Display only.">
         <DocsHealth health={manifest.health} />
       </HubSection>
